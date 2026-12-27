@@ -1,5 +1,7 @@
 # v0.1 범위
 
+> 이 문서는 v0.1 당시 범위 기록이다. 지금 범위는 README.md와 docs/architecture.md를 본다.
+
 ## 포함
 
 - 질문 5종에 대한 답변 (@docs/concept.md 핵심 동작 표)

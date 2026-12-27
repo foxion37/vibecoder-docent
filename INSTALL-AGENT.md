@@ -65,7 +65,7 @@ irm https://github.com/singandmong/vibecoder-docent/releases/latest/download/ins
 
 - 3에서 "아니요"면 `--service` 를 뺀다.
 - 설치 스크립트는 받은 파일의 sha256 을 릴리스와 맞춰 보고, 다르면 아무것도 깔지 않는다. 그때는 그대로 알리고 한 번만 다시 해 본다.
-- 같은 명령이 새 버전으로 올리기도 한다. macOS 앱이 이미 있으면 설치하지 않고 앱을 연다.
+- 같은 명령이 새 버전으로 올리기도 한다.
 - 이미 켜진 도슨트는 자동 시작 쪽으로 넘겨받는다. 자동 시작을 등록할 수 없는 컴퓨터면 이번만 켜고, 그렇게 알려 준다.
 - 브라우저가 열리면 처음 쓰는 사람에게는 "AI 에이전트 연결" 화면이 뜬다. 화면이 없는 컴퓨터라 열리지 않을 수 있으니 주소도 알려 준다.
 
@@ -79,7 +79,8 @@ docent doctor --json
 |---|---|
 | `ok` | 서버가 켜져 있고, 기록을 읽었고, 설명할 AI 가 있다 |
 | `server.running`, `server.sessions` | 켜져 있는지, 도구마다 읽은 세션 수 |
-| `tools`, `omp.found` | 설명할 AI(Claude Code, Codex, omp). 하나는 있어야 한다 |
+| `tools` | omp 없이 설명할 수 있는 도구(Claude Code, Codex) |
+| `omp.found` | omp 가 있는지. `tools` 와 `omp.found` 가운데 하나는 있어야 한다 |
 | `found` | 이 컴퓨터에 있지만 아직 연결하지 않은 도구 |
 | `agents` | 연결한 도구와 읽히는지 |
 | `next` | 남은 할 일 |
@@ -109,7 +110,7 @@ docent agent add <이름>       # 읽어 보고, 될 때만 저장한다
 docent agent add my-agent -- my-agent acp
 ```
 
-이름은 영문 소문자, 숫자, `-` 이고 화면에 그대로 보인다.
+이름은 영문 소문자, 숫자, `-` 로 32자까지이고, `-` 로 시작하거나 도슨트가 이미 읽는 도구(omp, claude, codex, gemini, antigravity, pi) 이름과 `acp`, `unknown` 은 쓸 수 없다. 화면에 그대로 보인다.
 
 ### 5.3 기록 파일을 남기는 도구
 

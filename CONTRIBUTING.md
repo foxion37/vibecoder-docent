@@ -27,7 +27,7 @@ DOCENT_HOME=/tmp/docent-dev DOCENT_PEERS= cargo run -p docent -- --no-open --por
 
 `app/assets/`는 커밋한다. 실행 중 CDN을 쓰지 않기 때문이고(ADR 0015), CI가 빌드 결과를 다시 만들어 커밋된 것과 같은지 본다. `app/assets/docent-markdown.js`를 손으로 고치지 말고 `app/markdown.jsx` 같은 원본을 고친 뒤 `npm run build`를 돌린다.
 
-자주 쓰는 환경변수: `DOCENT_HOME`, `DOCENT_PORT`, `DOCENT_HOST`, `DOCENT_PEERS`, `DOCENT_LANGUAGE`, `OMP_BIN`, `CLAUDE_BIN`, `CODEX_BIN`.
+자주 쓰는 환경변수: `DOCENT_HOME`, `DOCENT_PORT`, `DOCENT_HOST`, `DOCENT_PEERS`, `OMP_BIN`, `CLAUDE_BIN`, `CODEX_BIN`. `DOCENT_LANGUAGE` 는 디자인 검사(`scripts/check-design.mjs`)만 읽는다.
 
 ## 폴더
 
@@ -47,8 +47,8 @@ DOCENT_HOME=/tmp/docent-dev DOCENT_PEERS= cargo run -p docent -- --no-open --por
 
 ## 구조 규칙
 
-- **코어 프롬프트는 `prompt/docent.md` 하나.** 호스트, 도구, 파일 경로 이름을 쓰지 않는다. 고치면 `crates/docent-server/tests/data/docent-ko-baseline.md`도 같이 고친다.
-- **어댑터는 얇은 껍데기.** `adapters/<host>/`에는 프론트매터와 설치 방법만 두고 프롬프트 본문을 복사하지 않는다. 코어는 `docent install-omp`가 붙여서 설치한다.
+- **코어 프롬프트는 `prompt/docent.md`, 언어 규칙은 `prompt/lang/<언어>.md`다.** 호스트, 도구, 파일 경로 이름을 쓰지 않는다. 고치면 `crates/docent-server/tests/data/docent-ko-baseline.md`도 같이 고친다.
+- **어댑터는 얇은 껍데기.** `adapters/<host>/`에는 프론트매터와 설치 방법, 얇은 확장이나 예제만 두고 프롬프트 본문을 복사하지 않는다. 코어는 `docent install-omp`가 붙여서 설치한다.
 - **도슨트는 설명 전용.** 코드 수정, 명령 실행, 커밋 경로를 새로 만들지 않는다. 설명하는 모델에는 도구를 주지 않는다(ADR 0160).
 - **화면 글은 `app/i18n/`에 둔다.** `ko.json`, `en.json`, `zh-CN.json` 세 파일의 키가 같아야 한다.
 - **결정은 `docs/decisions/NNNN-*.md`에 남긴다.** 이미 있는 ADR의 결론을 문서 안에서 조용히 뒤집지 않는다. 뒤집어야 하면 새 ADR을 쓴다.
