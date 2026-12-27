@@ -143,7 +143,7 @@ pub fn clean_peer_session(value: &JsValue) -> Option<JsObject> {
     if finite(o.get("bytes")) {
         out.set("bytes", o.get("bytes").cloned().unwrap_or_default());
     }
-    for key in ["detached", "closed"] {
+    for key in ["detached", "closed", "choice"] {
         if o.get(key) == Some(&JsValue::Bool(true)) {
             out.set(key, JsValue::Bool(true));
         }

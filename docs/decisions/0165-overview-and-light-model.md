@@ -1,7 +1,7 @@
 # 0165: 전체 보기, 할 일과 답변 대기, 짧은 일은 가벼운 모델
 
 Date: 2026-12-27
-Status: Accepted, 구현됨(2026-12-27). [ADR 0100](0100-open-sessions-are-in-progress.md)의 "열려 있는 세션은 작업 중" 표시를 고친다(정하는 규칙은 그대로). [ADR 0033](0033-card-output-as-first-message.md)의 "AI 출력" 이름을 바꾼다.
+Status: Accepted, 구현됨(2026-12-27). 전체 보기의 모양, 상태 이름, 돌아오는 버튼은 [ADR 0166](0166-overview-sheets-one-list-menu-chat-width.md)이 바꿨다. [ADR 0100](0100-open-sessions-are-in-progress.md)의 "열려 있는 세션은 작업 중" 표시를 고친다(정하는 규칙은 그대로). [ADR 0033](0033-card-output-as-first-message.md)의 "AI 출력" 이름을 바꾼다.
 
 ## 문제
 

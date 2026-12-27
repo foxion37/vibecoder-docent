@@ -119,6 +119,8 @@ struct Recent {
     line: String,
     /// 대답을 기다리는 질문.
     waiting: String,
+    /// 그 질문에 고를 선택지가 있는가.
+    choice: bool,
     /// 마지막 말과 질문이 바뀌었는지 화면이 견줄 짧은 표.
     said: String,
 }
@@ -1051,12 +1053,15 @@ impl Inner {
         let mut out = spread(session);
         self.place_fields(&mut out, session, facts);
         // 자동 실행 세션은 짧은 카드로만 보여 최근 작업 꼬리를 읽지 않는다.
-        let Recent { line, waiting, said } = if is_auto(session) { Recent::default() } else { self.recent(kind, root, &sid).unwrap_or_default() };
+        let Recent { line, waiting, choice, said } = if is_auto(session) { Recent::default() } else { self.recent(kind, root, &sid).unwrap_or_default() };
         if !line.is_empty() {
             out.set("recent", s(&line));
         }
         if !waiting.is_empty() {
             out.set("waiting", s(&waiting));
+            if choice {
+                out.set("choice", JsValue::Bool(true));
+            }
         }
         if !said.is_empty() {
             out.set("said", s(&said));
@@ -1117,7 +1122,7 @@ impl Inner {
                 redact_fields(&mut events[last], &["text"]);
             }
             recent.line = recent_line(&events);
-            recent.waiting = waiting_question(&tail, |entry| {
+            (recent.waiting, recent.choice) = waiting_question(&tail, |entry| {
                 let mut events = kind.host.events(entry).unwrap_or_default();
                 events.iter_mut().for_each(|ev| redact_fields(ev, &["text"]));
                 events
@@ -1245,7 +1250,8 @@ mod tests {
             r#"{"type":"custom","customType":"status"}"#,
         );
         for (host, (question, answer, noise)) in [(Host::Claude, claude), (Host::Codex, codex), (Host::Omp, omp)] {
-            let waiting = |lines: &[&str]| waiting_question(&lines.join("\n"), |entry| host.events(entry).unwrap_or_default());
+            assert!(waiting_question(question, |entry| host.events(entry).unwrap_or_default()).1, "{host:?} 선택지");
+            let waiting = |lines: &[&str]| waiting_question(&lines.join("\n"), |entry| host.events(entry).unwrap_or_default()).0;
             assert_eq!(waiting(&[question, noise]), "배포할까요?", "{host:?}");
             assert_eq!(waiting(&[question, answer, noise]), "", "{host:?}");
             assert_eq!(waiting(&[]), "");
@@ -1253,7 +1259,13 @@ mod tests {
                 assert_eq!(waiting(&[question, stop]), "", "{host:?} 멈춤");
             }
         }
-        let waiting = |lines: &[&str]| waiting_question(&lines.join("\n"), |entry| Host::Gemini.events(entry).unwrap_or_default());
+        let free = claude.0.replace(r#""options":[{"label":"예"}]"#, r#""options":[]"#);
+        assert_eq!(waiting_question(&free, |entry| Host::Claude.events(entry).unwrap_or_default()), ("배포할까요?".into(), false), "글로 답하는 질문");
+        let both = claude.0.replace(r#"{"question":"배포할까요?""#, r#"{"question":"이름은?","options":[]},{"question":"배포할까요?""#);
+        assert_eq!(waiting_question(&both, |entry| Host::Claude.events(entry).unwrap_or_default()), ("배포할까요?".into(), true), "고를 것이 있는 질문이 먼저다");
+        let untitled = claude.0.replace(r#"{"question":"배포할까요?""#, r#"{"question":"이름은?","options":[]},{"question":"""#);
+        assert_eq!(waiting_question(&untitled, |entry| Host::Claude.events(entry).unwrap_or_default()), ("이름은?".into(), true), "묻는 글이 없는 선택지");
+        let waiting = |lines: &[&str]| waiting_question(&lines.join("\n"), |entry| Host::Gemini.events(entry).unwrap_or_default()).0;
         assert_eq!(waiting(&[&open]), "배포할까요?");
         assert_eq!(waiting(&[&answered]), "", "같은 기록에 결과가 있다");
         assert_eq!(waiting(&[&gemini(r#", "status": "cancelled""#)]), "");

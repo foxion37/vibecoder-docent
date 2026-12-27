@@ -24,7 +24,7 @@
 - 코어나 omp 확장을 고치면 `docent install-omp`(Rust, config 언어로 설치. 개발 중이면 `target/debug/docent install-omp`)를 다시 실행한다.
 - 학습 기억은 사용자·개념·범위를 구분한다. EASY/NORMAL/HARD는 선호이며 능력 등급이 아니다. 근거·저장·PiP 계약은 ADR 0014를 따른다.
 - 화면(CSS, 레이아웃, 여백, 버튼 배치)을 고치면 글자, 여백, 정렬을 검사한다. 이 프로젝트의 규칙과 명령은 `docs/design-check.md`, 공통 절차는 전역 스킬 `jev-design-check`. 관리자 기기에서는 `~/SERVICES/docent/jev-env npm run check:design`으로 Jev 판정까지 통과시킨다(키 위치와 기기별 주의는 `~/SERVICES/docent/README.md`). 그 밖의 환경에서는 `TYPESAFE_API_KEY`를 환경변수로만 넣는다. "Jev로 검사했다"는 키를 넣은 실행 결과일 때만 말한다. 화면 문구에 가운데 점과 엠 대시를 쓰지 않는다.
-- 화면 검사 명령: `cargo build -p docent` 뒤 `DOCENT_BIN=target/debug/docent ~/SERVICES/docent/jev-env npm run check:design` 을 `DOCENT_LANGUAGE` ko, en, zh-CN 으로 세 번 돌린다. 규칙은 31개. 아이콘(`app/icons.mjs`)을 고쳤으면 먼저 `npm run build` 로 화면 묶음을 다시 만든다.
+- 화면 검사 명령: `cargo build -p docent` 뒤 `DOCENT_BIN=target/debug/docent ~/SERVICES/docent/jev-env npm run check:design` 을 `DOCENT_LANGUAGE` ko, en, zh-CN 으로 세 번 돌린다. 규칙은 32개. 아이콘(`app/icons.mjs`)을 고쳤으면 먼저 `npm run build` 로 화면 묶음을 다시 만든다.
 - 화면 글은 `app/i18n/{ko,en,zh-CN}.json` 의 평평한 점 키(Rust `docent_core::i18n::{t, t_with, tn}`, 웹 `{{t:키}}` 와 `t()`)로 둔다. 한국어로 남기는 글은 `app/i18n/keep-ko.txt`(경로별), 용어는 `app/i18n/glossary.tsv`. 모델용 글(전사 머리, 작업 지도 머리, 요청문)은 번역하지 않는다.
 
 ## 운영 원칙
@@ -157,5 +157,6 @@
 - [0163 설정의 AI 에이전트 탭, ⓘ 설명, 상표 로고](docs/decisions/0163-settings-agents-tab-info-buttons-and-logos.md)
 - [0164 세션 목록도 색 점 대신 상표 로고](docs/decisions/0164-agent-logos-in-session-list.md)
 - [0165 전체 보기, 할 일과 답변 대기, 짧은 일은 가벼운 모델](docs/decisions/0165-overview-and-light-model.md)
+- [0166 전체 보기는 겹친 장 셋, 목록 고르기는 버튼 하나, 대화 폭은 다섯 단계](docs/decisions/0166-overview-sheets-one-list-menu-chat-width.md)
 - [0146 기본 색 테마 Docent-Purple, Tokyo Night 와 Gruvbox, 배치를 다시 하지 않는 접기, 화면째 내려오는 모바일 헤더](docs/decisions/0146-docent-purple-default-and-transform-only-fold.md)
 - [0145 겹친 드로어, 넓은 겹침 간격, 화면 움직임 끄기, 세션 칸 아래 버튼](docs/decisions/0145-stacked-drawers-wider-steps-and-motion-switch.md)
