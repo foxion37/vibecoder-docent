@@ -20,6 +20,7 @@ export function cleanPeerSession(value) {
 	if (Number.isFinite(value.bytes)) out.bytes = value.bytes;
 	if (value.detached === true) out.detached = true;
 	if (value.closed === true) out.closed = true;
+	if (value.choice === true) out.choice = true;
 	// open 은 false 도 뜻이 있다(열려 있지 않음). 값이 없으면 모름이다.
 	if (typeof value.open === "boolean") out.open = value.open;
 	if (AUTO_KINDS.includes(value.auto)) out.auto = value.auto;

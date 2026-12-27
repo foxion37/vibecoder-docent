@@ -118,7 +118,8 @@ const RULES = [
 	{ name: "설정창 좌우 여백", rule: "layout 의 모든 크기에서 settingsInsets.rows 가 20 이상이고 settingsInsets.bad 가 빈 목록(카드 바깥 좌우 여백 차이 1px 이내, 줄 안 아이콘과 오른쪽 버튼, 선택창, 스위치의 그림 끝에서 카드까지 좌우 여백 차이 1.5px 이내, 줄 끝이 알약 버튼이면 오른쪽 여백이 6px 작음)", pass: (m) => m.layout.every((s) => s.settingsInsets.rows >= 20 && !s.settingsInsets.bad.length), show: (m) => m.layout.map((s) => `${s.size} ${s.settingsInsets.rows}줄 ${issues(s.settingsInsets.bad)}`).join(", ") },
 	{ name: "설정창 탭 줄", rule: "layout 의 모든 크기에서 settingsTabs 가 빈 목록(탭 이름 잘림, 고른 탭이 탭 줄 밖, 설정창이나 문서 가로 넘침이 없음)", pass: (m) => m.layout.every((s) => !s.settingsTabs.length), show: (m) => m.layout.map((s) => `${s.size} ${issues(s.settingsTabs)}`).join(", ") },
 	{ name: "220px 사이드바", rule: "layout 의 각 항목에서 sidebar 가 null(390x844 처럼 한 화면 배치라 재지 않음) 이거나 빈 배열 [] 일 것", pass: (m) => m.layout.every((s) => !s.sidebar?.length), show: (m) => m.layout.map((s) => `${s.size} ${s.sidebar ? issues(s.sidebar) : "잼 없음(한 화면 배치)"}`).join(", ") },
-	{ name: "목록 설정 팝오버", rule: "layout 의 모든 크기에서 listPopover 가 빈 목록(팝오버가 사이드바 안에 있고 라벨, 선택창, 단추 글이 잘리지 않음)", pass: (m) => m.layout.every((s) => !s.listPopover.length), show: (m) => m.layout.map((s) => `${s.size} ${issues(s.listPopover)}`).join(", ") },
+	{ name: "대화 폭", rule: "chatWidth 가 2400x900 과 820x1180 두 화면이고 화면마다 steps 가 5개, want 가 차례로 420, 600, 760, 1080, 1440. 항목마다 answer 는 want 와 room 가운데 작은 값과 차이 1 이내, composer 는 answer 와 차이 1 이내, answerLeft 와 composerLeft 의 차이 1 이내, answerLeft 와 answerRight(대화 장 양 끝까지의 여백)의 차이 1 이내. 2400x900 의 room 은 1440 이상", pass: (m) => m.chatWidth.length === 2 && m.chatWidth[0].steps[0].room >= 1440 && m.chatWidth.every((s) => s.steps.map((c) => c.want).join() === "420,600,760,1080,1440" && s.steps.every((c) => Math.abs(c.answer - Math.min(c.want, c.room)) <= 1 && Math.abs(c.composer - c.answer) <= 1 && Math.abs(c.answerLeft - c.composerLeft) <= 1 && Math.abs(c.answerLeft - c.answerRight) <= 1)), show: (m) => m.chatWidth.map((s) => `${s.size} ${s.steps.map((c) => `${c.want}:${c.answer}/${c.composer}`).join(" ")}`).join(", ") },
+	{ name: "목록 고르기 팝오버", rule: "layout 의 모든 크기에서 listPopover 가 빈 목록(팝오버가 사이드바 안에 있고 라벨, 선택창 글이 잘리지 않음)", pass: (m) => m.layout.every((s) => !s.listPopover.length), show: (m) => m.layout.map((s) => `${s.size} ${issues(s.listPopover)}`).join(", ") },
 	{ name: "호버 대비", rule: "hover.samples 가 100개 이상이고 hover.worse 가 빈 목록(모든 색 테마 x 라이트와 다크에서 마우스를 올린 버튼, 배지, 칩의 글자와 바탕 대비가 기본 상태 대비와 4.5 가운데 작은 값보다 0.05 넘게 떨어지지 않고, 강조색 호버 면 위의 아이콘과 글이 모두 버튼 글자색이며, 버튼 면이 둘러싼 면과 색 차이 2 이상)", pass: (m) => m.hover.samples >= 100 && !m.hover.worse.length, show: (m) => `${m.hover.samples}개, 호버 최소 대비 ${m.hover.min}${m.hover.worse.length ? `, 떨어짐: ${m.hover.worse.slice(0, 6).join("; ")}` : ""}` },
 	{ name: "칸 이름 아이콘과 칸 머리", rule: "steps.icons 가 3개이고 sessionsTitle 은 folder, flowTitle 은 clipboard-list, chatTitle 은 message-circle 아이콘이며 모두 size 15, noNumber 와 doneOk 가 true. steps.states 가 세션 미선택 \"now - -\", 세션 선택 뒤 \"done now -\", 카드 선택 뒤 \"done done now\"", pass: (m) => { const s = m.steps, want = { sessionsTitle: "folder", flowTitle: "clipboard-list", chatTitle: "message-circle" }; return s.icons.length === 3 && s.icons.every((b) => b.icon === want[b.id] && b.size === 15 && b.noNumber && b.doneOk) && s.states.join("|") === "now - -|done now -|done done now"; }, show: (m) => `${m.steps.icons.map((b) => `${b.id} ${b.icon} ${b.size}px${b.doneOk ? "" : " 흐림"}`).join(", ")}, 상태 ${m.steps.states.join(" / ")}` },
 	{ name: "세션 장 움직임", rule: "motion.startPx 와 motion.splitPx 가 1 이하(고른 카드가 누른 자리에서 출발해 목록 속 제 카드와 함께 움직임), motion.travelPx 가 1 보다 큼, motion.sheetOverlapPx 가 0 이하(장이 고른 카드를 덮지 않음), motion.listHidden 이 true, motion.leftover 가 0", pass: (m) => { const v = m.motion; return v.startPx <= 1 && v.splitPx <= 1 && v.travelPx > 1 && v.sheetOverlapPx <= 0 && v.listHidden && v.leftover === 0; }, show: (m) => `출발 ${m.motion.startPx.toFixed(1)}px, 갈라짐 ${m.motion.splitPx.toFixed(1)}px, 이동 ${m.motion.travelPx.toFixed(0)}px, 덮음 ${m.motion.sheetOverlapPx.toFixed(1)}px, 남은 움직임 ${m.motion.leftover}` },
@@ -212,8 +213,23 @@ async function pageMeasure(sample) {
 
 /**
  * 페이지 안에서 실행된다(ADR 0095 5절 4). 한 크기에서 설정창 탭 6개, 220px 사이드바(side 가 참일 때), 목록 설정 팝오버, 버튼 줄의
- * 넘침과 잘림을 모아 사람이 읽는 문제 목록으로 돌려준다. 빈 목록이면 통과다.
+ * 넘침과 잘림을 모아 사람이 읽는 문제 목록으로 돌려준다. 빈 목록이면 통과다(layoutMeasure).
  */
+
+/** 대화 폭(ADR 0166): 단계마다 답 칸과 입력창의 너비와 자리. 답 칸과 입력창은 같은 선에 서고 대화 장 가운데에 놓인다. */
+async function chatWidthMeasure() {
+	const rect = (s) => document.querySelector(s).getBoundingClientRect(), px = (n) => Math.round(n * 10) / 10;
+	const pick = document.querySelector("#chatWidth"), was = pick.value, steps = [];
+	const set = async (value) => { pick.value = value; pick.dispatchEvent(new Event("change")); await new Promise((r) => setTimeout(r, 50)); };
+	for (const { value } of [...pick.options]) {
+		await set(value);
+		const a = rect("#log .a"), c = rect("#askBar .composer"), p = rect("#chatPane");
+		steps.push({ want: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--chat-w")), room: px(p.width - 44), answer: px(a.width), composer: px(c.width), answerLeft: px(a.left - p.left), composerLeft: px(c.left - p.left), answerRight: px(p.right - a.right) });
+	}
+	await set(was);
+	return steps;
+}
+
 async function layoutMeasure(side) {
 	const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 	const $ = (s) => document.querySelector(s);
@@ -336,9 +352,9 @@ async function layoutMeasure(side) {
 			else if (Math.max(...foot.map(mid)) - Math.min(...foot.map(mid)) > 1) out.sidebar.push("아래 줄 세로 중심이 어긋남");
 		}
 	}
-	// 검색칸은 검색 버튼을 눌러야 보이고 목록 설정 버튼은 그 안에 있다(ADR 0128).
-	$(mobile ? "#mobileSearchBtn" : "#searchToggle").click();
-	$("#listMenu").open = true;
+	// 목록 고르기 버튼은 세션 칸 머리 줄에 있다(ADR 0166). 휴대폰은 프로젝트 화면에만 있어 계단의 프로젝트 띠로 간다.
+	if (mobile) { tap("#mobileLevel"); tap("#mobileStairs .stair.project"); await wait(400); }
+	tap("#listMenu > summary");
 	await wait(100);
 	const pop = $(".list-pop"), aside = $("aside");
 	if (outside(pop, aside)) out.listPopover.push(`팝오버가 사이드바 밖 (${Math.round(rect(pop).left)}..${Math.round(rect(pop).right)} / ${Math.round(rect(aside).left)}..${Math.round(rect(aside).right)})`);
@@ -347,7 +363,8 @@ async function layoutMeasure(side) {
 		if (clipped(el)) out.listPopover.push(`잘림 ${name(el)}`);
 		if (outside(el, pop)) out.listPopover.push(`팝오버 밖 ${name(el)}`);
 	}
-	$(mobile ? "#mobileSearchBtn" : "#searchToggle").click();
+	tap("#listMenu > summary");
+	if (mobile) { tap("#projectList .choice"); await wait(400); }
 	if (side) document.body.style.removeProperty("--side-size");
 	// 현재 세션 카드(카드 전체가 버튼)를 누르면 열려 있던 대화로 돌아간다(ADR 0129).
 	if (mobile) tap("#currentOpen");
@@ -679,6 +696,12 @@ async function main() {
 			const metrics = await tab.evaluate(`(${pageMeasure.toString()})(${JSON.stringify(SAMPLE)})`);
 			Object.assign(metrics, { steps, hover });
 			metrics.motion = motion;
+			metrics.chatWidth = [];
+			for (const [width, height] of [[2400, 900], [820, 1180]]) {
+				await tab.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+				await delay(450);
+				metrics.chatWidth.push({ size: `${width}x${height}`, steps: await tab.evaluate(`(${chatWidthMeasure.toString()})()`) });
+			}
 			metrics.layout = [];
 			metrics.drawers = [];
 			for (const [width, height] of LAYOUT_SIZES) {

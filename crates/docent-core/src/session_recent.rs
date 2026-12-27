@@ -85,7 +85,8 @@ const SETTLED: [&str; 3] = ["success", "cancelled", "error"];
 /// 사용자의 대답을 기다리는 질문. 질문 도구는 대답이 와야 다음 기록이 붙으므로, 맨 끝 대화 기록이 질문이면 기다리는 중이다.
 /// 토큰 수나 표시 상태처럼 대화가 아닌 기록은 건너뛴다. 끝났는지 알 수 없는 기록은 기다린다고 보지 않는다.
 /// `events` 는 기록 한 줄을 정규화한 사건으로 바꾼다. 글을 줄이기 전에 비밀값을 가리는 일은 부른 쪽이 한다.
-pub fn waiting_question(tail: &str, events: impl Fn(&str) -> Vec<JsValue>) -> String {
+/// 둘째 값은 고를 선택지가 있는지다. 질문이 없으면 빈 글이다.
+pub fn waiting_question(tail: &str, events: impl Fn(&str) -> Vec<JsValue>) -> (String, bool) {
     for entry in tail.lines().rev().filter(|l| !l.trim().is_empty()).take(40) {
         let (mut rewritten, mut settled) = (None, false);
         if entry.contains("\"$set\"") || entry.contains("\"toolCalls\"") {
@@ -104,7 +105,11 @@ pub fn waiting_question(tail: &str, events: impl Fn(&str) -> Vec<JsValue>) -> St
         }
         let entry = rewritten.as_deref().unwrap_or(entry);
         let seen = events(entry);
-        let asked = seen.iter().find(|ev| ev.get("kind").as_str().is_some_and(|k| k.eq_str("question"))).map(|ev| first_sentence(&text_of(ev.get("text"))));
+        // 한 번에 여러 질문을 하면 고를 것이 있는 질문을 앞세운다.
+        let questions = || seen.iter().filter(|ev| ev.get("kind").as_str().is_some_and(|k| k.eq_str("question")));
+        let choice = questions().find(|ev| ev.get("options").as_array().is_some_and(|all| !all.is_empty()));
+        // 고를 것만 있고 묻는 글이 없는 칸이면 다른 질문의 글을 쓴다.
+        let asked = choice.into_iter().chain(questions()).map(|ev| first_sentence(&text_of(ev.get("text")))).find(|text| !text.is_empty()).map(|text| (text, choice.is_some()));
         if let Some(question) = asked.filter(|_| !settled) {
             return question;
         }
@@ -112,5 +117,5 @@ pub fn waiting_question(tail: &str, events: impl Fn(&str) -> Vec<JsValue>) -> St
             break;
         }
     }
-    String::new()
+    (String::new(), false)
 }

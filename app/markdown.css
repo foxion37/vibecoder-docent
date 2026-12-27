@@ -34,8 +34,8 @@
 .answer-headline.markdown p { margin:0; }
 .a { white-space:normal; }
 .a .ex { white-space:normal; }
-/* 글씨가 14px이라 넓은 칸에서는 한 줄이 44자를 넘는다. 글 줄만 약 42자로 묶고, 표와 코드는 칸 너비를 그대로 쓴다. */
-.a .markdown :is(p, li, blockquote, h1, h2, h3, h4, h5, h6) { max-width:42em; }
+/* 글씨가 14px이라 넓은 칸에서는 한 줄이 44자를 넘는다. 글 줄만 약 42자로 묶고, 표와 코드는 칸 너비를 그대로 쓴다. 대화 폭을 넓음 이상으로 고르면 글 줄도 풀린다(--read-w, ADR 0166). */
+.a .markdown :is(p, li, blockquote, h1, h2, h3, h4, h5, h6) { max-width:var(--read-w, 42em); }
 .answer-detail { margin:1.4em 0; }
 .ev .inline-answer > .a { border:0; padding:0; background:transparent; }
 .event-state { color:var(--mute); margin:10px 0; }
