@@ -30,7 +30,8 @@ use crate::code_context;
 use crate::conversation::{CodeContext, Pool, Question, Related, fit_transcript};
 use crate::error::{Error, Result};
 use crate::glossary;
-use crate::jev::{Jev, filter_terms};
+use crate::jev::filter_terms;
+use crate::judge::{self, Judges};
 use crate::jobs::{Job, Jobs, Meta};
 use crate::jv::{self, arr, is_str, object, s, string_of};
 use crate::learning;
@@ -297,7 +298,7 @@ pub struct Ask<E: Explainer> {
     /// `glossary.json` 쓰기를 한 줄로 세운다.
     glossary_file: tokio::sync::Mutex<()>,
     notify: Notify,
-    jev: Arc<Jev>,
+    judges: Arc<Judges>,
 }
 
 /// `input.<key> ?? fallback`.
@@ -315,7 +316,7 @@ fn focus_js(request: &AskRequest) -> JsValue {
 }
 
 impl<E: Explainer> Ask<E> {
-    pub fn new(explainer: Arc<E>, store: Arc<Store>, catalog: Arc<Catalog>, prompts: Prompts, notify: Notify, jev: Arc<Jev>) -> Arc<Self> {
+    pub fn new(explainer: Arc<E>, store: Arc<Store>, catalog: Arc<Catalog>, prompts: Prompts, notify: Notify, judges: Arc<Judges>) -> Arc<Self> {
         let threads = Pool::new(explainer.clone(), prompts.docent.clone());
         Arc::new(Self {
             explainer,
@@ -334,7 +335,7 @@ impl<E: Explainer> Ask<E> {
             brief_turn: tokio::sync::Semaphore::new(2),
             glossary_file: tokio::sync::Mutex::default(),
             notify,
-            jev,
+            judges,
         })
     }
 
@@ -587,7 +588,7 @@ impl<E: Explainer> Ask<E> {
     /// 답 속의 `단어(뜻)` 들과 누가 걸렀는지. Jev 가 있으면 "앞 단어의 뜻 풀이인가" 로 거른다(`review.mjs` filterTerms). 없거나 실패하면 규칙 결과.
     async fn terms_of(&self, raw: &str, lang: Lang) -> (Vec<JsValue>, &'static str) {
         let rule_terms = extract_term_spans(raw, lang);
-        let jev_terms = filter_terms(&self.jev, raw, &rule_terms).await;
+        let jev_terms = filter_terms(self.judges.jev(), raw, &rule_terms).await;
         let by = if jev_terms.is_some() { "jev" } else { "rule" };
         (jev_terms.unwrap_or(rule_terms).into_iter().map(|term| object([("term", s(&term.term)), ("gloss", s(&term.gloss))])).collect(), by)
     }
@@ -949,17 +950,27 @@ impl<E: Explainer> Ask<E> {
         }
     }
 
-    /// 전체 보기의 쉬운 한 줄 `{headline, todo}` (ADR 0165). 가벼운 모델을 찾지 못하면 비싼 모델을 저절로 쓰지 않고 null 을 준다.
+    /// 전체 보기의 쉬운 한 줄과 할 일 `{headline, todo, kind}` (ADR 0165, 0167). 가벼운 모델을 찾지 못하면 비싼 모델을 저절로 쓰지 않고 null 을 준다.
+    /// 판정 모델을 골랐으면 종류는 그 모델이 정하고, 한 줄을 끈 채로도 종류만 준다.
     pub async fn session_brief(self: &Arc<Self>, profile_id: &JsValue, id: &str) -> Result<JsValue> {
-        let key = format!("brief\n{}\n{}\n{id}", jv::map_key(profile_id), self.store.lang().tag());
+        // 설정이 다른 요청은 합치지 않는다. 다른 창에서 모델을 막 바꿨을 때 옛 모델의 답을 받지 않는다.
+        let profile = learning::profile(&self.store, profile_id).await?;
+        let settings = format!("{:?} {}", self.brief_wanted(&profile), stringify(profile.get("lightModel")).unwrap_or_default());
+        let key = format!("brief\n{}\n{}\n{settings}\n{id}", jv::map_key(profile_id), self.store.lang().tag());
         let (this, profile_id, id) = (self.clone(), profile_id.clone(), id.to_string());
         self.coalesce(key, async move { this.brief_now(&profile_id, &id).await }).await
     }
 
+    /// (한 줄을 쓰는가, 판정 모델). 키가 없는 판정 모델은 고르지 않은 것과 같다.
+    fn brief_wanted(&self, profile: &JsValue) -> (bool, Option<&'static str>) {
+        (!matches!(profile.get("autoBrief"), JsValue::Bool(false)), judge::known(profile.get("judge")).filter(|id| self.judges.ready(id)))
+    }
+
     async fn brief_now(&self, profile_id: &JsValue, id: &str) -> Result<JsValue> {
         let lang = self.store.lang();
-        let on = |profile: &JsValue| !matches!(profile.get("autoBrief"), JsValue::Bool(false));
-        if !on(&learning::profile(&self.store, profile_id).await?) {
+        let idle = (false, None);
+        let asked = self.brief_wanted(&learning::profile(&self.store, profile_id).await?);
+        if asked == idle {
             return Ok(JsValue::Null);
         }
         // 이 컴퓨터의 세션이면 다른 컴퓨터의 목록을 기다리지 않는다(꺼진 컴퓨터가 있으면 세션마다 몇 초씩 밀린다).
@@ -971,38 +982,69 @@ impl<E: Explainer> Ask<E> {
             return Err(Error::new(404, t(lang, "server.about.no_session")));
         };
         let transcript = self.catalog.transcript(id).await?;
-        let input = brief::input(&brief::last_said(&transcript), &jv::string_or_empty(entry.get("waiting")));
-        if input == brief::input("", "") {
+        let (last, question) = (brief::last_said(&transcript), jv::string_or_empty(entry.get("waiting")));
+        let input = brief::input(&last, &question);
+        if last.is_empty() && question.is_empty() {
             return Ok(JsValue::Null);
         }
         // 화면이 어느 말로 만든 것인지 알게 목록의 표를 함께 준다. 같은 요청을 합칠 때 옛 결과를 새것으로 알지 않는다.
         let said = entry.get("said").clone();
-        let answer = |made: &brief::Brief| object([("headline", s(&made.headline)), ("todo", s(&made.todo)), ("said", said.clone())]);
-        if let Some(saved) = brief::lookup(&self.store, lang, id, &input).await {
-            return Ok(answer(&saved));
+        let answer = |made: &brief::Brief| object([("headline", s(&made.headline)), ("todo", s(&made.todo)), ("kind", s(made.kind)), ("said", said.clone())]);
+        // 질문 도구로 물었으면 종류는 기록에 있다(목록의 `choice`). 판정 모델은 말로만 부탁한 것을 가린다.
+        let judge = asked.1.filter(|_| question.is_empty());
+        // 한 줄과 판정은 따로 저장해, 한쪽이 실패하거나 모델을 바꿔도 이미 산 것을 다시 사지 않는다.
+        let line = if asked.0 { brief::lookup(&self.store, &brief::line_key(lang, id), &input).await } else { None };
+        let picked = match judge {
+            Some(judge) => brief::lookup(&self.store, &brief::judge_key(judge, id), &input).await.map(|saved| saved.kind),
+            None => None,
+        };
+        if line.is_some() == asked.0 && picked.is_some() == judge.is_some() {
+            return Ok(brief::Brief::of(line, picked).map_or(JsValue::Null, |made| answer(&made)));
         }
         let _turn = self.brief_turn.acquire().await.map_err(|_| Error::cancelled())?;
         let current = learning::profile(&self.store, profile_id).await?;
         // 설명용으로 고른 모델은 보지 않는다. 묻지 않은 일이라 그 세션이 이미 쓰는 회사 안에서만 고른다.
         let host = jv::string_or_empty(entry.get("provider"));
-        let base = models::sure_model(&models::session_model(&transcript, &host).await, &host);
-        let model = models::light_model(current.get("lightModel"), &base, lang).await?;
-        if !model.truthy() || (!models::is_light(&model) && current.get("lightModel").is_nullish()) {
-            return Ok(JsValue::Null);
-        }
+        // 모델 목록을 읽지 못해도 판정은 한다. 그 오류는 한 줄의 실패로 둔다.
+        let model = if asked.0 && line.is_none() {
+            let base = models::sure_model(&models::session_model(&transcript, &host).await, &host);
+            models::light_model(current.get("lightModel"), &base, lang).await
+        } else {
+            Ok(JsValue::Null)
+        };
+        let model = model.map(|model| if models::is_light(&model) || !current.get("lightModel").is_nullish() { model } else { JsValue::Null });
         // 차례와 모델 목록을 기다리는 동안 설정을 껐거나 모델을 바꿨을 수 있다. 부르기 바로 전에 본다.
         let latest = learning::profile(&self.store, profile_id).await?;
-        if !on(&latest) || latest.get("lightModel") != current.get("lightModel") {
+        if self.brief_wanted(&latest) != asked || latest.get("lightModel") != current.get("lightModel") {
             return Ok(JsValue::Null);
         }
         // Claude Code 와 Codex 세션은 그 도구의 설정이 곧 세션이 쓰던 곳이다.
         let omp_only = current.get("lightModel").is_nullish() && !["claude", "codex"].contains(&host.as_str());
-        let call = Once { input: &input, lang, omp_only, ..Once::new(&self.prompts.brief[lang as usize], "위 말을 상황판 형식으로 줄여 출력한다.", &model) };
-        let raw = self.explainer.once(call).await?;
-        let made = brief::parse_brief(&raw).ok_or_else(|| Error::new(502, t(lang, "server.about.unreadable")))?;
-        let _file = self.brief_file.lock().await;
-        brief::save(&self.store, lang, id, &input, &made).await?;
-        Ok(answer(&made))
+        let write = async {
+            let model = match model {
+                Ok(model) if model.truthy() => model,
+                Ok(_) => return Ok(line),
+                Err(e) => return Err(e),
+            };
+            let call = Once { input: &input, lang, omp_only, ..Once::new(&self.prompts.brief[lang as usize], "위 말을 상황판 형식으로 줄여 출력한다.", &model) };
+            let made = brief::parse_brief(&self.explainer.once(call).await?).ok_or_else(|| Error::new(502, t(lang, "server.about.unreadable")))?;
+            let _file = self.brief_file.lock().await;
+            brief::save(&self.store, &brief::line_key(lang, id), &input, &made).await?;
+            Ok(Some(made))
+        };
+        let pick = async {
+            let Some(judge) = judge.filter(|_| picked.is_none()) else { return Ok::<_, Error>(picked) };
+            let Some(kind) = self.judges.kind(judge, &last).await else { return Ok(None) };
+            let _file = self.brief_file.lock().await;
+            brief::save(&self.store, &brief::judge_key(judge, id), &input, &brief::Brief::bare(kind)).await?;
+            Ok(Some(kind))
+        };
+        // 한쪽이 실패해도 다른 쪽은 보여 준다. 판정이 실패하면 한 줄을 쓴 모델의 종류를 쓴다.
+        let (line, picked) = tokio::join!(write, pick);
+        match (line, picked) {
+            (Err(e), Ok(None) | Err(_)) => Err(e),
+            (line, picked) => Ok(brief::Brief::of(line.unwrap_or(None), picked.unwrap_or(None)).map_or(JsValue::Null, |made| answer(&made))),
+        }
     }
 
     /// 이 프로필의 지금 언어 사전 풀이.

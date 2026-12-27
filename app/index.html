@@ -774,10 +774,7 @@
   .settings-tabs [role=tab][aria-selected="true"] { color:var(--ink); background:light-dark(var(--panel), var(--btn-in)); box-shadow:var(--shadow-sm) }
   .size-row { margin:0 }
   .quick-icon { display:none }
-  .chat-toolbar { display:flex; align-items:center; justify-content:flex-start; gap:8px; margin-bottom:-10px }
   .chat-sort-pill { display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px; border:1px solid transparent; border-radius:999px; background:var(--btn-face); color:var(--ink-soft); font:inherit; font-size:12px; font-weight:500; line-height:1; cursor:pointer }
-  /* 작업 칸 카드 목록 맨 위의 정렬 알약(ADR 0130). 대화 칸과 같은 알약이고 카드 간격(10px)에 맞춰 아래 여백이 없다. */
-  #flow > .chat-toolbar { margin:0 }
   .chat-sort-pill svg { width:12px; height:12px; flex:none }
   .log-more { height:1px; flex:none }
   .past-threads { padding-top:12px; min-width:0 }
@@ -825,6 +822,8 @@
   /* 줄 끝의 알약 버튼은 면이 옅고 끝이 둥글어 같은 18px 이면 왼쪽으로 들어가 보인다. 오른쪽 여백을 12px 로 줄인다(ADR 0150). 버튼이 오른쪽 끝에 서는 목록과 입력 줄 카드도 같다. */
   .set-trail:has(> .control:last-child) { margin-right:-6px }
   :is(#settings, #aiBox) .set-pad:has(.peer-list, .peer-form) { padding-right:12px }
+  .judge-note { margin:0; color:var(--mute); font-size:var(--fs-sub); line-height:1.55 }
+  .connect-steps { margin:0; line-height:1.6; white-space:pre-line } #connectLink { align-self:flex-start; text-align:left } #connectSave { align-self:flex-start }
   .set-link { color:var(--accent-ink); text-align:right; text-decoration:none; overflow-wrap:anywhere } .set-link:is(:hover, :focus-visible) { text-decoration:underline; text-underline-offset:3px }
   .select-pick { display:inline-flex; align-items:center; justify-content:flex-end; gap:4px; min-width:0; max-width:100%; color:var(--ink-soft); font-size:var(--fs-body); line-height:1.35 }
   .select-pick.own-hit { position:relative; flex:1 1 130px; min-height:34px; padding:0 4px }
@@ -1461,6 +1460,10 @@
           <span class="set-lead"><span class="set-ico"><i data-icon="align-left" data-size="15"></i></span><label for="workLines">{{t:settings.work.lines}}</label></span>
           <span class="set-trail"><select id="workLines"><option value="0">{{t:settings.work.lines.n0}}</option><option value="2">{{t:settings.work.lines.n2}}</option><option value="4">{{t:settings.work.lines.n4}}</option></select></span>
         </div>
+        <div class="set-row">
+          <span class="set-lead"><span class="set-ico"><i data-icon="arrow-up-down" data-size="15"></i></span><label for="workOrder">{{t:settings.order}}</label></span>
+          <span class="set-trail"><select id="workOrder"><option value="newest">{{t:settings.order.newest}}</option><option value="oldest">{{t:settings.order.oldest}}</option></select></span>
+        </div>
       </section>
     </div>
   </section>
@@ -1480,6 +1483,10 @@
         <div class="set-row">
           <span class="set-lead"><span class="set-ico"><i data-icon="layout-list" data-size="15"></i></span><label for="chatWidth">{{t:settings.chat_width.label}}</label></span>
           <span class="set-trail"><select id="chatWidth"><option value="xs">{{t:settings.chat_width.xs}}</option><option value="sm">{{t:settings.chat_width.sm}}</option><option value="md">{{t:settings.chat_width.md}}</option><option value="lg">{{t:settings.chat_width.lg}}</option><option value="xl">{{t:settings.chat_width.xl}}</option></select></span>
+        </div>
+        <div class="set-row">
+          <span class="set-lead"><span class="set-ico"><i data-icon="arrow-up-down" data-size="15"></i></span><label for="chatOrder">{{t:settings.order}}</label></span>
+          <span class="set-trail"><select id="chatOrder"><option value="newest">{{t:settings.order.newest}}</option><option value="oldest">{{t:settings.order.oldest}}</option></select></span>
         </div>
       </section>
     </div>
@@ -1546,6 +1553,16 @@
       <section class="set-card">
         <div class="set-row"><span class="set-lead"><span class="set-ico"><i data-icon="bot" data-size="15"></i></span><label for="lightModel">{{t:settings.model.pick}}</label></span><span class="set-trail"><select id="lightModel" disabled><option value="">{{t:settings.light.auto}}</option></select></span></div>
         <label class="set-row"><span class="set-lead"><span class="set-ico"><i data-icon="layout-list" data-size="15"></i></span><span>{{t:settings.light.brief}}</span></span><input type="checkbox" class="switch" id="autoBrief" disabled></label>
+        <div class="set-row"><span class="set-lead"><span class="set-ico"><i data-icon="list" data-size="15"></i></span><label for="judge">{{t:settings.judge.label}}</label></span><span class="set-trail"><select id="judge" disabled><option value="">{{t:settings.judge.with_light}}</option></select></span></div>
+        <p id="judgeNote" class="set-pad judge-note" hidden></p>
+        <form id="connectForm" class="set-pad" hidden>
+          <strong id="connectTitle"></strong>
+          <p id="connectSteps" class="connect-steps"></p>
+          <a id="connectLink" class="set-link" target="_blank" rel="noopener">{{t:settings.connect.site}}</a>
+          <input id="connectKey" type="password" autocomplete="off" spellcheck="false" aria-label="{{t:settings.connect.key}}" placeholder="{{t:settings.connect.key}}">
+          <button id="connectSave" type="submit"></button>
+          <p id="connectNotice" class="notice" role="status"></p>
+        </form>
       </section>
       <p id="lightNotice" class="notice set-sec-foot" role="status"></p>
     </div>
@@ -1881,6 +1898,10 @@ if (saved("palette") !== null && saved("palette") !== palette) remember("palette
 let sessionRequest = 0, reviewRequest = 0, evidenceRequest = 0, sessionsRequest = 0;
 let refreshedAt = null, refreshFailed = false, glossary = [], historyLoading = false;
 const pastByThread = new Map(), preferencesPending = new Set();
+/** 짧은 정리에 권하는 모델과 판정 모델(ADR 0167). 연결되지 않은 것도 이름과 가입할 곳을 담는다. */
+let modelGuide = { suggested: [], judges: [], keyEntry: false };
+/** 연결 안내를 열어 둔 선택창과 고른 것 {field, id, owner(프로필)}. */
+let connecting = null, shownConnect = null;
 let modelCatalog = null, modelCatalogLoading = false, modelCatalogError = "", modelFormProfileId = null, modelDraft = "", sessionModelInfo = null;
 let prefetchInfo = null, prefetchFailed = false;
 const eventCards = new Map();
@@ -2393,13 +2414,44 @@ function renderModelScopeCount() {
   $("#modelScopeClear").disabled = !p || preferencesPending.has(profileId);
 }
 
-/** 짧은 정리에 쓸 모델 목록. 저장된 모델이 목록에 없어도 고른 값은 그대로 보인다. */
+/** 짧은 정리에 쓸 모델과 할 일 구분 모델의 목록. 저장된 모델이 목록에 없어도 고른 값은 그대로 보이고, 연결되지 않은 것은 고르면 가입 안내를 연다. */
 function renderLightModel() {
-  const p = profiles.find((entry) => entry.id === profileId), select = $("#lightModel"), auto = el("option", null, t("settings.light.auto")); auto.value = "";
-  select.replaceChildren(auto, ...(modelCatalog ?? []).map((model) => { const option = el("option", null, `${model.name} (${model.selector})`); option.value = model.selector; return option; }));
-  const chosen = p?.lightModel ?? "";
-  if (chosen && ![...select.options].some((option) => option.value === chosen)) { const option = el("option", null, chosen); option.value = chosen; select.append(option); }
-  select.value = chosen; select.disabled = !p;
+  const p = profiles.find((entry) => entry.id === profileId), select = $("#lightModel"), judge = $("#judge");
+  const option = (label, value) => { const node = el("option", null, label); node.value = value; return node; };
+  const named = (entry, ready) => ready ? entry.name : t("settings.connect.needed", { name: entry.name });
+  const group = (label, nodes) => { const box = el("optgroup"); box.label = label; box.append(...nodes); return box; };
+  const best = modelGuide.suggested, listed = new Set(best.map((entry) => entry.selector)), rest = (modelCatalog ?? []).filter((model) => !listed.has(model.selector));
+  select.replaceChildren(option(t("settings.light.auto"), ""),
+    ...(best.length ? [group(t("settings.light.suggested"), best.map((entry) => option(entry.selector ? `${entry.name} (${entry.selector})` : named(entry, false), entry.selector ?? `connect:${entry.id}`)))] : []),
+    ...(rest.length ? [group(t("settings.light.others"), rest.map((model) => option(`${model.name} (${model.selector})`, model.selector)))] : []));
+  judge.replaceChildren(option(t("settings.judge.with_light"), ""), ...modelGuide.judges.map((entry) => option(named(entry, entry.ready), entry.id)));
+  for (const [box, chosen] of [[select, p?.lightModel ?? ""], [judge, p?.judge ?? ""]]) {
+    if (chosen && ![...box.options].some((node) => node.value === chosen)) box.append(option(chosen, chosen));
+    box.value = chosen; box.disabled = !p;
+  }
+  if (connecting && connecting.owner !== profileId) connecting = null;
+  // 고른 판정 모델의 키가 사라졌으면 다시 넣는 안내를 연다.
+  const lost = modelGuide.judges.some((entry) => entry.id === p?.judge && !entry.ready);
+  const target = connecting ?? (lost ? { field: "judge", id: p.judge, owner: profileId } : null);
+  if (target) (target.field === "judge" ? judge : select).value = target.field === "judge" ? target.id : `connect:${target.id}`;
+  renderConnect(target);
+  // 고른 판정 모델이 있으면 글이 어디로 가는지 늘 적는다.
+  const note = $("#judgeNote"), used = modelGuide.judges.find((entry) => entry.id === judge.value);
+  note.hidden = !used; note.textContent = used ? t(`settings.judge.${used.id}`) : "";
+}
+/** 연결 안내: 가입할 곳, 순서, 키를 넣는 칸. 키는 서버가 확인하고 저장하며 화면에 다시 오지 않는다. */
+function renderConnect(target) {
+  const form = $("#connectForm"), key = target?.field === "judge", closed = key && !modelGuide.keyEntry;
+  const entry = target && (key ? modelGuide.judges : modelGuide.suggested).find((item) => item.id === target.id);
+  // 다른 안내로 바뀌면 쓰던 키를 지운다. 한 회사의 키가 다른 회사로 가지 않는다.
+  if (`${target?.owner} ${target?.field} ${target?.id}` !== `${shownConnect?.owner} ${shownConnect?.field} ${shownConnect?.id}`) { $("#connectKey").value = ""; $("#connectNotice").textContent = ""; }
+  form.hidden = !entry; shownConnect = target;
+  if (!entry) return;
+  $("#connectTitle").textContent = t("settings.connect.title", { name: entry.name });
+  $("#connectSteps").textContent = t(`settings.connect.${entry.id}`) + (closed ? `\n${t("settings.connect.remote")}` : "");
+  $("#connectLink").href = entry.url;
+  $("#connectKey").hidden = !key || closed; $("#connectSave").hidden = closed;
+  $("#connectSave").textContent = t(key ? "settings.connect.save" : "settings.connect.again");
 }
 
 function renderModelSettings() {
@@ -2450,13 +2502,15 @@ async function loadSessionModel(c) {
   } catch { /* 표시만 못 한다. 설명은 서버가 같은 규칙으로 정한다. */ }
 }
 
+function keepGuide(body) { if (body?.judges) modelGuide = { suggested: body.suggested ?? [], judges: body.judges, keyEntry: body.keyEntry === true && !RELAY }; }
 async function loadModelCatalog() {
   if (modelCatalogLoading) return;
   modelCatalogLoading = true; modelCatalogError = ""; renderModelSettings();
   try {
     const result = await server.json("/api/models");
+    keepGuide(result);
     modelCatalog = result.models.slice().sort((a, b) => a.provider.localeCompare(b.provider) || a.name.localeCompare(b.name));
-  } catch (error) { modelCatalogError = error.message; }
+  } catch (error) { modelCatalogError = error.message; keepGuide(error.body); }
   finally { modelCatalogLoading = false; renderModelSettings(); }
 }
 
@@ -3675,13 +3729,16 @@ const briefOf = (s) => briefs.get(s.id)?.brief ?? null;
 const todoOf = (s) => briefs.get(s.id)?.key === briefKey(s) ? briefOf(s)?.todo : "";
 const todoKey = (s) => `${profileId} ${s.id} ${briefKey(s)}`;
 const age = (s) => Date.now() - time(s.updated);
-/** 사용자가 볼 일: choose(에이전트가 고를 답을 기다린다), type(글로 쓸 답을 기다린다), check(에이전트의 마지막 말에 내가 할 일이 있다). 없으면 null. */
+/** 사용자가 볼 일: choose(고를 답을 기다린다), type(글로 쓸 답을 기다린다), check(밖에서 직접 하거나 볼 일이 있다). 없으면 null. 질문 도구로 물은 것은 기록으로, 말로만 부탁한 것은 모델이 고른 종류(ADR 0167)로 정한다. */
 const NEEDS = ["choose", "type", "check"], NEED_ICONS = { choose: "list", type: "message-circle-question", check: "info" };
 function needOf(s) {
   if (isAuto(s) || s.closed === true) return null;
-  if (s.waiting && s.open !== false && age(s) < DAY_MS) return s.choice ? "choose" : "type";
-  return todoOf(s) && age(s) < TODO_MS && !doneTodos.has(todoKey(s)) ? "check" : null;
+  if (s.waiting) return !isAsked(s) ? null : s.choice ? "choose" : "type";
+  const kind = briefs.get(s.id)?.key === briefKey(s) ? briefOf(s)?.kind : null;
+  return NEEDS.includes(kind) && age(s) < TODO_MS && !doneTodos.has(todoKey(s)) ? kind : null;
 }
+/** 질문 도구로 물어 기다리는 중인가. 이때는 질문 원문을 보이고, 답하면 저절로 사라진다. */
+const isAsked = (s) => Boolean(s.waiting) && s.open !== false && age(s) < DAY_MS;
 /** "진행 중만 보기" 에 남는 세션: 일하는 중이거나 내가 볼 일이 남은 세션. */
 const isOpenWork = (s) => isWorking(s) || Boolean(needOf(s));
 const needText = (kind, n) => el("span", "need-text", n ? `${t(`web.state.${kind}`)} ${n}` : t(`web.state.${kind}`));
@@ -3711,14 +3768,16 @@ function overviewRow(s, need = null) {
   const b = button("", () => void openFromOverview(s), "ov-row"); b.title = shortPath(s); b.dataset.focus = `ov:${s.id}`;
   b.append(agentTile(s), el("small", "", placeOf(s)), el("small", "", rel(s.updated)));
   if (need) { const chip = el("span", `cat ${need === "check" ? "plan" : "question"}`); chip.innerHTML = icon(NEED_ICONS[need], 14); chip.append(t(`web.state.${need}`)); b.append(chip); }
-  b.append(el("b", "", need === "check" ? todoOf(s) : need ? s.waiting : headlineOf(s)));
-  if (need) b.append(el("p", "", need === "check" ? briefOf(s).headline : t("web.overview.answer_there", { agent: agentLabel(s.provider) })));
+  const main = need && isAsked(s) ? s.waiting : (need && todoOf(s)) || headlineOf(s), under = need && !isAsked(s) && briefOf(s)?.headline;
+  b.append(el("b", "", main));
+  const hint = under && under !== main ? under : need && need !== "check" ? t("web.overview.answer_there", { agent: agentLabel(s.provider) }) : "";
+  if (hint) b.append(el("p", "", hint));
   return b;
 }
 const overviewItem = (...nodes) => { const item = el("article", "ov-item"); item.append(...nodes); return item; };
 function needItem(s) {
   const need = needOf(s), item = overviewItem(overviewRow(s, need));
-  if (need !== "check") return item;
+  if (isAsked(s)) return item;
   const done = button("", () => { doneTodos.add(todoKey(s)); doneTodos = new Set([...doneTodos].slice(-200)); remember("overviewDone", [...doneTodos].join("\n")); renderSessions(); }, "icon-btn");
   done.innerHTML = icon("circle-check", 16); done.dataset.tip = t("web.overview.dismiss"); done.setAttribute("aria-label", t("web.overview.dismiss")); done.dataset.focus = `od:${s.id}`;
   item.append(done);
@@ -3787,7 +3846,7 @@ $("#viewPick").onchange = () => showOverview($("#viewPick").value === "overview"
 let briefTurn = 0;
 async function loadBriefs() {
   const p = profiles.find((entry) => entry.id === profileId), mine = briefTurn;
-  if (briefing || !profilesReady || !p || p.autoBrief === false) return;
+  if (briefing || !profilesReady || !p || (p.autoBrief === false && !p.judge)) return;
   briefing = true;
   try {
     const wanted = sessions.filter((s) => !isAuto(s) && s.closed !== true && age(s) < TODO_MS).sort((a, b) => time(b.updated) - time(a.updated)).slice(0, BRIEF_MAX).filter((s) => briefs.get(s.id)?.key !== briefKey(s));
@@ -4139,22 +4198,6 @@ function optionList(options, c, card) {
   return ul;
 }
 
-/** 정렬 알약 한 줄(대화 칸, 작업 칸 공용, ADR 0130). 누르면 onToggle 이 순서를 바꾸고, 알약 글은 지금 순서다. */
-function sortToolbar(id, label, order, onToggle) {
-  const bar = el("div", "chat-toolbar"), sortBtn = button("", onToggle, "chat-sort-pill");
-  sortBtn.id = id; sortBtn.setAttribute("aria-label", label); sortBtn.title = label;
-  sortBtn.innerHTML = `${icon("arrow-up-down", 12)}<span>${t(order === "newest" ? "web.chat.sort.newest" : "web.chat.sort.oldest")}</span>`;
-  bar.append(sortBtn);
-  return bar;
-}
-function makeChatSortToolbar() {
-  return sortToolbar("chatSortBtn", t("web.chat.sort.label"), chatOrder, () => {
-    chatOrder = chatOrder === "newest" ? "oldest" : "newest";
-    remember("chatOrder", chatOrder);
-    renderThread({ top: true });
-  });
-}
-
 function renderTurnNodes(r, c, source) {
   const nodes = [questionNode(r.question, r.display, source ? null : r.focus)];
   if (r.steers?.length) {
@@ -4177,7 +4220,6 @@ function renderThread({ top = false } = {}) {
     : threadRecords.filter((record) => inThread(record, "") || !cardByThread.has(record.thread));
   const activeJobs = client.manual.filter((job) => job.thread === key && job.view.nodes);
   state.latest = rows.at(-1)?.answer ?? null;
-  if (rows.length || activeJobs.length) log.append(makeChatSortToolbar());
   const ordered = chatOrder === "newest" ? [...rows].reverse() : rows;
   if (chatOrder === "newest") {
     for (const job of [...activeJobs].reverse()) log.append(...job.view.nodes);
@@ -4263,14 +4305,9 @@ function displayOf(question) {
 /** 사용자가 읽던 위치를 지킨다. 최신순이면 맨 위, 과거순이면 맨 아래에 새 문답을 붙인다. */
 function appendKeepingPlace(box, nodes, force = false) {
   box.querySelector(":scope > .empty")?.remove();
-  let toolbar = box.querySelector(":scope > .chat-toolbar");
-  if (!toolbar) {
-    toolbar = makeChatSortToolbar();
-    const src = box.querySelector(":scope > .thread-source");
-    if (src) src.after(toolbar); else box.prepend(toolbar);
-  }
   if (chatOrder === "newest") {
-    toolbar.after(...nodes);
+    const source = box.querySelector(":scope > .thread-source");
+    if (source) source.after(...nodes); else box.prepend(...nodes);
     if (force || box.scrollTop < 80) box.scrollTop = 0;
     return;
   }
@@ -4280,31 +4317,24 @@ function appendKeepingPlace(box, nodes, force = false) {
 }
 const toLog = (nodes, force = false) => appendKeepingPlace($("#log"), nodes, force);
 /**
- * 작업 카드는 기본으로 최신이 맨 위이고, 카드가 둘 이상이면 목록 맨 위 정렬 알약으로 과거순(오래된 것이 맨 위)으로 바꾼다(ADR 0130, 고른 순서는 기기에 기억).
+ * 작업 카드는 기본으로 최신이 맨 위이고, 설정 > 작업에서 과거순(오래된 것이 맨 위)으로 바꾼다(ADR 0167, 고른 순서는 기기에 기억).
  * 최신순에서 아래를 읽는 중이면 새 카드가 위에 붙어도 읽던 위치를 지킨다. 모바일 목록 끝의 세션 전체 대화 버튼(.flow-all)은 늘 맨 끝이다.
  */
 function toFlow(node) {
   const box = $("#flow"), before = box.scrollHeight, reading = box.scrollTop > 40;
   box.querySelector(":scope > .empty")?.remove();
-  const bar = box.querySelector(":scope > .chat-toolbar");
   if (workOrder === "oldest") box.insertBefore(node, box.querySelector(":scope > .flow-all"));
-  else if (bar) bar.after(node);
   else box.prepend(node);
-  syncFlowSort();
   if (workOrder === "newest" && reading) box.scrollTop += box.scrollHeight - before;
 }
-function syncFlowSort() {
-  const box = $("#flow"), bar = box.querySelector(":scope > .chat-toolbar");
-  if (box.querySelectorAll(":scope > .ev").length < 2) { bar?.remove(); return; }
-  if (bar) return;
-  box.prepend(sortToolbar("flowSortBtn", t("web.flow.sort.label"), workOrder, () => {
-    workOrder = workOrder === "newest" ? "oldest" : "newest";
-    remember("workOrder", workOrder);
-    const cards = [...box.querySelectorAll(":scope > .ev")].reverse(), old = box.querySelector(":scope > .chat-toolbar");
-    old.remove(); syncFlowSort();
-    box.querySelector(":scope > .chat-toolbar").after(...cards);
-    box.scrollTop = 0; $("#flowSortBtn").focus({ preventScroll: true });
-  }));
+/** 작업 카드와 대화의 순서(이 기기에만). 바꾸면 그려진 것도 바로 따른다. */
+function applyOrder(key, value) {
+  const order = value === "oldest" ? "oldest" : "newest", before = key === "chatOrder" ? chatOrder : workOrder;
+  $(`#${key}`).value = order;
+  if (order === before) return;
+  if (key === "chatOrder") { chatOrder = order; if (chatOpen) renderThread({ top: true }); return; }
+  workOrder = order;
+  const box = $("#flow"); box.prepend(...[...box.querySelectorAll(":scope > .ev")].reverse()); box.scrollTop = 0;
 }
 
 /** 최신순에서는 위(scrollTop=0)가 최신이고, 과거순에서는 맨 아래를 따라간다. */
@@ -5245,7 +5275,12 @@ for (const key of Object.keys(WORK_PREFS)) $(`#${key}`).onchange = () => { apply
 window.addEventListener("storage", (event) => {
   if (event.key !== null && !event.key.startsWith("docent.")) return;
   for (const key of Object.keys(WORK_PREFS)) if (event.key === null || event.key === `docent.${key}`) applyWorkPref(key, saved(key));
+  for (const key of ["workOrder", "chatOrder"]) if (event.key === null || event.key === `docent.${key}`) applyOrder(key, saved(key));
 });
+for (const key of ["workOrder", "chatOrder"]) {
+  applyOrder(key, saved(key));
+  $(`#${key}`).onchange = () => { const order = $(`#${key}`).value; applyOrder(key, order); remember(key, order); };
+}
 /** 대화 탭의 질문 보기(ADR 0093, 이 기기에만): 축약(기본)이나 원문 펼쳐 두기. 바꾸면 그려진 말풍선, 진행 중인 질문, 작은 창이 바로 따른다. */
 let questionFull = saved("questionView") === "full";
 $("#questionView").value = questionFull ? "full" : "short";
@@ -6067,11 +6102,41 @@ async function saveLight(body) {
     const p = await server.json(`/api/profiles/${encodeURIComponent(c.profileId)}`, { method: "PATCH", body });
     profiles = profiles.map((entry) => entry.id === p.id ? p : entry); resetBriefs();
     if (isCurrent(c)) $("#lightNotice").textContent = t("settings.light.saved");
+    return true;
   } catch (e) {
     if (isCurrent(c)) $("#lightNotice").textContent = t("settings.light.failed", { message: e.message });
+    return false;
   } finally { if (profileId === c.profileId) renderProfiles(); }
 }
-$("#lightModel").onchange = () => void saveLight({ lightModel: $("#lightModel").value || null });
+/** 연결되지 않은 것을 고르면 저장하지 않고 안내를 연다. 전에 고른 모델이 그대로 일한다. */
+function pickModel(field, value, missing) {
+  connecting = missing ? { field, id: missing, owner: profileId } : null; $("#connectKey").value = ""; $("#connectNotice").textContent = ""; $("#lightNotice").textContent = "";
+  if (missing) { renderLightModel(); $("#connectForm").scrollIntoView({ block: "nearest" }); } else void saveLight({ [field]: value || null });
+}
+$("#lightModel").onchange = () => { const value = $("#lightModel").value; pickModel("lightModel", value, value.startsWith("connect:") && value.slice(8)); };
+$("#judge").onchange = () => { const value = $("#judge").value; pickModel("judge", value, modelGuide.judges.some((entry) => entry.id === value && !entry.ready) && value); };
+$("#connectForm").onsubmit = async (event) => {
+  event.preventDefault();
+  const target = shownConnect;
+  if (!target || target.owner !== profileId || $("#connectSave").disabled) return;
+  connecting = target;
+  const notice = $("#connectNotice"); let value, done = "settings.light.saved";
+  $("#connectSave").disabled = true; notice.textContent = t("settings.connect.checking");
+  try {
+    if (target.field === "judge") {
+      const result = await server.json("/api/judge-key", { method: "POST", body: { id: target.id, key: $("#connectKey").value } });
+      modelGuide.judges = result.judges; value = target.id; done = result.saved ? "settings.connect.saved" : "settings.connect.saved_now";
+    } else {
+      await loadModelCatalog();
+      value = modelGuide.suggested.find((entry) => entry.id === target.id)?.selector;
+      if (!value) throw new Error(t("settings.connect.not_yet"));
+    }
+    if (connecting !== target) return;
+    connecting = null; $("#connectKey").value = ""; notice.textContent = "";
+    if (profileId === target.owner && await saveLight({ [target.field]: value })) $("#lightNotice").textContent = t(done);
+  } catch (error) { if (connecting === target) notice.textContent = error.message; }
+  finally { $("#connectSave").disabled = false; renderLightModel(); }
+};
 $("#autoBrief").onchange = () => void saveLight({ autoBrief: $("#autoBrief").checked });
 $("#codeContext").onchange = async () => {
   const c = capture(), on = $("#codeContext").checked;

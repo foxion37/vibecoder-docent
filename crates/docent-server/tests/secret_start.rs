@@ -312,26 +312,26 @@ async fn no_key_keeps_turn_end_cards() {
     assert!(live.wait_for("\"by\":\"turn\"", LONG).await, "{}", live.seen);
     assert!(!live.seen.contains("\"by\":\"jev\""));
     assert!(!server.app.jev.enabled());
-    // 두 이름을 모두 한 번씩만 읽었다(이름마다 스레드라 순서는 정해져 있지 않다).
+    // 세 이름을 모두 한 번씩만 읽었다(이름마다 스레드라 순서는 정해져 있지 않다).
     let mut calls = store.calls();
     calls.sort();
-    assert_eq!(calls, vec![secret::TELEGRAM_TOKEN.to_string(), secret::JEV_KEY.to_string()]);
+    assert_eq!(calls, vec![secret::TELEGRAM_TOKEN.to_string(), secret::GEMINI_KEY.to_string(), secret::JEV_KEY.to_string()]);
 }
 
 #[tokio::test]
 async fn env_beats_store_and_empty_env_means_off_without_touching_the_store() {
     // 값이 있으면 곧바로 켜진다(준비 줄이 on). 그 이름은 저장소에서 읽지 않는다.
     let store = Fake::new(0, Ok(Some("other")));
-    let (server, _) = start(&[(secret::JEV_KEY, KEY)], store.clone(), secret::DEADLINE, "http://127.0.0.1:1/").await;
+    let (server, _) = start(&[(secret::JEV_KEY, KEY), (secret::GEMINI_KEY, KEY)], store.clone(), secret::DEADLINE, "http://127.0.0.1:1/").await;
     assert!(server.lines().iter().any(|l| l.contains("jev: on, telegram: off")));
-    assert!(server.app.jev.enabled());
+    assert!(server.app.jev.enabled() && server.app.judges.ready("gemini"));
     tokio::time::sleep(Duration::from_millis(300)).await;
     assert_eq!(store.calls(), vec![secret::TELEGRAM_TOKEN.to_string()]);
     assert!(server.lines().iter().all(|l| !l.contains(KEY)));
 
     // 비어 있게 정한 변수는 끔이고 저장소를 읽지 않는다.
     let store = Fake::new(0, Ok(Some(KEY)));
-    let (server, _) = start(&[(secret::JEV_KEY, ""), (secret::TELEGRAM_TOKEN, "")], store.clone(), secret::DEADLINE, "http://127.0.0.1:1/").await;
+    let (server, _) = start(&[(secret::JEV_KEY, ""), (secret::GEMINI_KEY, ""), (secret::TELEGRAM_TOKEN, "")], store.clone(), secret::DEADLINE, "http://127.0.0.1:1/").await;
     tokio::time::sleep(Duration::from_millis(300)).await;
     assert!(store.calls().is_empty(), "{:?}", store.calls());
     assert!(!server.app.jev.enabled());
@@ -412,5 +412,5 @@ async fn store_is_read_once_per_name() {
     let app = Arc::new(app);
     open(&app, &get, Arc::new(Counting), secret::DEADLINE).await.unwrap();
     tokio::time::sleep(Duration::from_millis(500)).await;
-    assert_eq!(CALLS.load(Ordering::SeqCst), 2);
+    assert_eq!(CALLS.load(Ordering::SeqCst), 3);
 }

@@ -1,4 +1,4 @@
-//! `docent secret set <jev|telegram>`(계획 §6, ADR 0089 5절). 값은 숨김 입력이나 표준 입력으로만 받고 인자(argv)로는 받지 않으며, 화면과 오류에 다시 쓰지 않는다.
+//! `docent secret set <jev|gemini|telegram>`(계획 §6, ADR 0089 5절). 값은 숨김 입력이나 표준 입력으로만 받고 인자(argv)로는 받지 않으며, 화면과 오류에 다시 쓰지 않는다.
 //! 서버가 읽는 저장소와 같은 실행 파일(`docent`)이 저장한다. macOS 키체인은 자기 실행 파일이 만든 항목만 묻지 않고 읽기 때문이다(`docs/rust-spike-tauri.md`).
 //! 시험 도우미(디버그 빌드에서만): `DOCENT_TEST_SECRET_FILE=<파일>` 이면 OS 저장소 대신 그 파일(`이름=값` 줄)에 쓴다.
 use std::io::{self, IsTerminal, Read};
@@ -10,17 +10,25 @@ use docent_server::settings::process_env;
 
 use crate::cli::lang;
 
-/// `jev`, `telegram` 이나 환경변수 이름. 다른 글은 값일 수 있어서 오류에 되돌려 쓰지 않는다.
+/// `jev`, `gemini`, `telegram` 이나 환경변수 이름. 다른 글은 값일 수 있어서 오류에 되돌려 쓰지 않는다.
 fn secret_name(arg: &str) -> Option<&'static str> {
     match arg {
         "jev" | secret::JEV_KEY => Some(secret::JEV_KEY),
+        "gemini" | secret::GEMINI_KEY => Some(secret::GEMINI_KEY),
         "telegram" | secret::TELEGRAM_TOKEN => Some(secret::TELEGRAM_TOKEN),
         _ => None,
     }
 }
 
 fn label(name: &str) -> &'static str {
-    t(lang(), if name == secret::JEV_KEY { "cli.secret.jev_key" } else { "cli.secret.telegram_token" })
+    t(
+        lang(),
+        match name {
+            secret::JEV_KEY => "cli.secret.jev_key",
+            secret::GEMINI_KEY => "cli.secret.gemini_key",
+            _ => "cli.secret.telegram_token",
+        },
+    )
 }
 
 /// 숨김 입력 중에 처음 읽어 둔 터미널 설정. 시그널 처리기가 읽는다.

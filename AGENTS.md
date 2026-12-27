@@ -158,5 +158,6 @@
 - [0164 세션 목록도 색 점 대신 상표 로고](docs/decisions/0164-agent-logos-in-session-list.md)
 - [0165 전체 보기, 할 일과 답변 대기, 짧은 일은 가벼운 모델](docs/decisions/0165-overview-and-light-model.md)
 - [0166 전체 보기는 겹친 장 셋, 목록 고르기는 버튼 하나, 대화 폭은 다섯 단계](docs/decisions/0166-overview-sheets-one-list-menu-chat-width.md)
+- [0167 선택, 입력, 확인은 모델이 나누고, 구분만 하는 모델도 연결할 수 있다](docs/decisions/0167-model-sorts-todos-and-judge-models.md)
 - [0146 기본 색 테마 Docent-Purple, Tokyo Night 와 Gruvbox, 배치를 다시 하지 않는 접기, 화면째 내려오는 모바일 헤더](docs/decisions/0146-docent-purple-default-and-transform-only-fold.md)
 - [0145 겹친 드로어, 넓은 겹침 간격, 화면 움직임 끄기, 세션 칸 아래 버튼](docs/decisions/0145-stacked-drawers-wider-steps-and-motion-switch.md)

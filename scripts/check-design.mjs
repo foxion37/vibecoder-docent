@@ -637,8 +637,6 @@ async function main() {
 			const chatFeed = await tab.evaluate(`(async () => {
 				const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 				const noPastSection = !document.querySelector(".past-threads");
-				const sortBtn = document.querySelector("#chatSortBtn");
-				const sortPillOk = !!sortBtn && sortBtn.getBoundingClientRect().height <= 30 && getComputedStyle(sortBtn).fontSize === "12px";
 				const qsBefore = [...document.querySelectorAll("#log .q .q-text")].map((n) => n.textContent.trim());
 				const newestFirst = qsBefore.length === 4 && qsBefore[0].endsWith("6") && qsBefore[1].endsWith("5");
 				// 모바일 1행 프롬프트 창: 좌측 바로 질문 아이콘 버튼, 입력칸, 전송 버튼이 한 줄에 선다.
@@ -654,9 +652,9 @@ async function main() {
 				const lazyLoaded = qsAfter.length === 6 && qsAfter[5].endsWith("1");
 				log.scrollTop = 0;
 				await wait(60);
-				return { ok: noPastSection && sortPillOk && newestFirst && singleRowComposer && lazyLoaded, noPastSection, sortPillOk, newestFirst, singleRowComposer, ys, lazyLoaded, before: qsBefore.length, after: qsAfter.length };
+				return { ok: noPastSection && newestFirst && singleRowComposer && lazyLoaded, noPastSection, newestFirst, singleRowComposer, ys, lazyLoaded, before: qsBefore.length, after: qsAfter.length };
 			})()`);
-			if (!chatFeed.ok) throw new Error(`모바일 1행 입력창, 최신순 정렬 알약, 또는 과거 대화 스크롤 지연 생성이 맞지 않아요: ${JSON.stringify(chatFeed)}`);
+			if (!chatFeed.ok) throw new Error(`모바일 1행 입력창, 최신순, 또는 과거 대화 스크롤 지연 생성이 맞지 않아요: ${JSON.stringify(chatFeed)}`);
 			if (process.env.DESIGN_SHOTS) await shot(tab, `${process.env.DESIGN_SHOTS}${LANGUAGE}-390x844-past.webp`);
 			const menuOk = await tab.evaluate(`(async () => {
 				const wait = (ms) => new Promise((r) => setTimeout(r, ms));

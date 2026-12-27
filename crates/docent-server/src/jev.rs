@@ -11,6 +11,8 @@ use crate::settings::Env;
 
 const DEFAULT_URL: &str = "https://api.typesafe.ai/v1/systemone";
 const DEFAULT_MODEL: &str = "jev-latest";
+/// 할 일 종류 고르기(ADR 0167)에 쓰는 판. `jev-latest`(1.14)보다 잘 맞혀 못박는다. `TYPESAFE_MODEL` 이 있으면 그것을 쓴다.
+const KIND_MODEL: &str = "jev-1.16.0";
 const TIMEOUT: Duration = Duration::from_millis(8000);
 const STATE_MAX: i64 = 12_000;
 
@@ -48,6 +50,16 @@ impl Jev {
         }
     }
 
+    /// 비어 있을 때만 넣는다. 넣었으면 참.
+    pub fn fill_key(&self, key: String) -> bool {
+        let mut slot = self.key.write().unwrap_or_else(PoisonError::into_inner);
+        let empty = slot.is_none() && !key.is_empty();
+        if empty {
+            *slot = Some(key);
+        }
+        empty
+    }
+
     /// 감시자는 이 값으로 분류 모드를 정한다(`app/live.mjs:100`). 키가 늦게 들어오면 감시자가 다음 틱에 모드를 바꾼다.
     pub fn enabled(&self) -> bool {
         self.key.read().unwrap_or_else(PoisonError::into_inner).is_some()
@@ -56,7 +68,23 @@ impl Jev {
     /// state 에 대해 questions 를 한 번에 묻는다. 실패, 미설정이면 None. 응답의 `answers ?? null`.
     pub async fn judge(&self, state: &JsStr, questions: &JsValue) -> Option<JsValue> {
         let key = self.key.read().unwrap_or_else(PoisonError::into_inner).clone()?;
-        let body = JsValue::object([("state", JsValue::String(state.slice(0, Some(STATE_MAX)))), ("model", JsValue::str(&self.config.model)), ("questions", questions.clone())]);
+        self.call(&key, &self.config.model, state, questions).await.ok()
+    }
+
+    /// 할 일 종류 고르기. 판만 다르다.
+    pub async fn judge_kind(&self, state: &JsStr, questions: &JsValue) -> Option<JsValue> {
+        let key = self.key.read().unwrap_or_else(PoisonError::into_inner).clone()?;
+        self.try_kind(&key, state, questions).await.ok()
+    }
+
+    /// 아직 넣지 않은 키로 불러 본다. 실패는 HTTP 상태, 연결이나 읽기 실패면 None.
+    pub async fn try_kind(&self, key: &str, state: &JsStr, questions: &JsValue) -> Result<JsValue, Option<u16>> {
+        let model = if self.config.model == DEFAULT_MODEL { KIND_MODEL } else { &self.config.model };
+        self.call(key, model, state, questions).await
+    }
+
+    async fn call(&self, key: &str, model: &str, state: &JsStr, questions: &JsValue) -> Result<JsValue, Option<u16>> {
+        let body = JsValue::object([("state", JsValue::String(state.slice(0, Some(STATE_MAX)))), ("model", JsValue::str(model)), ("questions", questions.clone())]);
         let res = self
             .client
             .post(&self.config.url)
@@ -65,12 +93,12 @@ impl Jev {
             .body(stringify(&body).unwrap_or_default())
             .send()
             .await
-            .ok()?;
+            .map_err(|_| None)?;
         if !res.status().is_success() {
-            return None;
+            return Err(Some(res.status().as_u16()));
         }
-        let answers = parse(&res.text().await.ok()?).ok()?.get("answers").clone();
-        (!answers.is_nullish()).then_some(answers)
+        let answers = parse(&res.text().await.map_err(|_| None)?).map_err(|_| None)?.get("answers").clone();
+        if answers.is_nullish() { Err(None) } else { Ok(answers) }
     }
 }
 

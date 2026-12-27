@@ -16,6 +16,7 @@ pub mod files;
 pub mod glossary;
 mod http;
 pub mod jev;
+pub mod judge;
 pub mod jobs;
 pub mod jv;
 pub mod learning;
@@ -75,6 +76,8 @@ pub struct App {
     pub runner: Runner,
     pub ask: Arc<Ask<Runner>>,
     pub jev: Arc<Jev>,
+    /// 할 일 종류를 고르는 판정 모델(ADR 0167).
+    pub judges: Arc<judge::Judges>,
     /// 세션 지켜보기 장부(계획 §10 `SessionWatch`). 프로필 없는 구독과 미리 설명 허브가 함께 쓴다.
     pub watch: Arc<WatchRegistry>,
     pub hub: Arc<Hub>,
@@ -129,7 +132,8 @@ impl App {
                 hub.notify(session, profile, &payload);
             }
         });
-        let ask = Ask::new(Arc::new(runner.clone()), store.clone(), catalog.clone(), prompts, notify, jev.clone());
+        let judges = Arc::new(judge::Judges::new(jev.clone(), settings.gemini_url.clone()));
+        let ask = Ask::new(Arc::new(runner.clone()), store.clone(), catalog.clone(), prompts, notify, judges.clone());
         let hub = Hub::new(watch.clone(), ask.clone(), store.clone());
         let _ = hub_slot.set(Arc::downgrade(&hub));
         let relay = Arc::new(relay::RelayManager::new(settings.docent_home.clone(), settings.relay_url.clone(), settings.relay_app_url.clone()));
@@ -140,6 +144,7 @@ impl App {
             runner,
             ask,
             jev,
+            judges,
             watch,
             hub,
             live_connections: Arc::default(),

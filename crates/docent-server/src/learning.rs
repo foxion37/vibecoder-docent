@@ -48,6 +48,7 @@ pub async fn create_profile(store: &Store, name: &JsValue) -> Result<JsValue> {
                 ("codeContext", JsValue::Bool(true)),
                 ("lightModel", JsValue::Null),
                 ("autoBrief", JsValue::Bool(true)),
+                ("judge", JsValue::Null),
             ]);
             state.get_mut("profiles").and_then(JsValue::as_array_mut).expect("validated profiles").push(item.clone());
             Ok(item)
@@ -55,7 +56,7 @@ pub async fn create_profile(store: &Store, name: &JsValue) -> Result<JsValue> {
         .await
 }
 
-const PATCHABLE: [&str; 9] = ["name", "defaultDifficulty", "domainDifficulties", "model", "modelScope", "autoExplain", "codeContext", "lightModel", "autoBrief"];
+const PATCHABLE: [&str; 10] = ["name", "defaultDifficulty", "domainDifficulties", "model", "modelScope", "autoExplain", "codeContext", "lightModel", "autoBrief", "judge"];
 
 /// 프로필 설정을 고친다. 모르는 필드는 400 으로 거절한다(API 입력은 엄격하다). 검증이 프로필 조회보다 먼저다.
 pub async fn update_profile(store: &Store, id: &JsValue, patch: &JsValue) -> Result<JsValue> {
@@ -76,6 +77,9 @@ pub async fn update_profile(store: &Store, id: &JsValue, patch: &JsValue) -> Res
     }
     if has("lightModel") {
         selected_model(patch.get("lightModel"), lang).await?;
+    }
+    if has("judge") && !matches!(patch.get("judge"), JsValue::Null) && crate::judge::known(patch.get("judge")).is_none() {
+        return Err(Error::new(400, t(lang, "server.judge.unknown")));
     }
     let name = if present("name") { Some(name_of(patch.get("name"), lang)?) } else { None };
     if present("defaultDifficulty") && !DIFFICULTIES.iter().any(|d| is_str(patch.get("defaultDifficulty"), d)) {
@@ -122,6 +126,9 @@ pub async fn update_profile(store: &Store, id: &JsValue, patch: &JsValue) -> Res
             }
             if present("autoBrief") {
                 jv::set(item, "autoBrief", patch.get("autoBrief").clone());
+            }
+            if has("judge") {
+                jv::set(item, "judge", patch.get("judge").clone());
             }
             Ok(item.clone())
         })
