@@ -962,7 +962,11 @@ impl<E: Explainer> Ask<E> {
         if !on(&learning::profile(&self.store, profile_id).await?) {
             return Ok(JsValue::Null);
         }
-        let list = self.catalog.list(false).await?;
+        // 이 컴퓨터의 세션이면 다른 컴퓨터의 목록을 기다리지 않는다(꺼진 컴퓨터가 있으면 세션마다 몇 초씩 밀린다).
+        let mut list = self.catalog.list(true).await?;
+        if !list.iter().any(|entry| is_str(entry.get("id"), id)) {
+            list = self.catalog.list(false).await?;
+        }
         let Some(entry) = list.iter().find(|entry| is_str(entry.get("id"), id)) else {
             return Err(Error::new(404, t(lang, "server.about.no_session")));
         };
