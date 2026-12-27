@@ -11,8 +11,9 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use docent_core::herdr::{OpenMap, compare_sessions, herdr_entry_for, herdr_entry_for_id, map_sessions};
 use docent_core::i18n::{Lang, t};
 use docent_core::js::{JsObject, JsValue, cmp_utf16, js_round, parse, to_iso_string, trim, trim_start};
+use docent_core::evidence::source_hash;
 use docent_core::session_place::{auto_kind_of, clean_session_rules};
-use docent_core::session_recent::recent_line;
+use docent_core::session_recent::{recent_line, waiting_question};
 use docent_core::session_view::is_auto;
 use docent_core::work_map::WorkFacts;
 use docent_transcripts::redact::{redact_fields, redact_text, redact_transcript};
@@ -111,10 +112,21 @@ struct Meta {
     m: JsValue,
 }
 
+/// 전사 꼬리에서 읽은 것.
+#[derive(Clone, Default)]
+struct Recent {
+    /// 최근 작업 한 줄.
+    line: String,
+    /// 대답을 기다리는 질문.
+    waiting: String,
+    /// 마지막 말과 질문이 바뀌었는지 화면이 견줄 짧은 표.
+    said: String,
+}
+
 #[derive(Default)]
 struct Caches {
     metas: HashMap<PathBuf, Meta>,
-    recents: HashMap<PathBuf, (Option<SystemTime>, String)>,
+    recents: HashMap<PathBuf, (Option<SystemTime>, Recent)>,
     /// 최근에 쓴 것이 뒤. (경로, 판, 전사와 어댑터 층 사실)
     transcripts: Vec<(PathBuf, String, SessionText)>,
     places: HashMap<String, Option<Place>>,
@@ -570,7 +582,7 @@ impl Catalog {
         let inner = self.inner.clone();
         let mut described = blocking((self.lang)(), move || inner.describe_all(own, open_files.as_deref())).await?.into_iter();
         let mut out: Vec<JsValue> = out.into_iter().map(|session| session.or_else(|| described.next()).unwrap_or_default()).collect();
-        out.iter_mut().for_each(|session| redact_fields(session, &["title", "first", "recent"]));
+        out.iter_mut().for_each(|session| redact_fields(session, &["title", "first", "recent", "waiting"]));
         let mut seen: Vec<String> = Vec::new();
         for session in out.iter().filter(|s| !s.get("host").truthy() && !s.get("closed").truthy()) {
             if seen.len() >= acp::FOLDERS_MAX {
@@ -1039,9 +1051,15 @@ impl Inner {
         let mut out = spread(session);
         self.place_fields(&mut out, session, facts);
         // 자동 실행 세션은 짧은 카드로만 보여 최근 작업 꼬리를 읽지 않는다.
-        let line = if is_auto(session) { String::new() } else { self.recent(kind, root, &sid).unwrap_or_default() };
+        let Recent { line, waiting, said } = if is_auto(session) { Recent::default() } else { self.recent(kind, root, &sid).unwrap_or_default() };
         if !line.is_empty() {
             out.set("recent", s(&line));
+        }
+        if !waiting.is_empty() {
+            out.set("waiting", s(&waiting));
+        }
+        if !said.is_empty() {
+            out.set("said", s(&said));
         }
         if gone(session, facts) {
             out.set("closed", JsValue::Bool(true));
@@ -1080,8 +1098,8 @@ impl Inner {
         JsValue::Object(out)
     }
 
-    /// 최근 작업 한 줄. 파일이 바뀌었을 때만 꼬리를 다시 읽는다.
-    fn recent(&self, kind: &FileKind, root: &Path, sid: &str) -> Result<String> {
+    /// 최근 작업 한 줄과 대답을 기다리는 질문. 파일이 바뀌었을 때만 꼬리를 다시 읽는다.
+    fn recent(&self, kind: &FileKind, root: &Path, sid: &str) -> Result<Recent> {
         let path = self.file_of(kind, root, sid)?;
         let st = fs::metadata(&path)?;
         let mtime = st.modified().ok();
@@ -1089,18 +1107,32 @@ impl Inner {
             return Ok(line);
         }
         let size = st.len();
-        let mut line = String::new();
+        let mut recent = Recent::default();
         for bytes in RECENT_TAIL_BYTES {
             let tail = read_tail(&path, bytes, size)?;
-            line = recent_line(&kind.host.events(&tail).map_err(|e| Error::internal(e.0))?);
-            if !line.is_empty() || bytes >= size {
+            let mut events = kind.host.events(&tail).map_err(|e| Error::internal(e.0))?;
+            // 글을 줄이면 비밀값의 모양이 깨져 가리지 못할 수 있어, 줄이기 전에 가린다.
+            let last = events.iter().rposition(|ev| is_str(ev.get("kind"), "assistant") && ev.get("text").truthy());
+            if let Some(last) = last {
+                redact_fields(&mut events[last], &["text"]);
+            }
+            recent.line = recent_line(&events);
+            recent.waiting = waiting_question(&tail, |entry| {
+                let mut events = kind.host.events(entry).unwrap_or_default();
+                events.iter_mut().for_each(|ev| redact_fields(ev, &["text"]));
+                events
+            });
+            let words = last.map_or_else(String::new, |last| events[last].get("text").as_str().map(|text| text.to_utf8_lossy()).unwrap_or_default());
+            // 꼬리에 말이 없으면 비워 둔다. 화면은 마지막 출력 시각으로 견준다.
+            recent.said = if words.is_empty() && recent.waiting.is_empty() { String::new() } else { source_hash(&format!("{words}\n{}", recent.waiting))[..16].to_string() };
+            if !recent.line.is_empty() || bytes >= size {
                 break;
             }
         }
         if let Ok(mut c) = self.caches.lock() {
-            c.recents.insert(path, (mtime, line.clone()));
+            c.recents.insert(path, (mtime, recent.clone()));
         }
-        Ok(line)
+        Ok(recent)
     }
 
     fn transcript(&self, sid: &str) -> Result<SessionText> {
@@ -1191,6 +1223,47 @@ fn path_of(kind: &FileKind, root: &Path, sid: &str) -> Result<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_question_waits_only_until_it_is_answered() {
+        // 앱마다 실제 기록 모양: (질문, 대답, 대화가 아닌 뒤따르는 기록)
+        let claude = (
+            r#"{"type":"assistant","uuid":"a","message":{"role":"assistant","content":[{"type":"tool_use","id":"t","name":"AskUserQuestion","input":{"questions":[{"question":"배포할까요?","options":[{"label":"예"}]}]}}]}}"#,
+            r#"{"type":"user","uuid":"b","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t","content":"예"}]}}"#,
+            r#"{"type":"system","subtype":"status"}"#,
+        );
+        let codex = (
+            r#"{"type":"response_item","payload":{"type":"function_call","name":"request_user_input","arguments":"{\"questions\":[{\"question\":\"배포할까요?\",\"options\":[{\"label\":\"예\"}]}]}","call_id":"q"}}"#,
+            r#"{"type":"response_item","payload":{"type":"function_call_output","call_id":"q","output":"예"}}"#,
+            r#"{"type":"event_msg","payload":{"type":"token_count"}}"#,
+        );
+        let gemini = |status: &str| format!(r#"{{"id":"g","type":"gemini","content":"","toolCalls":[{{"id":"t","name":"ask_user","args":{{"questions":[{{"question":"배포할까요?","options":[{{"label":"예"}}]}}]}}{status}}}]}}"#);
+        let (open, answered) = (gemini(""), gemini(r#","status":"success""#));
+        let omp = (
+            r#"{"type":"message","id":"a","message":{"role":"assistant","content":[{"type":"toolCall","id":"c","name":"ask","arguments":{"html":"<form><fieldset><legend>배포할까요?</legend><label><input type=\"radio\" name=\"a\" value=\"y\"> 예</label></fieldset></form>"}}]}}"#,
+            r#"{"type":"message","id":"b","message":{"role":"toolResult","toolCallId":"c","toolName":"ask","content":[{"type":"text","text":"예"}]}}"#,
+            r#"{"type":"custom","customType":"status"}"#,
+        );
+        for (host, (question, answer, noise)) in [(Host::Claude, claude), (Host::Codex, codex), (Host::Omp, omp)] {
+            let waiting = |lines: &[&str]| waiting_question(&lines.join("\n"), |entry| host.events(entry).unwrap_or_default());
+            assert_eq!(waiting(&[question, noise]), "배포할까요?", "{host:?}");
+            assert_eq!(waiting(&[question, answer, noise]), "", "{host:?}");
+            assert_eq!(waiting(&[]), "");
+            for stop in [r#"{"type":"event_msg","payload":{"type":"turn_aborted"}}"#, r#"{"type":"event_msg","payload":{"type":"task_complete"}}"#, r#"{"type":"session_exit"}"#] {
+                assert_eq!(waiting(&[question, stop]), "", "{host:?} 멈춤");
+            }
+        }
+        let waiting = |lines: &[&str]| waiting_question(&lines.join("\n"), |entry| Host::Gemini.events(entry).unwrap_or_default());
+        assert_eq!(waiting(&[&open]), "배포할까요?");
+        assert_eq!(waiting(&[&answered]), "", "같은 기록에 결과가 있다");
+        assert_eq!(waiting(&[&gemini(r#", "status": "cancelled""#)]), "");
+        let set = |last: &str| format!(r#"{{"$set":{{"messages":[{{"id":"u","type":"user","content":"해 줘"}},{last}]}}}}"#);
+        assert_eq!(waiting(&[&set(&open)]), "배포할까요?", "다시 쓴 대화의 마지막이 질문이다");
+        assert_eq!(waiting(&[&set(&answered)]), "");
+        assert_eq!(waiting(&[&open, r#"{"$set":{"lastUpdated":"2026-12-27T00:00:00Z"}}"#]), "배포할까요?");
+        assert_eq!(waiting(&[&open, r#"{"$set":{"messages":[]}}"#]), "", "대화를 비웠다");
+        assert_eq!(waiting(&[&open, r#"{"id":"u","type":"user","content":"예"}"#]), "");
+    }
 
     #[test]
     fn repo_root_tells_same_named_repos_apart_and_joins_worktrees() {

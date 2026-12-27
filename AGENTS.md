@@ -156,5 +156,6 @@
 - [0162 비밀값 가림과 알림 카드](docs/decisions/0162-mask-secrets-and-alert-cards.md)
 - [0163 설정의 AI 에이전트 탭, ⓘ 설명, 상표 로고](docs/decisions/0163-settings-agents-tab-info-buttons-and-logos.md)
 - [0164 세션 목록도 색 점 대신 상표 로고](docs/decisions/0164-agent-logos-in-session-list.md)
+- [0165 전체 보기, 할 일과 답변 대기, 짧은 일은 가벼운 모델](docs/decisions/0165-overview-and-light-model.md)
 - [0146 기본 색 테마 Docent-Purple, Tokyo Night 와 Gruvbox, 배치를 다시 하지 않는 접기, 화면째 내려오는 모바일 헤더](docs/decisions/0146-docent-purple-default-and-transform-only-fold.md)
 - [0145 겹친 드로어, 넓은 겹침 간격, 화면 움직임 끄기, 세션 칸 아래 버튼](docs/decisions/0145-stacked-drawers-wider-steps-and-motion-switch.md)

@@ -77,10 +77,10 @@ crates/docent-core/src/conversations.rs	더 쉽게
 crates/docent-core/src/conversations.rs	요약하기
 crates/docent-core/src/conversations.rs	앞뒤 맥락도
 crates/docent-core/src/session_view.rs	기기
-crates/docent-core/src/session_view.rs	구동환경
+crates/docent-core/src/session_view.rs	AI 에이전트
 crates/docent-core/src/session_view.rs	프로젝트
 crates/docent-core/src/session_view.rs	봇
-crates/docent-core/src/session_view.rs	워커
+crates/docent-core/src/session_view.rs	하위 에이전트
 crates/docent-core/src/session_view.rs	오케스트레이션
 crates/docent-core/src/session_view.rs	짧은 시험
 crates/docent-core/src/session_view.rs	이 컴퓨터
@@ -141,6 +141,7 @@ crates/docent-server/src/glossary.rs	이 사용자의 사전에 적힌 쉬운 �
 crates/docent-server/src/ask.rs	위 단어를 사전 형식으로 풀이한다.
 crates/docent-server/src/ask.rs	위 문답 목록에서 용어를 뽑아 형식대로 출력한다.
 crates/docent-server/src/ask.rs	위 세션 정보로 이름과 설명을 만들어 형식대로 출력한다.
+crates/docent-server/src/ask.rs	위 말을 상황판 형식으로 줄여 출력한다.
 crates/docent-server/src/conversation.rs	## system\n\n(전사가 매우 길어 최근 부분만 제공해요. 잘린 부분은 근거로 인용하지 마세요.)\n\n{}
 crates/docent-server/src/conversation.rs	\n(바로잡기) {}
 crates/docent-server/src/conversation.rs	 (미리 설명 요청)
@@ -170,6 +171,7 @@ crates/docent-server/src/learning.rs	이전 설명 전략({strategy})과 다른 
 crates/docent-server/src/live.rs	\n\n[중간 기록 생략]\n\n
 crates/docent-server/src/wiki.rs	gloss 는 {언어}로 쓰고 예시가 한국어여도 따르지 않는다.
 crates/docent-server/src/about.rs	title 과 about 은 {언어}로 쓰고 위 예시가 한국어여도 따르지 않는다.
+crates/docent-server/src/brief.rs	headline 과 todo 는 {언어}로 쓰고 위 예시가 한국어여도 따르지 않는다.
 
 # 전사의 모델 표시(`(모델: X)`)를 읽는 기계용 표식
 crates/docent-server/src/models.rs	(모델: 

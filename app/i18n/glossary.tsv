@@ -22,11 +22,11 @@ ko	en	zh-CN	memo
 프로필	profile	档案	zh 는 配置档(설정 파일로 읽힘), 资料(자료로 읽힘)를 버리고 档案. 웹이 이미 学习档案
 질문 대상	question topic	提问对象
 질문(사건 카드 종류)	question	提问	zh 사건 카드 종류는 提问. 问题 는 문제나 이슈로도 읽혀 쓰지 않는다
-구동환경	agent	运行环境	세션을 돌리는 코딩 에이전트. en 은 둘 다 agent 라서 합성 문구에서 겹치지 않게 쓴다
+AI 에이전트	AI agent	AI 智能体	세션을 돌리는 코딩 에이전트. en 은 둘 다 agent 라서 합성 문구에서 겹치지 않게 쓴다
 기기	device	设备
 다른 기기에서 열기	Open from other devices	在其他设备上打开	설정 항목 이름이라 한 글자도 다르면 안 된다. 텔레그램과 서버 안내문도 같은 이름으로 따옴표로 가리킨다. 두 검토가 from 과 on 으로 갈렸고 웹 설정 제목(settings.share.title)이 정본이라 from
 작업 공간	workspace	工作区	Herdr 작업 공간
-서브에이전트	subagent	子智能体
+하위 에이전트	subagent	子智能体
 에이전트	agent	智能体	zh 代理 를 쓰지 않는다(언어 파일 포함)
 업데이트	update	更新	zh 升级 를 쓰지 않는다
 자동 실행	automated run	自动运行	Auto explain 과 헷갈리지 않게 automatic 이 아니라 automated

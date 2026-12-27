@@ -12,7 +12,7 @@ const MAX_TRANSCRIPT_BYTES = 80 * 1024 * 1024;
 const MAX_FRAME_BYTES = 1024 * 1024;
 
 /** 목록 항목에서 이 컴퓨터의 화면·정렬이 쓰는 필드만, 맞는 형식일 때만 남긴다. 모르는 필드와 다른 형식은 버린다. */
-const SESSION_TEXT_FIELDS = ["id", "provider", "title", "project", "repo", "cwd", "home", "started", "updated", "first", "worktree", "branch", "recent"];
+const SESSION_TEXT_FIELDS = ["id", "provider", "title", "project", "repo", "cwd", "home", "started", "updated", "first", "worktree", "branch", "recent", "waiting", "said"];
 export function cleanPeerSession(value) {
 	if (!value || typeof value !== "object" || typeof value.id !== "string" || !value.id) return null;
 	const out = {};

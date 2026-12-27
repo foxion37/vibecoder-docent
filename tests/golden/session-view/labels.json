@@ -98,12 +98,12 @@
     ],
     "LEVEL_LABEL": {
       "host": "기기",
-      "agent": "구동환경",
+      "agent": "AI 에이전트",
       "project": "프로젝트"
     },
     "AUTO_LABEL": {
       "bot": "봇",
-      "worker": "워커",
+      "worker": "하위 에이전트",
       "orchestration": "오케스트레이션",
       "probe": "짧은 시험"
     },

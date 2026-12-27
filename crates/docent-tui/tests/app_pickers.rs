@@ -61,7 +61,7 @@ async fn picking_a_session_opens_the_conversation_selector_on_the_newest_card_pr
     assert!(ui.selected_row().contains("첫 번째로 물어본 질문"), "{}", ui.screen());
     ui.key("\r").await;
     assert!(!ui.screen().contains("대화 선택"));
-    assert!(ui.screen().contains("AI 출력") && ui.screen().contains("Supabase Realtime"), "열린 카드는 AI 출력을 첫 메시지로 보인다\n{}", ui.screen());
+    assert!(ui.screen().contains("AI가 쓴 원문") && ui.screen().contains("Supabase Realtime"), "열린 카드는 AI 출력을 첫 메시지로 보인다\n{}", ui.screen());
     assert!(ui.screen().contains("Esc 대화 목록"));
     ui.key("\u{1b}").await;
     assert!(ui.screen().contains("대화 선택"), "대화 안의 Esc 는 목록으로");

@@ -32,7 +32,7 @@ impl About {
 }
 
 /// 공백을 하나로 줄이고 `max` 글자(문자 수)를 넘으면 끝을 `…` 로 줄인다.
-fn clip(text: &str, max: usize) -> String {
+pub(crate) fn clip(text: &str, max: usize) -> String {
     let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
     if text.chars().count() <= max {
         return text;

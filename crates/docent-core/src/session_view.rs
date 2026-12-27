@@ -23,10 +23,10 @@ pub fn local_host() -> Option<String> {
 
 /// 세션 목록 단계. 이 순서로 골라 들어간다.
 pub const LEVELS: [&str; 3] = ["host", "agent", "project"];
-pub const LEVEL_LABEL: [(&str, &str); 3] = [("host", "기기"), ("agent", "구동환경"), ("project", "프로젝트")];
+pub const LEVEL_LABEL: [(&str, &str); 3] = [("host", "기기"), ("agent", "AI 에이전트"), ("project", "프로젝트")];
 /// 자동 실행 종류와 화면 이름.
 pub const AUTO_LABEL: [(&str, &str); 4] =
-    [("bot", "봇"), ("worker", "워커"), ("orchestration", "오케스트레이션"), ("probe", "짧은 시험")];
+    [("bot", "봇"), ("worker", "하위 에이전트"), ("orchestration", "오케스트레이션"), ("probe", "짧은 시험")];
 pub const AUTO_KINDS: [&str; 4] = ["bot", "worker", "orchestration", "probe"];
 /// 구동환경 순서. 많이 쓰는 코딩 에이전트가 먼저, 나머지는 이름순.
 pub const AGENT_ORDER: [&str; 6] = ["omp", "claude", "codex", "antigravity", "gemini", "pi"];

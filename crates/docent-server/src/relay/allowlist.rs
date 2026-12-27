@@ -10,7 +10,7 @@ use crate::http::pathname;
 pub fn is_relay_allowed(method: &Method, path: &str) -> bool {
     let (get, post, patch) = (method == Method::GET, method == Method::POST, method == Method::PATCH);
     match path {
-        "/api/health" | "/api/profiles" | "/api/sessions" | "/api/session-about" | "/api/transcript" | "/api/prefetch" | "/api/models" | "/api/session-model"
+        "/api/health" | "/api/profiles" | "/api/sessions" | "/api/session-about" | "/api/session-brief" | "/api/transcript" | "/api/prefetch" | "/api/models" | "/api/session-model"
         | "/api/evidence" | "/api/glossary" | "/api/wiki" | "/api/history" | "/api/jobs" | "/api/live" | "/api/review/terms" | "/api/review/term"
         | "/api/review/topics" | "/api/review/topic" => get,
         "/api/session-prefs" | "/api/favorites" | "/api/folders" => get || post,

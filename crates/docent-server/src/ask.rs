@@ -23,6 +23,7 @@ use docent_core::work_map::{MapContext, WorkFacts, WorkMap, build_map};
 use tokio::sync::{oneshot, watch};
 
 use crate::about;
+use crate::brief;
 use crate::capacity::Capacity;
 use crate::catalog::{Catalog, repo_root};
 use crate::code_context;
@@ -61,6 +62,7 @@ pub struct Prompts {
     pub domains: String,
     pub keywords: [String; 3],
     pub about: [String; 3],
+    pub brief: [String; 3],
     pub glossary: [String; 3],
 }
 
@@ -81,6 +83,7 @@ impl Prompts {
             planner: per_lang("learning-planner", "txt", learning::planning_prompt)?,
             keywords: per_lang("keyword-extractor", "txt", wiki::keyword_prompt)?,
             about: per_lang("session-about", "txt", about::prompt)?,
+            brief: per_lang("session-brief", "txt", brief::prompt)?,
             glossary: per_lang("glossary-entry", "txt", glossary::prompt)?,
             domains: file("domain-classifier.txt", docent_core::depth::DOMAINS_PROMPT)?,
         })
@@ -287,6 +290,10 @@ pub struct Ask<E: Explainer> {
     extracting: Mutex<HashMap<String, Extracting>>,
     /// `session-about.json` 쓰기를 한 줄로 세운다.
     about_file: tokio::sync::Mutex<()>,
+    /// `session-brief.json` 쓰기를 한 줄로 세운다.
+    brief_file: tokio::sync::Mutex<()>,
+    /// 전체 보기를 열 때 여러 세션이 한꺼번에 모델을 부르지 않게 한다.
+    brief_turn: tokio::sync::Semaphore,
     /// `glossary.json` 쓰기를 한 줄로 세운다.
     glossary_file: tokio::sync::Mutex<()>,
     notify: Notify,
@@ -323,6 +330,8 @@ impl<E: Explainer> Ask<E> {
             sources: Mutex::default(),
             extracting: Mutex::default(),
             about_file: tokio::sync::Mutex::default(),
+            brief_file: tokio::sync::Mutex::default(),
+            brief_turn: tokio::sync::Semaphore::new(2),
             glossary_file: tokio::sync::Mutex::default(),
             notify,
             jev,
@@ -691,7 +700,8 @@ impl<E: Explainer> Ask<E> {
         let this = self.clone();
         tokio::spawn(async move {
             let task = learning::planning_input(&context, &response);
-            let plan = match this.explainer.once(Once { lang, ..Once::new(&this.prompts.planner[lang as usize], &task, &model) }).await {
+            let light = models::light_model(context.get("profile").get("lightModel"), &model, lang).await.unwrap_or_else(|_| model.clone());
+            let plan = match this.small(Once { lang, ..Once::new(&this.prompts.planner[lang as usize], &task, &model) }, &light).await {
                 Ok(raw) => learning::parse_plan(&raw, &context, lang),
                 Err(_) => {
                     // 선택한 모델이 실패해도 다른 모델로 바꾸지 않는다. 분류를 추측하지 않고 알 수 없음으로 남긴다.
@@ -906,15 +916,89 @@ impl<E: Explainer> Ask<E> {
         if let Some(saved) = about::lookup(&self.store, lang, id, &title).await {
             return Ok(saved.to_js());
         }
-        let model = models::selected_model(current.get("model"), lang).await?;
+        // 고른 모델이 없으면 그 세션의 모델에서 가벼운 것을 찾는다. 전사를 못 읽으면 기본 모델이다.
+        let transcript = self.catalog.transcript(id).await.unwrap_or_default();
+        let model = self.base_model(&current, entry, &transcript, lang).await?;
         let input = about::input(&title, &jv::string_or_empty(entry.get("project")), &first);
         let task = "위 세션 정보로 이름과 설명을 만들어 형식대로 출력한다.";
         let call = Once { input: &input, lang, ..Once::new(&self.prompts.about[lang as usize], task, &model) };
-        let raw = self.explainer.once(call).await?;
+        let raw = self.small(call, &models::light_model(current.get("lightModel"), &model, lang).await?).await?;
         let made = about::parse_about(&raw).ok_or_else(|| Error::new(502, t(lang, "server.about.unreadable")))?;
         let _file = self.about_file.lock().await;
         about::save(&self.store, lang, id, &title, &made).await?;
         Ok(made.to_js())
+    }
+
+    /// 프로필에서 고른 모델, 없으면 그 세션이 쓰던 모델. 둘 다 모르면 null(도구의 기본 모델)이다.
+    async fn base_model(&self, profile: &JsValue, entry: &JsValue, transcript: &str, lang: Lang) -> Result<JsValue> {
+        let chosen = models::selected_model(profile.get("model"), lang).await?;
+        if chosen.truthy() {
+            return Ok(chosen);
+        }
+        Ok(models::session_model(transcript, &jv::string_or_empty(entry.get("provider"))).await.get("model").clone())
+    }
+
+    /// 짧은 뒷일(이름, 용어, 분류)을 가벼운 모델로 한다. 그 모델이 실패하면 설명하던 모델로 한 번 더 한다.
+    async fn small(&self, call: Once<'_>, light: &JsValue) -> Result<String> {
+        if light.get("selector") == call.model.get("selector") {
+            return self.explainer.once(call).await;
+        }
+        match self.explainer.once(Once { model: light, ..call }).await {
+            Err(e) if !e.cancelled => self.explainer.once(call).await,
+            out => out,
+        }
+    }
+
+    /// 전체 보기의 쉬운 한 줄 `{headline, todo}` (ADR 0165). 가벼운 모델을 찾지 못하면 비싼 모델을 저절로 쓰지 않고 null 을 준다.
+    pub async fn session_brief(self: &Arc<Self>, profile_id: &JsValue, id: &str) -> Result<JsValue> {
+        let key = format!("brief\n{}\n{}\n{id}", jv::map_key(profile_id), self.store.lang().tag());
+        let (this, profile_id, id) = (self.clone(), profile_id.clone(), id.to_string());
+        self.coalesce(key, async move { this.brief_now(&profile_id, &id).await }).await
+    }
+
+    async fn brief_now(&self, profile_id: &JsValue, id: &str) -> Result<JsValue> {
+        let lang = self.store.lang();
+        let on = |profile: &JsValue| !matches!(profile.get("autoBrief"), JsValue::Bool(false));
+        if !on(&learning::profile(&self.store, profile_id).await?) {
+            return Ok(JsValue::Null);
+        }
+        let list = self.catalog.list(false).await?;
+        let Some(entry) = list.iter().find(|entry| is_str(entry.get("id"), id)) else {
+            return Err(Error::new(404, t(lang, "server.about.no_session")));
+        };
+        let transcript = self.catalog.transcript(id).await?;
+        let input = brief::input(&brief::last_said(&transcript), &jv::string_or_empty(entry.get("waiting")));
+        if input == brief::input("", "") {
+            return Ok(JsValue::Null);
+        }
+        // 화면이 어느 말로 만든 것인지 알게 목록의 표를 함께 준다. 같은 요청을 합칠 때 옛 결과를 새것으로 알지 않는다.
+        let said = entry.get("said").clone();
+        let answer = |made: &brief::Brief| object([("headline", s(&made.headline)), ("todo", s(&made.todo)), ("said", said.clone())]);
+        if let Some(saved) = brief::lookup(&self.store, lang, id, &input).await {
+            return Ok(answer(&saved));
+        }
+        let _turn = self.brief_turn.acquire().await.map_err(|_| Error::cancelled())?;
+        let current = learning::profile(&self.store, profile_id).await?;
+        // 설명용으로 고른 모델은 보지 않는다. 묻지 않은 일이라 그 세션이 이미 쓰는 회사 안에서만 고른다.
+        let host = jv::string_or_empty(entry.get("provider"));
+        let base = models::sure_model(&models::session_model(&transcript, &host).await, &host);
+        let model = models::light_model(current.get("lightModel"), &base, lang).await?;
+        if !model.truthy() || (!models::is_light(&model) && current.get("lightModel").is_nullish()) {
+            return Ok(JsValue::Null);
+        }
+        // 차례와 모델 목록을 기다리는 동안 설정을 껐거나 모델을 바꿨을 수 있다. 부르기 바로 전에 본다.
+        let latest = learning::profile(&self.store, profile_id).await?;
+        if !on(&latest) || latest.get("lightModel") != current.get("lightModel") {
+            return Ok(JsValue::Null);
+        }
+        // Claude Code 와 Codex 세션은 그 도구의 설정이 곧 세션이 쓰던 곳이다.
+        let omp_only = current.get("lightModel").is_nullish() && !["claude", "codex"].contains(&host.as_str());
+        let call = Once { input: &input, lang, omp_only, ..Once::new(&self.prompts.brief[lang as usize], "위 말을 상황판 형식으로 줄여 출력한다.", &model) };
+        let raw = self.explainer.once(call).await?;
+        let made = brief::parse_brief(&raw).ok_or_else(|| Error::new(502, t(lang, "server.about.unreadable")))?;
+        let _file = self.brief_file.lock().await;
+        brief::save(&self.store, lang, id, &input, &made).await?;
+        Ok(answer(&made))
     }
 
     /// 이 프로필의 지금 언어 사전 풀이.
@@ -968,7 +1052,7 @@ impl<E: Explainer> Ask<E> {
         let model = models::selected_model(current.get("model"), lang).await?;
         let task = "위 문답 목록에서 용어를 뽑아 형식대로 출력한다.";
         let call = Once { input: &input, lang, ..Once::new(&self.prompts.keywords[lang as usize], task, &model) };
-        let by_id = match self.explainer.once(call).await {
+        let by_id = match self.small(call, &models::light_model(current.get("lightModel"), &model, lang).await?).await {
             Ok(raw) => wiki::parse_extract(&raw, &ids).map_err(|_| Error::new(502, t(lang, "server.ask.extract_unreadable")))?,
             Err(e) => return Err(e),
         };

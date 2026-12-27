@@ -125,7 +125,7 @@ pub async fn peer_health(name: &str, base: &str, timeout: Duration) -> Option<St
 /// 다른 컴퓨터 이름을 다시 묻는 간격.
 const MACHINE_REFRESH: Duration = Duration::from_secs(60);
 
-const SESSION_TEXT_FIELDS: [&str; 13] = ["id", "provider", "title", "project", "repo", "cwd", "home", "started", "updated", "first", "worktree", "branch", "recent"];
+const SESSION_TEXT_FIELDS: [&str; 15] = ["id", "provider", "title", "project", "repo", "cwd", "home", "started", "updated", "first", "worktree", "branch", "recent", "waiting", "said"];
 
 /// 목록 항목에서 이 컴퓨터의 화면·정렬이 쓰는 필드만, 맞는 형식일 때만 남긴다. 모르는 필드와 다른 형식은 버린다.
 pub fn clean_peer_session(value: &JsValue) -> Option<JsObject> {

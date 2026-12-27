@@ -603,6 +603,10 @@ async fn route(app: &App, ctx: &Ctx, body: Body) -> Result<Option<Reply>> {
             let Some(id) = ctx.session_id() else { return Err(Error::new(400, t(lang, "server.about.no_session"))) };
             return ok(app.ask.session_about(&ctx.profile_id(), &id).await?);
         }
+        "/api/session-brief" if get => {
+            let Some(id) = ctx.session_id() else { return Err(Error::new(400, t(lang, "server.about.no_session"))) };
+            return ok(app.ask.session_brief(&ctx.profile_id(), &id).await?);
+        }
         "/api/session-prefs" if get => return ok(arr(store.session_prefs(&ctx.profile_id()).await?)),
         "/api/session-prefs" if post => {
             let input = read_json_object(&ctx.headers, body, lang).await?;

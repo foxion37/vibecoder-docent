@@ -4,7 +4,7 @@ use std::sync::LazyLock;
 
 use fancy_regex::Regex;
 
-use crate::js::{JS_WS_CLASS, JsValue, collapse_whitespace, prefix16, trim, utf16_len};
+use crate::js::{JS_WS_CLASS, JsValue, collapse_whitespace, parse, prefix16, stringify, trim, utf16_len};
 use crate::session_view::text_of;
 
 const MAX: usize = 160;
@@ -73,6 +73,43 @@ pub fn recent_line(events: &[JsValue]) -> String {
             if !line.is_empty() {
                 return line;
             }
+        }
+    }
+    String::new()
+}
+
+/// 사건이 없어도 질문이 끝난 것을 알려 주는 기록: 도구 결과, 멈춤, 차례 끝, 세션 닫힘.
+const TALK: [&str; 8] = ["\"role\"", "\"tool_result\"", "\"function_call_output\"", "\"custom_tool_call_output\"", "\"toolResult\"", "\"turn_aborted\"", "\"task_complete\"", "\"session_exit\""];
+const SETTLED: [&str; 3] = ["success", "cancelled", "error"];
+
+/// 사용자의 대답을 기다리는 질문. 질문 도구는 대답이 와야 다음 기록이 붙으므로, 맨 끝 대화 기록이 질문이면 기다리는 중이다.
+/// 토큰 수나 표시 상태처럼 대화가 아닌 기록은 건너뛴다. 끝났는지 알 수 없는 기록은 기다린다고 보지 않는다.
+/// `events` 는 기록 한 줄을 정규화한 사건으로 바꾼다. 글을 줄이기 전에 비밀값을 가리는 일은 부른 쪽이 한다.
+pub fn waiting_question(tail: &str, events: impl Fn(&str) -> Vec<JsValue>) -> String {
+    for entry in tail.lines().rev().filter(|l| !l.trim().is_empty()).take(40) {
+        let (mut rewritten, mut settled) = (None, false);
+        if entry.contains("\"$set\"") || entry.contains("\"toolCalls\"") {
+            // Gemini 는 질문과 그 결과를 같은 기록에 두고, 대화 전체를 한 기록으로 다시 쓰기도 한다. 다시 썼으면 마지막 기록만 본다.
+            let record = parse(entry).unwrap_or_default();
+            let set = record.get("$set");
+            let last = match set.get("messages").as_array() {
+                Some(all) if all.is_empty() => break,
+                Some(all) => all.last(),
+                None if set.as_object().is_some() => continue,
+                None => None,
+            };
+            let calls = last.unwrap_or(&record).get("toolCalls").as_array();
+            settled = calls.into_iter().flatten().any(|call| call.get("name").as_str().is_some_and(|n| n.eq_str("ask_user")) && call.get("status").as_str().is_some_and(|s| SETTLED.iter().any(|done| s.eq_str(done))));
+            rewritten = last.and_then(stringify);
+        }
+        let entry = rewritten.as_deref().unwrap_or(entry);
+        let seen = events(entry);
+        let asked = seen.iter().find(|ev| ev.get("kind").as_str().is_some_and(|k| k.eq_str("question"))).map(|ev| first_sentence(&text_of(ev.get("text"))));
+        if let Some(question) = asked.filter(|_| !settled) {
+            return question;
+        }
+        if settled || !seen.is_empty() || TALK.iter().any(|talk| entry.contains(talk)) {
+            break;
         }
     }
     String::new()
