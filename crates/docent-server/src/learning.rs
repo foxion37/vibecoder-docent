@@ -46,6 +46,8 @@ pub async fn create_profile(store: &Store, name: &JsValue) -> Result<JsValue> {
                 ("modelScope", JsValue::Null),
                 ("autoExplain", JsValue::Bool(false)),
                 ("codeContext", JsValue::Bool(true)),
+                ("lightModel", JsValue::Null),
+                ("autoBrief", JsValue::Bool(true)),
             ]);
             state.get_mut("profiles").and_then(JsValue::as_array_mut).expect("validated profiles").push(item.clone());
             Ok(item)
@@ -53,7 +55,7 @@ pub async fn create_profile(store: &Store, name: &JsValue) -> Result<JsValue> {
         .await
 }
 
-const PATCHABLE: [&str; 7] = ["name", "defaultDifficulty", "domainDifficulties", "model", "modelScope", "autoExplain", "codeContext"];
+const PATCHABLE: [&str; 9] = ["name", "defaultDifficulty", "domainDifficulties", "model", "modelScope", "autoExplain", "codeContext", "lightModel", "autoBrief"];
 
 /// 프로필 설정을 고친다. 모르는 필드는 400 으로 거절한다(API 입력은 엄격하다). 검증이 프로필 조회보다 먼저다.
 pub async fn update_profile(store: &Store, id: &JsValue, patch: &JsValue) -> Result<JsValue> {
@@ -68,6 +70,12 @@ pub async fn update_profile(store: &Store, id: &JsValue, patch: &JsValue) -> Res
     }
     if present("codeContext") && !matches!(patch.get("codeContext"), JsValue::Bool(_)) {
         return Err(Error::new(400, t(lang, "server.profile.code_context_bool")));
+    }
+    if present("autoBrief") && !matches!(patch.get("autoBrief"), JsValue::Bool(_)) {
+        return Err(Error::new(400, t(lang, "server.profile.auto_brief_bool")));
+    }
+    if has("lightModel") {
+        selected_model(patch.get("lightModel"), lang).await?;
     }
     let name = if present("name") { Some(name_of(patch.get("name"), lang)?) } else { None };
     if present("defaultDifficulty") && !DIFFICULTIES.iter().any(|d| is_str(patch.get("defaultDifficulty"), d)) {
@@ -108,6 +116,12 @@ pub async fn update_profile(store: &Store, id: &JsValue, patch: &JsValue) -> Res
             }
             if present("codeContext") {
                 jv::set(item, "codeContext", patch.get("codeContext").clone());
+            }
+            if has("lightModel") {
+                jv::set(item, "lightModel", patch.get("lightModel").clone());
+            }
+            if present("autoBrief") {
+                jv::set(item, "autoBrief", patch.get("autoBrief").clone());
             }
             Ok(item.clone())
         })

@@ -474,14 +474,14 @@ test("메뉴: 단계를 내려가고 뒤로, 자동 실행 보기, 제자리 갱
 	assert.ok(dataOf(menu, "이 컴퓨터 (3개 ●3)"));
 	assert.ok(!dataOf(menu, "뒤로"));
 	const agents = await press(h, menu, "이 컴퓨터");
-	assert.match(agents.params.text, /구동환경부터/);
+	assert.match(agents.params.text, /AI 에이전트부터/);
 	assert.ok(dataOf(agents, "OMP (1개 ●1)") && dataOf(agents, "Claude Code (2개 ●2)"));
 	const projects = await press(h, menu, "Claude Code");
 	assert.match(projects.params.text, /프로젝트부터/);
 	const leaf = await press(h, menu, "blog");
 	assert.ok(dataOf(leaf, "세션 b (0분 전)"));
 	assert.match((await press(h, menu, "뒤로")).params.text, /프로젝트부터/);
-	assert.match((await press(h, menu, "뒤로")).params.text, /구동환경부터/);
+	assert.match((await press(h, menu, "뒤로")).params.text, /AI 에이전트부터/);
 	// 선택지가 하나뿐인 단계(OMP 의 프로젝트)는 건너뛴다.
 	assert.ok(dataOf(await press(h, menu, "OMP"), "세션 a"));
 	const withAuto = await press(h, menu, "자동 실행 보기");

@@ -367,9 +367,30 @@
   #log { flex:1; overflow:auto; scrollbar-gutter:stable; padding:0 22px 20px; display:flex; flex-direction:column; gap:28px }
   /* 위쪽 여백을 칸 안쪽(padding) 대신 첫 자식의 여백으로 둔다. 고정 칸이 스크롤해도 화면 맨 위까지 붙을 수 있게 */
   #log > :first-child { margin-top:20px }
-  .thread-source { flex:none; align-self:stretch; box-sizing:border-box; background:var(--bubble-face); border:1px solid transparent; border-radius:12px; padding:12px 16px }
+  /* AI가 쓴 원문은 선, 도슨트 설명은 면이라 누가 한 말인지 구분된다(ADR 0165). */
+  .thread-source { flex:none; align-self:stretch; box-sizing:border-box; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px }
   /* 대화의 출력 칸(AI 출력·도슨트 답)은 오른쪽 아래 손잡이로 크기를 바꿀 수 있다. 줄어들지 않도록 flex:none. 좁은 창에서는 최소 너비도 창 안으로 줄어든다. */
   #log .a, #log .thread-source { flex:none; overflow:auto; resize:both; min-width:min(240px, 100%); min-height:48px }
+/* 전체 보기(ADR 0165): 컴퓨터에서는 작업과 대화 장 위에, 휴대폰에서는 프로젝트 목록 자리에 뜬다. */
+  #overview { position:absolute; z-index:10; inset:0; overflow:auto; border-top-left-radius:14px; background:var(--z3); container-type:inline-size }
+  #overview[hidden] { display:none }
+  .ov { max-width:920px; margin:0 auto; padding:20px 24px 40px; color:var(--ink); font-size:14px; line-height:1.5 }
+  .ov-top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap } .ov-top h2 { margin:0; font-size:17px; font-weight:600 } .ov-top .seg { flex:none } .ov-top .seg label { flex:none; min-width:0; padding:0 12px }
+  .ov h3 { display:flex; gap:6px; margin:24px 0 8px; font-size:14px; font-weight:600 } .ov :is(h3, h4) small { color:var(--mute); font-size:inherit; font-weight:400 }
+  .ov-need { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px }
+  .ov-card { display:flex; flex-direction:column; gap:8px; min-width:0; padding:14px 16px; border-radius:12px; background:var(--cat-current); color:var(--cc-ink) }
+  .ov-card > b { font-weight:600; overflow-wrap:anywhere } .ov-card > p { margin:0; overflow-wrap:anywhere } .ov-card > .ov-acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:4px }
+  .ov-place { display:flex; align-items:center; gap:8px; min-width:0; font-size:13px } .ov-place > span:nth-child(2) { flex:1; min-width:0; overflow-wrap:anywhere }
+  .ov-groups { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; align-items:start } @container (max-width:640px) { .ov-groups { grid-template-columns:minmax(0, 1fr) } }
+  .ov-box { min-width:0; padding:4px; border-radius:12px; background:var(--surface) } .ov-box h4 { display:flex; gap:6px; margin:0; padding:8px 10px 2px; color:var(--mute); font-size:13px; font-weight:600 }
+  .ov-row { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:8px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer }
+  .ov-row > span:nth-child(2) { flex:1; min-width:0; display:grid } .ov-row b { font-weight:500; overflow-wrap:anywhere } .ov-row small { color:var(--mute); font-size:13px; overflow-wrap:anywhere } .ov-row > small { white-space:nowrap }
+  .ov-empty { margin:32px 0; color:var(--mute) }
+  .need-chip { display:inline-flex; flex:none; align-items:center; height:22px; padding:0 9px; border-radius:999px; background:var(--accent); color:var(--on-accent); font-size:12px; font-weight:600; white-space:nowrap }
+  .overview-open { display:inline-flex; flex:none; align-items:center; gap:6px; margin-left:auto; height:30px; padding:0 6px 0 12px; border:0; border-radius:999px; background:var(--btn-face); color:var(--ink); font:inherit; font-size:13px; font-weight:500; cursor:pointer }
+  .overview-open:not(:has(.need-chip:not([hidden]))) { padding-right:12px } .overview-open[aria-pressed="true"] { background:var(--side-pick) } .overview-open .need-chip { height:20px; padding:0 7px }
+  .overview-row { display:none } body.side-collapsed .filter-row .overview-open { display:none }
+  .docent-said { display:block; margin-bottom:4px; color:var(--accent-ink-bubble); font-size:12px; font-weight:600 }
   .thread-source-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px; font-weight:500; color:var(--mute) }
   /* AI 출력 칸: 접으면 머리줄만, 핀을 누르면 전체 폭 그대로 대화 맨 위에 붙아 있는다(스크롤해도 따라옴) */
   .thread-source-head .icon-btn { width:22px; height:22px } .thread-source-head .icon-btn svg { width:12px; height:12px }
@@ -661,6 +682,7 @@
   @media (max-width:760px) {
     header, footer, #log { padding:12px }
     header { flex-wrap:wrap }
+    .overview-row { display:flex; margin:10px 16px 2px; height:40px; justify-content:space-between; padding:0 8px 0 14px } #overview { border-radius:0; background:var(--surface) } .ov { padding:16px 16px 32px }
     .filter-row, .pane-title { height:auto; min-height:var(--bar-sub) }
     .q { max-width:95% }
   }
@@ -1131,6 +1153,7 @@
   <h1 class="visually-hidden">{{t:app.name}}</h1>
   <div class="filter-row">
     <h2 id="sessionsTitle" class="pane-label" data-tip="{{t:web.pane.project_tip}}"><i data-icon="folder" data-size="15"></i>{{t:session.level.project}}</h2>
+    <button class="overview-open" type="button" aria-pressed="false" aria-controls="overview"><span>{{t:web.overview}}</span><b class="need-chip" hidden></b></button>
     <!-- 접힌 띠에서만 보인다(ADR 0149). 누르면 그 화면으로 펴진다. -->
     <span class="aside-tools">
       <button id="railProject" class="icon-btn" type="button" aria-label="{{t:session.level.project}}" data-tip="{{t:session.level.project}}"><i data-icon="folder" data-size="16"></i></button>
@@ -1168,6 +1191,7 @@
   </div>
   <p id="sessionNotice" class="notice" role="status"></p>
   <!-- 세션 칸의 두 장(ADR 0149): 아래에 프로젝트 목록, 프로젝트를 고르면 그 카드만 위에 남고 세션 장이 올라와 목록을 다 가린다. -->
+  <button class="overview-open overview-row" type="button" aria-pressed="false" aria-controls="overview"><span>{{t:web.overview}}</span><b class="need-chip" hidden></b></button>
   <div id="sideStack">
   <div id="projectPane">
     <div id="hostFilter" class="host-filter" role="group" aria-label="{{t:session.level.host}}" hidden></div>
@@ -1204,6 +1228,7 @@
 </aside>
 <main>
   <div id="workspace" data-stage="none">
+    <section id="overview" aria-label="{{t:web.overview}}" tabindex="-1" hidden></section>
     <section id="flowPane" aria-labelledby="flowTitle">
       <div class="pane-title"><h2 id="flowTitle" class="pane-label" data-tip="{{t:web.pane.work_tip}}"><i data-icon="clipboard-list" data-size="15"></i>{{t:web.pane.work}}</h2><span id="flowSub" class="chat-sub"></span><div id="favFilter" class="seg fav-seg" role="radiogroup" aria-label="{{t:web.fav.only}}" hidden><label><input type="radio" name="favView" value="all" checked>{{t:web.fav.all}}</label><label><input type="radio" name="favView" value="fav">{{t:web.fav.tab}} <span id="favCount"></span></label></div></div>
       <div id="liveNotice" class="notice pane-notice" role="status"></div>
@@ -1513,6 +1538,14 @@
           </form>
         </div>
       </section>
+    </div>
+    <div class="set-sec">
+      <div class="set-sec-head"><h3>{{t:settings.light.title}}</h3><div class="set-info"><p>{{t:settings.light.hint}}</p></div></div>
+      <section class="set-card">
+        <div class="set-row"><span class="set-lead"><span class="set-ico"><i data-icon="bot" data-size="15"></i></span><label for="lightModel">{{t:settings.model.pick}}</label></span><span class="set-trail"><select id="lightModel" disabled><option value="">{{t:settings.light.auto}}</option></select></span></div>
+        <label class="set-row"><span class="set-lead"><span class="set-ico"><i data-icon="layout-list" data-size="15"></i></span><span>{{t:settings.light.brief}}</span></span><input type="checkbox" class="switch" id="autoBrief" disabled></label>
+      </section>
+      <p id="lightNotice" class="notice set-sec-foot" role="status"></p>
     </div>
     <div class="set-sec" data-pc-only>
       <div class="set-sec-head"><h3>{{t:settings.usage.title}}</h3><div class="set-info"><p>{{t:settings.usage.notice}}</p></div></div>
@@ -2305,6 +2338,7 @@ function renderProfiles() {
   $("#defaultDifficulty").value = p?.defaultDifficulty ?? "NORMAL";
   $("#defaultDifficulty").disabled = !p;
   $("#codeContext").checked = p?.codeContext !== false; $("#codeContext").disabled = !p;
+  $("#autoBrief").checked = p?.autoBrief !== false; $("#autoBrief").disabled = !p; renderLightModel();
   $("#preferencesSave").disabled = !p || preferencesPending.has(profileId);
   for (const select of document.querySelectorAll("#domainPreferences select")) {
     select.value = p?.domainDifficulties?.[select.dataset.domain] ?? "";
@@ -2357,7 +2391,17 @@ function renderModelScopeCount() {
   $("#modelScopeClear").disabled = !p || preferencesPending.has(profileId);
 }
 
+/** 짧은 정리에 쓸 모델 목록. 저장된 모델이 목록에 없어도 고른 값은 그대로 보인다. */
+function renderLightModel() {
+  const p = profiles.find((entry) => entry.id === profileId), select = $("#lightModel"), auto = el("option", null, t("settings.light.auto")); auto.value = "";
+  select.replaceChildren(auto, ...(modelCatalog ?? []).map((model) => { const option = el("option", null, `${model.name} (${model.selector})`); option.value = model.selector; return option; }));
+  const chosen = p?.lightModel ?? "";
+  if (chosen && ![...select.options].some((option) => option.value === chosen)) { const option = el("option", null, chosen); option.value = chosen; select.append(option); }
+  select.value = chosen; select.disabled = !p;
+}
+
 function renderModelSettings() {
+  renderLightModel();
   const p = profiles.find((entry) => entry.id === profileId);
   if (modelFormProfileId !== profileId) {
     modelFormProfileId = p?.id ?? null; modelDraft = p?.model ?? "";
@@ -2460,7 +2504,7 @@ async function switchProfile(id) {
   const session = current, wasReview = view === "review";
   invalidateContext(); rvClosePop(false); profileId = id;
   remember("profile", profileId); renderProfiles();
-  sessionPrefMap = new Map(); renderSessions(); void loadSessionPrefs();
+  sessionPrefMap = new Map(); resetBriefs(); void loadSessionPrefs();
   $("#preferencesNotice").textContent = ""; $("#profileNotice").textContent = "";
   $("#modelNotice").textContent = "";
   clearSurface($("#reviewBody")); clearSurface($("#log")); clearSurface($("#flow"));
@@ -2496,6 +2540,7 @@ $("#review").addEventListener("cancel", (e) => { if (e.target === $("#review") &
 
 function showChat() {
   closeReview();
+  if (overviewOn) showOverview(false);
   mobileView(chatOpen ? "chat" : current ? "work" : "sessions");
 }
 
@@ -3155,7 +3200,7 @@ async function loadSessions() {
     const fresh = current && sessions.find((s) => s.id === current.id);
     if (fresh) current = fresh;
     refreshedAt = new Date().toISOString(); refreshFailed = false;
-    renderSessions();
+    renderSessions(); void loadBriefs();
     if (fresh) { syncHeaderTitle(); renderSessionInfo(fresh, { keepOpen: true }); }
     // 시작할 때 PC 가 꺼져 있어 프로필을 못 읽었으면, 세션이 다시 읽힐 때 자동으로 프로필도 복구한다.
     if (!profilesReady && !profilesLoading) {
@@ -3230,6 +3275,8 @@ function setSearch(open, focus = open) {
   const row = $(".search-row");
   if (open && document.body.classList.contains("side-collapsed") && !matchMedia("(max-width:760px)").matches) setSide(false);
   row.classList.toggle("open", open);
+  // 휴대폰에서는 전체 보기가 찾은 목록을 가린다.
+  if (open && overviewOn && phoneWidth.matches) showOverview(false);
   for (const b of document.querySelectorAll(".search-toggle")) { b.setAttribute("aria-expanded", String(open)); b.classList.toggle("on", open); }
   if (!open) {
     $("#listMenu").open = false;
@@ -3408,7 +3455,7 @@ function folderChip(s) {
 
 /** 세션 한 줄. 본문 버튼과 고정 버튼은 형제라서 버튼 안에 버튼이 들어가지 않는다. chips 는 이미 고른 단계가 아니라서 보여 줄 칩. */
 function sessionRow(s, show, first, chipsOn, layout = cardLayout()) {
-  const name = sessionName(s), pinned = isPinned(s), working = isWorking(s);
+  const name = sessionName(s), pinned = isPinned(s), working = isWorking(s), need = needOf(s);
   const recentFirst = first === "recent" && Boolean(s.recent), code = recentFirst ? null : sessionHead(s).code;
   const row = el("div", `sess-row${current?.id === s.id ? " on" : ""}${pinned ? " pinned" : ""}`);
   row.dataset.id = s.id;
@@ -3419,7 +3466,8 @@ function sessionRow(s, show, first, chipsOn, layout = cardLayout()) {
   const endRow = () => {
     const end = el("span", "sess-end");
     if (show.branch && s.branch) end.append(branchChip(s));
-    if (working) end.append(el("span", "session-meta activity", t("web.working")));
+    if (need) end.append(needChip(need));
+    else if (working) end.append(el("span", "session-meta activity", t("web.working")));
     else if (show.time) { const at = el("span", "session-meta time", rel(s.updated)); at.title = t("web.last_output", { when: rel(s.updated) }); end.append(at); }
     return end;
   };
@@ -3453,13 +3501,15 @@ function sessionRow(s, show, first, chipsOn, layout = cardLayout()) {
     if (agent) { const logo = el("span", "agent-tile"); logo.innerHTML = agentIcon(s.provider); logo.title = t("web.labeled", { label: t("web.card.field.provider"), value: agentLabel(s.provider) }); line.append(logo); }
     if (code) line.append(codeChip(code));
     line.append(el("span", "t", lead));
-    if (working && layout !== "two") line.append(el("span", "session-meta activity", t("web.working")));
+    if (need && layout !== "two") line.append(needChip(need));
+    else if (working && layout !== "two") line.append(el("span", "session-meta activity", t("web.working")));
     b.append(line);
     if (layout === "two") {
       const summary = !recentFirst && show.recent && s.recent;
       if (summary) b.append(recentCallout(s.recent));
       const foot = el("span", `sess-foot${summary ? " ruled" : ""}`), where = el("span", "sess-where");
       if (folder) where.append(folder);
+      if (show.repo && s.worktree) { const tree = el("span", "session-meta worktree", s.worktree); tree.title = t("web.worktree"); where.append(tree); }
       if (show.host && chipsOn.host) where.append(el("span", "session-meta host", hostLabel(s.host, UI)));
       if (show.workspace && s.herdr) where.append(workspaceMeta(s));
       if (where.childElementCount) foot.append(where);
@@ -3519,10 +3569,10 @@ function periodCutoff() {
 }
 // 시각을 모르는 기록(updatedAt 을 주지 않는 도구)은 기간으로 거르지 않는다.
 const inPeriod = (s, cutoff) => !cutoff || !time(s.updated) || time(s.updated) >= cutoff || isPinned(s) || s.id === current?.id;
-/** 목록에 쓰는 세션 풀: 자동 실행 보기, 기간, 끝난 세션 숨기기를 거친 것(열린 세션과 고정 세션은 끝났어도 남는다). */
+/** 목록에 쓰는 세션 풀: 자동 실행 보기, 기간, 끝난 세션 숨기기를 거친 것(열린 세션, 고정 세션, 내가 볼 일이 남은 세션은 끝났어도 남는다). */
 function listPool() {
   const cutoff = periodCutoff(), hideDone = hideEnded();
-  const kept = (s) => isPinned(s) || s.id === current?.id;
+  const kept = (s) => isPinned(s) || s.id === current?.id || Boolean(needOf(s));
   const all = sessions.filter((s) => showAuto || !isAuto(s));
   return { all, kept, pool: all.filter((s) => inPeriod(s, cutoff) && !(hideDone && isFinished(s) && !kept(s))) };
 }
@@ -3578,14 +3628,14 @@ function goSessions() {
 
 /** 목록 머리(#drillBar, ADR 0135): "세션 11/400"(보이는 수/전체, 같으면 수만)과 작업 중만 보기 스위치. 온전한 문장은 title 과 aria-label 에 둔다. */
 function drillMeta(pool, shown, total, sentence) {
-  const meta = el("div", "drill-meta"), working = pool.filter((s) => isWorking(s)).length;
+  const meta = el("div", "drill-meta"), working = pool.filter(isOpenWork).length;
   const toggle = el("label", "sess-switch working-only"), box = el("input", "switch");
   box.type = "checkbox"; box.checked = workingOnly; box.disabled = !working && !workingOnly; box.dataset.focus = "working";
   box.setAttribute("aria-label", t("web.working_only"));
   box.onchange = () => { workingOnly = box.checked; renderSessions(); $("#projectList").scrollTop = 0; };
   const dot = el("span", "wo-dot"); dot.setAttribute("aria-hidden", "true");
   toggle.title = t("web.working_only");
-  toggle.append(dot, el("span", "wo-text", t("web.working")), el("b", "", String(working)), box);
+  toggle.append(dot, el("span", "wo-text", t("web.open_work")), el("b", "", String(working)), box);
   const count = el("span", "count"); count.title = sentence; count.setAttribute("aria-label", sentence);
   count.append(el("span", "count-word", `${t("web.pane.sessions")} `), shown === total ? String(shown) : `${shown}/${total}`);
   meta.append(count, toggle);
@@ -3593,7 +3643,8 @@ function drillMeta(pool, shown, total, sentence) {
 }
 
 /** 프로젝트 카드. open 은 세션 장 위에 남는 고른 카드이고, 누르면 장이 내려가 목록으로 돌아간다. */
-function projectCard(choice, open = false) {
+/** pool 은 지금 고른 기기까지 거른 세션이다. */
+function projectCard(choice, pool, open = false) {
   const b = button("", () => goProject(open ? null : choice.key), `choice${open ? " on" : ""}`);
   b.dataset.focus = `${open ? "o" : "c"}:${choice.key}`; b.setAttribute("aria-expanded", String(open)); b.setAttribute("aria-controls", "sessionSheet");
   const name = el("span", "choice-name"); name.innerHTML = FOLDER_ICON;
@@ -3601,17 +3652,164 @@ function projectCard(choice, open = false) {
   if (choice.key === currentProject()) { const now = el("span", "now-chip"); now.append(el("span", "long", t("web.projects.current")), el("span", "short", t("web.projects.current_short"))); name.append(now); }
   const meta = el("span", "choice-meta");
   meta.append(el("span", "", tn("web.sessions.count", choice.count)));
-  if (choice.working) meta.append(el("span", "activity", t("web.choice.working", { n: choice.working })));
+  // 확인할 것은 작업 중 수에서 빼 따로 보인다. 같은 이름의 저장소가 여러 컴퓨터에 있으면 컴퓨터 이름을 함께 적는다.
+  const mine = pool.filter((s) => levelKey("project", s) === choice.key), needs = mine.map(needOf).filter(Boolean), hosts = new Set(mine.map((s) => s.host ?? ""));
+  const working = mine.filter((s) => isWorking(s) && !needOf(s)).length;
+  for (const kind of ["todo", "ask"]) { const n = needs.filter((need) => need === kind).length; if (n) meta.append(needChip(kind, n)); }
+  if (working) meta.append(el("span", "activity", t("web.choice.working", { n: working })));
   if (choice.latest) meta.append(el("span", "", t("web.choice.recent", { when: rel(new Date(choice.latest).toISOString()) })));
+  if (hosts.size > 1) meta.append(el("span", "", [...hosts].map((host) => hostLabel(host, UI)).join(", ")));
   b.append(name, meta);
   return b;
 }
+
+// ───────── 전체 보기 (ADR 0165) ─────────
+const DAY_MS = 24 * 60 * 60 * 1000, TODO_MS = 3 * DAY_MS, BRIEF_MAX = 20;
+/** 세션 id → {key, brief}. key 는 서버가 마지막 말과 질문으로 만든 표(없으면 마지막 출력 시각)라, 그것이 바뀔 때만 다시 묻는다. 프로필과 설정이 바뀌면 비운다. */
+const briefs = new Map();
+let overviewOn = false, briefing = false, overviewBy = oneOf(saved("overviewBy"), ["project", "host", "agent"], "project"), doneTodos = new Set(saved("overviewDone")?.split("\n") ?? []);
+const briefKey = (s) => s.said ?? s.updated ?? "";
+const briefOf = (s) => briefs.get(s.id)?.brief ?? null;
+/** 마지막 말이 바뀌었으면 옛 할 일은 보이지 않는다. 한 줄은 새것이 올 때까지 둔다. */
+const todoOf = (s) => briefs.get(s.id)?.key === briefKey(s) ? briefOf(s)?.todo : "";
+const todoKey = (s) => `${profileId} ${s.id} ${briefKey(s)}`;
+const age = (s) => Date.now() - time(s.updated);
+/** 사용자가 볼 일: ask(에이전트가 대답을 기다린다), todo(직접 할 일이 남았다). 없으면 null. */
+function needOf(s) {
+  if (isAuto(s) || s.closed === true) return null;
+  if (s.waiting && s.open !== false && age(s) < DAY_MS) return "ask";
+  return todoOf(s) && age(s) < TODO_MS && !doneTodos.has(todoKey(s)) ? "todo" : null;
+}
+/** 목록의 "열린 작업": 일하는 중이거나 내가 볼 일이 남은 세션. */
+const isOpenWork = (s) => isWorking(s) || Boolean(needOf(s));
+const needChip = (kind, n) => el("span", "need-chip", n ? `${t(`web.state.${kind}`)} ${n}` : t(`web.state.${kind}`));
+const overviewPool = () => sessions.filter((s) => !isAuto(s) && s.closed !== true && (isWorking(s) || age(s) < DAY_MS || needOf(s))).sort((a, b) => time(b.updated) - time(a.updated));
+
+/** 하는 곳: 같은 이름의 저장소가 여러 컴퓨터에 있거나 다른 컴퓨터의 일이면 컴퓨터부터 적는다. */
+function placeOf(s) {
+  const twins = new Set(sessions.filter((o) => !isAuto(o) && s.repo && o.repo === s.repo).map((o) => o.host ?? ""));
+  return [(s.host || twins.size > 1) && hostLabel(s.host, UI), s.repo || s.project, s.worktree].filter(Boolean).join(" › ");
+}
+const agentTile = (s) => { const tile = el("span", "agent-tile"); tile.innerHTML = agentIcon(s.provider); tile.title = agentLabel(s.provider); return tile; };
+const headlineOf = (s) => briefOf(s)?.headline || s.waiting || s.recent || sessionName(s);
+
+/** 세션을 열고, 넓은 화면에서는 가장 최근 카드의 설명까지 연다. */
+async function openFromOverview(s) {
+  showOverview(false); foldSideAfterPick();
+  await select(s, { align: true });
+  if (phoneWidth.matches) return;
+  for (let i = 0, seen = 0; i < 20 && current?.id === s.id && !chatOpen; i++) {
+    await new Promise((done) => setTimeout(done, 120));
+    if (eventCards.size && eventCards.size === seen) { openCard([...eventCards.values()].at(-1), capture()); return; }
+    seen = eventCards.size;
+  }
+}
+function needCard(s, kind) {
+  const card = el("article", "ov-card"), place = el("div", "ov-place"), acts = el("div", "ov-acts"), brief = briefOf(s);
+  place.append(agentTile(s), el("span", "", placeOf(s)), needChip(kind), el("span", "", rel(s.updated))); place.title = shortPath(s);
+  card.append(place, el("b", "", todoOf(s) || s.waiting));
+  if (kind === "todo") card.append(el("p", "", brief.headline));
+  else card.append(el("p", "", t("web.overview.answer_there", { agent: agentLabel(s.provider) })));
+  const go = button(t("web.overview.explain"), () => void openFromOverview(s), "control"); go.dataset.focus = `ov:${s.id}`; acts.append(go);
+  if (kind === "todo") { const done = button(t("web.overview.dismiss"), () => { doneTodos.add(todoKey(s)); doneTodos = new Set([...doneTodos].slice(-200)); remember("overviewDone", [...doneTodos].join("\n")); renderSessions(); }, "control"); done.dataset.focus = `od:${s.id}`; acts.append(done); }
+  card.append(acts);
+  return card;
+}
+function overviewRow(s) {
+  const b = button("", () => void openFromOverview(s), "ov-row"), text = el("span");
+  text.append(el("b", "", headlineOf(s)), el("small", "", placeOf(s)));
+  b.append(agentTile(s), text, el("small", "", rel(s.updated))); b.title = shortPath(s); b.dataset.focus = `ov:${s.id}`;
+  return b;
+}
+function renderOverview() {
+  const pool = overviewPool(), needs = pool.filter(needOf);
+  for (const b of document.querySelectorAll(".overview-open")) {
+    const count = b.querySelector(".need-chip"); count.hidden = !needs.length; count.textContent = String(needs.length);
+    // 휴대폰에서는 같은 자리에 목록이 가려지므로, 돌아갈 곳을 버튼 이름으로 알려 준다.
+    const back = overviewOn && b.classList.contains("overview-row");
+    b.firstElementChild.textContent = t(back ? "web.overview.projects" : "web.overview"); if (back) count.hidden = true;
+    b.setAttribute("aria-pressed", String(overviewOn)); b.title = needs.length ? t("web.overview.waiting_count", { n: needs.length }) : t("web.overview");
+  }
+  const root = $("#overview"); root.hidden = !overviewOn;
+  if (!overviewOn) return;
+  const top = root.scrollTop, focus = root.contains(document.activeElement) ? document.activeElement.dataset.focus : null;
+  const box = el("div", "ov"), head = el("div", "ov-top"), by = el("div", "seg"); by.setAttribute("role", "radiogroup"); by.setAttribute("aria-label", t("web.overview.by"));
+  for (const level of ["project", "host", "agent"]) {
+    const label = el("label"), radio = el("input"); radio.type = "radio"; radio.name = "overviewBy"; radio.checked = overviewBy === level; radio.dataset.focus = `by:${level}`;
+    radio.onchange = () => { overviewBy = level; remember("overviewBy", level); renderOverview(); };
+    label.append(radio, el("span", "", t(`session.level.${level}`))); if (level !== "host" || hasOtherHosts(sessions)) by.append(label);
+  }
+  head.append(el("h2", "", t("web.overview")), by); box.append(head);
+  const section = (title, n, body) => { const h = el("h3", "", title); h.append(el("small", "", String(n))); box.append(h, body); };
+  const work = pool.filter((s) => !needOf(s) && isWorking(s)), done = pool.filter((s) => !needOf(s) && !isWorking(s) && time(s.updated) >= new Date().setHours(0, 0, 0, 0)).slice(0, 10);
+  if (needs.length) { const grid = el("div", "ov-need"); grid.append(...needs.map((s) => needCard(s, needOf(s)))); section(t("web.overview.need"), needs.length, grid); }
+  if (work.length) {
+    const groups = el("div", "ov-groups");
+    for (const choice of choicesAt(overviewBy, work, Date.now(), UI)) {
+      const mine = work.filter((s) => levelKey(overviewBy, s) === choice.key), group = el("section", "ov-box"), h = el("h4", "", choice.label);
+      h.append(el("small", "", String(mine.length)));
+      const helpers = sessions.filter((s) => s.auto === "worker" && levelKey(overviewBy, s) === choice.key && s.closed !== true && (s.open === true || (s.open !== false && age(s) < 2 * 60_000))).length;
+      if (helpers) { const note = el("small", "", t("web.overview.helpers", { n: helpers })); note.title = t("web.overview.helpers_tip"); h.append(note); }
+      group.append(h, ...mine.map(overviewRow)); groups.append(group);
+    }
+    section(t("web.working"), work.length, groups);
+  }
+  if (done.length) { const list = el("div", "ov-box"); list.append(...done.map(overviewRow)); section(t("web.overview.done"), done.length, list); }
+  if (!needs.length && !work.length && !done.length) box.append(el("p", "ov-empty", refreshedAt ? t("web.overview.empty") : t("web.sessions.loading")));
+  root.replaceChildren(box); root.scrollTop = top;
+  if (focus) root.querySelector(`[data-focus="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
+}
+/** 프로젝트 목록과 세션 장 가운데 보이는 것만 초점을 받는다. 휴대폰의 전체 보기는 둘 다 덮는다. */
+function syncListInert() {
+  const covered = overviewOn && phoneWidth.matches;
+  $("#projectPane").inert = covered || Boolean(shownProject); $("#sessionLayer").inert = covered || !shownProject;
+}
+/** 전체 보기를 열고 닫는다. 휴대폰에서는 프로젝트 목록 자리에, 컴퓨터에서는 작업과 대화 장 위에 둔다. */
+function showOverview(on) {
+  overviewOn = on;
+  const home = phoneWidth.matches ? $("#sideStack") : $("#workspace"), root = $("#overview");
+  if (root.parentElement !== home) home.append(root);
+  if (on && phoneWidth.matches && shownProject) goProject(null);
+  // 덮인 칸은 키보드와 화면 낭독기에서도 빠진다.
+  for (const box of $("#workspace").children) if (box !== root) box.inert = on && home === box.parentElement;
+  syncListInert();
+  renderOverview();
+}
+phoneWidth.addEventListener("change", () => showOverview(overviewOn));
+for (const b of document.querySelectorAll(".overview-open")) b.onclick = () => { showOverview(!overviewOn); if (overviewOn) $("#overview").focus({ preventScroll: true }); };
+/**
+ * 최근 3일 세션의 쉬운 한 줄을 서버에서 받는다(가벼운 모델, 서버가 저장). 끄면 묻지 않는다.
+ * 화면을 보고 있을 때만, 마지막 말이 바뀐 세션만 묻는다. 도는 사이 프로필이나 설정이 바뀌면(briefTurn) 남은 것은 버린다.
+ */
+let briefTurn = 0;
+async function loadBriefs() {
+  const p = profiles.find((entry) => entry.id === profileId), mine = briefTurn;
+  if (briefing || !profilesReady || !p || p.autoBrief === false) return;
+  briefing = true;
+  try {
+    const wanted = sessions.filter((s) => !isAuto(s) && s.closed !== true && age(s) < TODO_MS).sort((a, b) => time(b.updated) - time(a.updated)).slice(0, BRIEF_MAX).filter((s) => briefs.get(s.id)?.key !== briefKey(s));
+    const next = async () => {
+      while (wanted.length && mine === briefTurn && document.visibilityState === "visible") {
+        // 실패한 세션은 마지막 말이 바뀔 때까지 다시 묻지 않는다. 원래 글을 보인다.
+        const s = wanted.shift(), key = briefKey(s), brief = await server.json(`/api/session-brief?${new URLSearchParams({ id: s.id, profileId: p.id })}`).catch(() => null);
+        if (mine !== briefTurn) return;
+        // 서버가 다른 말로 만든 것을 주면(여러 탭이 함께 물을 때) 그 말의 것으로 적어, 다음 차례에 다시 묻는다.
+        briefs.set(s.id, { key: brief?.said ?? key, brief }); renderSessions();
+      }
+    };
+    await Promise.all([next(), next()]);
+  } finally { briefing = false; }
+  if (mine !== briefTurn) void loadBriefs();
+}
+function resetBriefs() { briefTurn++; briefs.clear(); renderSessions(); void loadBriefs(); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") void loadBriefs(); });
 
 /** 세션 칸을 다시 그린다. 현재 세션 카드는 영구 노드라 15초 새로 그리기에도 스크롤, 초점, 열린 세션 정보, 이름 바꾸기 입력이 그대로다. */
 function renderSessions() {
   const boxes = [$("#projectList"), $("#sessions")], tops = boxes.map((box) => box.scrollTop), side = $("aside");
   const focus = side.contains(document.activeElement) ? document.activeElement.dataset.focus : null;
   renderSessionList();
+  renderOverview();
   renderAgents();
   syncCurrentMeta();
   boxes.forEach((box, i) => { box.scrollTop = tops[i]; });
@@ -3638,7 +3836,7 @@ function renderSessionList() {
   shownProject = query ? null : projects.find((choice) => choice.key === pick.project)
     ?? (current && pick.project === here ? { key: here, label: levelValueLabel("project", here, UI), count: 1, working: 0, latest: 0 } : null);
   $("aside").dataset.list = shownProject ? "sessions" : "projects";
-  $("#projectPane").inert = Boolean(shownProject); $("#sessionLayer").inert = !shownProject;
+  syncListInert();
   syncCurrentShown();
   const show = cardShow(), first = cardFirst(), multiHost = hasOtherHosts(whole), poolSet = new Set(whole);
   const allChips = { agent: true, host: multiHost };
@@ -3668,7 +3866,7 @@ function renderSessionList() {
     if (!sessions.length && refreshedAt && !RELAY) { const go = button(t("web.welcome.title"), openWelcome, "control"); go.dataset.focus = "connect"; box.append(go); }
     return;
   }
-  const working = pool.filter((s) => isWorking(s)).sort(sessionOrder), n = workingOnly ? working.length : pool.length;
+  const working = pool.filter(isOpenWork).sort(sessionOrder), n = workingOnly ? working.length : pool.length;
   bar.append(drillMeta(pool, n, Math.max(all.length, n), countText(n))); bar.hidden = false;
   if (workingOnly) {
     if (!working.length) empty(t("web.sessions.none_working")); else box.append(sessionList(working, "w", show, first, allChips));
@@ -3683,12 +3881,12 @@ function renderSessionList() {
     }
     const section = el("section", "choice-list");
     // 지금 보는 세션의 프로젝트가 맨 위에 온다.
-    for (const choice of [...projects].sort((a, b) => Number(b.key === here) - Number(a.key === here))) section.append(projectCard(choice));
+    for (const choice of [...projects].sort((a, b) => Number(b.key === here) - Number(a.key === here))) section.append(projectCard(choice, pool));
     box.append(section);
   }
   if (!shownProject) return;
   const mine = pool.filter((s) => levelKey("project", s) === shownProject.key).sort(sessionOrder), items = mine.filter((s) => s.id !== current?.id);
-  $("#pickedProject").replaceChildren(projectCard(shownProject, true));
+  $("#pickedProject").replaceChildren(projectCard(shownProject, pool, true));
   $("#sheetCount").textContent = String(mine.length); $("#sheetCount").title = tn("web.sessions.count", mine.length);
   $("#sessionBody").replaceChildren(...(items.length ? [sessionList(items, `s:${host ?? "*"}:${shownProject.key}`, show, first, { agent: true, host: multiHost && host === null, folder: !shownProject.key })] : []));
 }
@@ -3797,6 +3995,8 @@ async function select(s, { align = false } = {}) {
     const [past, favs] = await Promise.all([server.history(s.id, c.profileId), server.favorites(s.id, c.profileId)]);
     if (!isCurrent(c)) return;
     threadRecords = past.map((r) => r.keywords && r.answer ? { ...r, answer: { ...r.answer, keywords: r.keywords } } : r);
+    // 저장된 답의 요약을 카드 제목에 다시 쓴다. 이어 물은 답은 제목이 아니므로 스레드의 첫 답을 쓴다.
+    for (const r of threadRecords) if (r.thread && r.answer && !pastByThread.has(r.thread)) pastByThread.set(r.thread, { ...r.answer, recordId: r.recordId });
     for (const f of favs) if (typeof f.thread === "string") favoriteThreads.add(f.thread);
     state.status = "";
   } catch (e) {
@@ -5153,7 +5353,7 @@ function renderAnswer(r, c = capture(), compact = false) {
   const a = el("div", "a"), head = el("div", "head"), used = new Set();
   const status = ["done", "running", "blocked"].includes(r.status) ? r.status : "none";
   head.append(el("span", `badge ${status}`, status === "none" ? "" : t(`web.status.${status}`)), markdown(r.headline, c, r, "answer-headline", used));
-  a.append(head);
+  a.append(el("span", "docent-said", t("web.docent_said")), head);
   if (r.explain) a.append(markdown(r.explain, c, r, "ex", used));
   if (r.details?.length) {
     const details = el("details", "answer-details"); details.append(el("summary", null, t("web.answer.details")));
@@ -5390,7 +5590,8 @@ function finishJob(job, outcome) {
     const r = outcome.answer;
     if (job.auto) {
       const card = cardByThread.get(job.thread);
-      if (card) attachCardAnswer(card, r);
+      // 먼저 직접 물어 받은 답이 있으면 카드 제목은 그대로 둔다. 다시 열었을 때도 첫 답이 제목이다.
+      if (card) { if (pastByThread.has(job.thread)) eventState(card, "", "ready"); else attachCardAnswer(card, r); }
     } else {
       const bubble = parts.bubble;
       parts.nodes = null;
@@ -5398,7 +5599,11 @@ function finishJob(job, outcome) {
     }
     const record = { question: job.question, display: job.display || undefined, focus: job.focus ? { label: String(job.focus.label ?? "").slice(0, 200), text: excerpt(job.focus.text) } : null, answer: r, auto: job.auto, thread: r.thread ?? job.thread, steers: job.steers.length ? [...job.steers] : undefined, ts: new Date().toISOString() };
     threadRecords.push(record);
-    if (record.thread) pastByThread.set(record.thread, r);
+    if (record.thread && !pastByThread.has(record.thread)) {
+      pastByThread.set(record.thread, r);
+      const card = cardByThread.get(record.thread);
+      if (card && !job.auto) attachCardAnswer(card, r);
+    }
     if (chatOpen && inThread(record, currentThread())) {
       if (job.auto) toLog([questionNode(job.question, job.display), renderAnswer(r, c)]);
       else if (currentThread() !== job.thread) renderThread();
@@ -5585,7 +5790,7 @@ $("#sheetBack").onclick = () => goProject(null);
 $("#sideHome").onclick = $("#mobileHomeBtn").onclick = () => {
   if (chatOpen) closeThread();
   setSearch(false, false); setSide(false);
-  goProject(null); mobileView("sessions");
+  goProject(null); mobileView("sessions"); showOverview(true);
   firstItem()?.focus({ preventScroll: true });
 };
 // 처음에는 지난번 세션이 다시 열릴 것으로 본다. 다시 열리지 않으면 initialize 가 편다.
@@ -5851,6 +6056,19 @@ $("#auto").onchange = async () => {
     if (isCurrent(c)) $("#autoStatus").textContent = t("web.auto.save_failed", { message: e.message });
   } finally { if (profileId === c.profileId) { renderProfiles(); loadPrefetch(); } }
 };
+/** 짧은 정리 모델과 전체 보기 정리 스위치(ADR 0165). */
+async function saveLight(body) {
+  const c = capture(); $("#lightNotice").textContent = t("web.saving");
+  try {
+    const p = await server.json(`/api/profiles/${encodeURIComponent(c.profileId)}`, { method: "PATCH", body });
+    profiles = profiles.map((entry) => entry.id === p.id ? p : entry); resetBriefs();
+    if (isCurrent(c)) $("#lightNotice").textContent = t("settings.light.saved");
+  } catch (e) {
+    if (isCurrent(c)) $("#lightNotice").textContent = t("settings.light.failed", { message: e.message });
+  } finally { if (profileId === c.profileId) renderProfiles(); }
+}
+$("#lightModel").onchange = () => void saveLight({ lightModel: $("#lightModel").value || null });
+$("#autoBrief").onchange = () => void saveLight({ autoBrief: $("#autoBrief").checked });
 $("#codeContext").onchange = async () => {
   const c = capture(), on = $("#codeContext").checked;
   $("#codeContextStatus").textContent = t("web.saving");
@@ -5908,8 +6126,8 @@ async function initialize() {
     await Promise.all([loadProfiles(), loadSessions()]);
     renderSessions();
     if (!current && profilesReady) { const s = sessions.find((entry) => entry.id === saved("session")); if (s) await select(s); }
-    if (!current) setSide(false, false);
-    void maybeWelcome();
+    if (!current) { setSide(false, false); showOverview(true); }
+    void loadBriefs(); void maybeWelcome();
   })().finally(() => { initPromise = null; });
   return initPromise;
 }

@@ -152,7 +152,7 @@
       },
       {
         "id": "subagent-prefix",
-        "result": "서브에이전트 scout의 에이전트가 쓴 메시지 (10월 12일 오전 1:02)"
+        "result": "하위 에이전트 scout의 에이전트가 쓴 메시지 (10월 12일 오전 1:02)"
       },
       {
         "id": "subagent-empty-name-no-prefix",

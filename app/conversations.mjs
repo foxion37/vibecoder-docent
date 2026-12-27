@@ -30,7 +30,7 @@ const KO = {
 	"source.role.system": "시스템 기록",
 	"source.role.tool": "도구 실행 결과",
 	"source.role.user": "사용자가 보낸 메시지",
-	"source.subagent": "서브에이전트 {agent}의 {role}",
+	"source.subagent": "하위 에이전트 {agent}의 {role}",
 	"source.with_time": "{who} ({time})",
 };
 export const KO_UI = { lang: "ko", t: (key, vars = {}) => KO[key].replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(vars, name) ? String(vars[name]) : whole)) };

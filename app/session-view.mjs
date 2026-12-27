@@ -6,10 +6,10 @@
 
 /** 세션 목록 단계. 이 순서로 골라 들어간다. */
 export const LEVELS = ["host", "agent", "project"];
-export const LEVEL_LABEL = { host: "기기", agent: "구동환경", project: "프로젝트" };
+export const LEVEL_LABEL = { host: "기기", agent: "AI 에이전트", project: "프로젝트" };
 
 /** 자동 실행 종류와 화면 이름. 서버와 다른 컴퓨터가 보낸 값은 이 넷만 받는다. */
-export const AUTO_LABEL = { bot: "봇", worker: "워커", orchestration: "오케스트레이션", probe: "짧은 시험" };
+export const AUTO_LABEL = { bot: "봇", worker: "하위 에이전트", orchestration: "오케스트레이션", probe: "짧은 시험" };
 export const AUTO_KINDS = Object.keys(AUTO_LABEL);
 
 /** 구동환경 순서. 많이 쓰는 코딩 에이전트가 먼저, 나머지는 이름순. */

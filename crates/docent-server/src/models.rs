@@ -9,7 +9,7 @@ use docent_core::js::{JsValue, parse, trim};
 
 use crate::catalog::run;
 use crate::error::{Error, Result};
-use crate::jv::{arr, is_str, object, s};
+use crate::jv::{self, arr, is_str, object, s};
 use crate::tools;
 
 const CATALOG_TTL: Duration = Duration::from_secs(60);
@@ -149,6 +149,66 @@ pub async fn selected_model(selector: &JsValue, lang: Lang) -> Result<JsValue> {
         .ok_or_else(|| Error::new(400, t(lang, "server.models.unknown")))
 }
 
+/// 이름으로 본 만든 곳. 모르는 이름이나 묶음 별칭은 None 이라 다른 곳의 모델과 섞이지 않는다.
+fn maker(model: &JsValue) -> Option<&'static str> {
+    let selector = crate::jv::string_or_empty(model.get("selector")).to_ascii_lowercase();
+    let id = selector.rsplit('/').next().unwrap_or_default();
+    [("claude", "claude"), ("opus", "claude"), ("sonnet", "claude"), ("haiku", "claude"), ("gpt", "gpt"), ("gemini", "gemini"), ("deepseek", "deepseek"), ("qwen", "qwen"), ("kimi", "kimi"), ("glm", "glm"), ("grok", "grok")]
+        .iter()
+        .find(|(head, _)| id.starts_with(head))
+        .map(|(_, maker)| *maker)
+}
+
+/// 100만 토큰 값(읽기 + 쓰기). 모르거나 0 이면 None.
+fn price(model: &JsValue) -> Option<f64> {
+    let JsValue::Number(input) = model.get("cost").get("input") else { return None };
+    let JsValue::Number(output) = model.get("cost").get("output") else { return None };
+    (input + output > 0.0).then_some(input + output)
+}
+
+/// 100만 토큰에 읽기와 쓰기를 더해 이 값(달러)을 넘지 않으면 가벼운 모델로 본다. 값을 모르면 작은 모델 이름으로 본다.
+const LIGHT_PRICE: f64 = 8.0;
+
+pub fn is_light(model: &JsValue) -> bool {
+    price(model).map_or_else(|| small_name(model), |p| p <= LIGHT_PRICE)
+}
+
+fn small_name(model: &JsValue) -> bool {
+    let selector = crate::jv::string_or_empty(model.get("selector")).to_ascii_lowercase();
+    let id = selector.rsplit('/').next().unwrap_or_default();
+    ["haiku", "mini", "nano", "lite", "flash"].iter().any(|name| id.split(['-', '.']).any(|part| part == *name))
+}
+
+/// `base` 와 같은 공급자, 같은 만든 곳에서 가장 싼 모델. 더 싼 것이 없으면 `base` 그대로다.
+/// 기록이 쓰던 곳이 아닌 다른 회사로 저절로 나가지 않게 공급자와 만든 곳을 넘지 않는다.
+fn cheapest(models: &[JsValue], base: &JsValue) -> JsValue {
+    let place = |m: &JsValue| crate::jv::string_or_empty(m.get("selector")).rsplit_once('/').map(|(place, _)| place.to_string());
+    let Some(made_by) = maker(base) else { return base.clone() };
+    let near = || models.iter().filter(|m| place(m) == place(base) && maker(m) == Some(made_by) && is_light(m));
+    let priced = near().filter_map(|m| Some((price(m)?, m))).min_by(|a, b| a.0.total_cmp(&b.0));
+    match (priced, price(base)) {
+        // 값을 모르는 작은 모델을 이미 쓰고 있으면 그대로 둔다.
+        (Some(_), None) if small_name(base) => base.clone(),
+        (Some((low, model)), now) if now.is_none_or(|now| low < now) => model.clone(),
+        (None, _) if !is_light(base) => near().next().unwrap_or(base).clone(),
+        _ => base.clone(),
+    }
+}
+
+/// 짧은 뒷일에 쓸 모델. 설정에서 골랐으면 그 모델, 아니면 `base` 와 같은 곳의 가장 싼 모델이다(ADR 0165).
+pub async fn light_model(chosen: &JsValue, base: &JsValue, lang: Lang) -> Result<JsValue> {
+    if !chosen.is_nullish() {
+        return selected_model(chosen, lang).await;
+    }
+    if !base.truthy() {
+        return Ok(JsValue::Null);
+    }
+    let known = catalog_models().await;
+    let models = if known.is_empty() || !tools::omp_ok() { tools::models().await } else { known.to_vec() };
+    let light = cheapest(&models, base);
+    Ok(if base.get("direct").truthy() { tools::direct(light) } else { light })
+}
+
 /// 모델 범위: 카탈로그의 정확한 선택값 목록(중복 제거, 500개 이하) 또는 전체를 뜻하는 null. 빈 목록은 전체와 같아 null 로 저장한다.
 pub async fn valid_model_scope(scope: &JsValue, lang: Lang) -> Result<JsValue> {
     if matches!(scope, JsValue::Null) {
@@ -251,9 +311,52 @@ pub async fn session_model(transcript: &str, host: &str) -> JsValue {
     object([("raw", s(&raw)), ("model", model)])
 }
 
+/// 묻지 않아도 기록을 보내는 일(전체 보기의 한 줄, ADR 0165)에 쓸 세션 모델. 세션이 쓰는 회사인 것이 확실할 때만 준다:
+/// 전사에 `공급자/id` 로 적혔거나, 그 앱의 원래 회사다. id 만 같은 다른 공급자의 모델이면 null 이다.
+pub fn sure_model(found: &JsValue, host: &str) -> JsValue {
+    let (raw, model) = (jv::string_or_empty(found.get("raw")), found.get("model"));
+    let provider = jv::string_or_empty(model.get("provider"));
+    let home = HOME_PROVIDERS.iter().any(|(h, homes)| *h == host && homes.contains(&provider.as_str()));
+    if !provider.is_empty() && (home || raw.starts_with(&format!("{provider}/"))) { model.clone() } else { JsValue::Null }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn light_model_stays_with_the_same_provider_and_maker() {
+        let m = |selector: &str, price: Option<f64>| {
+            let cost = price.map_or(JsValue::Null, |p| object([("input", JsValue::Number(p)), ("output", JsValue::Number(p * 5.0))]));
+            object([("selector", s(selector)), ("provider", s(selector.split('/').next().unwrap())), ("cost", cost)])
+        };
+        let list = [m("anthropic/claude-opus-5", Some(5.0)), m("anthropic/claude-haiku-5", Some(0.1)), m("other/claude-haiku-5", Some(0.01)), m("hub/group/hindsight", Some(0.001)), m("hub/group/claude-opus-5", Some(5.0)), m("hub/group/deepseek-flash", Some(0.01))];
+        let pick = |base: &JsValue| crate::jv::string_or_empty(cheapest(&list, base).get("selector"));
+        assert_eq!(pick(&list[0]), "anthropic/claude-haiku-5");
+        assert_eq!(pick(&list[1]), "anthropic/claude-haiku-5", "이미 가장 싸다");
+        assert_eq!(pick(&list[4]), "hub/group/claude-opus-5", "같은 묶음의 다른 회사 모델로 바꾸지 않는다");
+        assert_eq!(pick(&m("hub/group/company", None)), "hub/group/company", "만든 곳을 모른다");
+        assert!(is_light(&list[1]) && !is_light(&list[0]) && !is_light(&JsValue::Null));
+        // 값을 알려 주지 않는 도구의 목록에서는 작은 모델 이름을 본다.
+        let tools = [m("anthropic/opus", None), m("anthropic/sonnet", None), m("anthropic/haiku", None)];
+        assert_eq!(crate::jv::string_or_empty(cheapest(&tools, &m("anthropic/claude-opus-5", None)).get("selector")), "anthropic/haiku");
+        // 값을 아는 비싼 모델과 값을 모르는 작은 모델이 섞여 있어도 작은 것을 고른다.
+        let mixed = [m("anthropic/claude-opus-5", Some(5.0)), m("anthropic/claude-haiku-5", None)];
+        assert_eq!(crate::jv::string_or_empty(cheapest(&mixed, &mixed[0]).get("selector")), "anthropic/claude-haiku-5");
+        assert_eq!(crate::jv::string_or_empty(cheapest(&mixed, &mixed[1]).get("selector")), "anthropic/claude-haiku-5");
+        assert!(is_light(&tools[2]) && !is_light(&m("google/gemini-5", None)), "gemini 의 mini 에 속지 않는다");
+    }
+
+    #[test]
+    fn unasked_summaries_need_a_sure_provider() {
+        let found = |raw: &str, provider: &str| object([("raw", s(raw)), ("model", object([("selector", s(&format!("{provider}/x"))), ("provider", s(provider))]))]);
+        let sure = |raw: &str, provider: &str, host: &str| sure_model(&found(raw, provider), host).truthy();
+        assert!(sure("claude-x", "anthropic", "claude"));
+        assert!(!sure("claude-x", "reseller", "claude"), "id 만 같은 다른 회사");
+        assert!(sure("reseller/claude-x:high", "reseller", "omp"), "그 세션이 쓰던 공급자");
+        assert!(!sure("other", "fixture", "omp"));
+        assert!(!sure_model(&object([("raw", JsValue::Null), ("model", JsValue::Null)]), "claude").truthy());
+    }
 
     #[test]
     fn marks_and_matching() {

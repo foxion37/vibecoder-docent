@@ -113,11 +113,13 @@ pub struct Once<'a> {
     pub signal: Option<&'a Signal>,
     /// 실패 글의 언어. `new` 는 ko 이고 부르는 쪽(설명, 분류, 용어 뽑기, `docent doctor --probe`)이 지금 언어로 정한다.
     pub lang: Lang,
+    /// omp 가 실패해도 다른 도구로 대신하지 않는다. 그 도구는 다른 회사 주소로 설정돼 있을 수 있다(ADR 0165).
+    pub omp_only: bool,
 }
 
 impl<'a> Once<'a> {
     pub fn new(system: &'a str, task: &'a str, model: &'a JsValue) -> Self {
-        Self { system, task, input: "", model, thinking: "off", signal: None, lang: Lang::Ko }
+        Self { system, task, input: "", model, thinking: "off", signal: None, lang: Lang::Ko, omp_only: false }
     }
 }
 
@@ -437,6 +439,9 @@ impl Explainer for Runner {
 impl Runner {
     async fn answer(&self, call: Once<'_>) -> Result<String> {
         let started = Instant::now();
+        if call.omp_only {
+            return self.once_omp(&call).await;
+        }
         // 대신할 도구가 없으면 omp 의 결과를 그대로 돌려준다.
         let Some(tool) = tools::pick(call.model) else { return self.once_omp(&call).await };
         if tools::first(call.model).is_none() {
