@@ -1,4 +1,4 @@
-//! 비밀값 읽기(계획 §6 "launchd와 비밀값", ADR 0089 5절). 이름 둘: `TYPESAFE_API_KEY`(Jev), `DOCENT_TELEGRAM_TOKEN`(봇).
+//! 비밀값 읽기(계획 §6 "launchd와 비밀값", ADR 0089 5절). 이름 셋: `TYPESAFE_API_KEY`(Jev), `GEMINI_API_KEY`(Gemini 판정, ADR 0167), `DOCENT_TELEGRAM_TOKEN`(봇).
 //! 순서: ① 환경변수(비어 있게 정한 변수는 "끔"이고 저장소를 읽지 않는다) ② 변수가 아예 없을 때만 OS 저장소.
 //! `DOCENT_NO_KEYRING=1` 이거나 비대화형 SSH 세션(`SSH_CONNECTION` 은 있고 `SSH_TTY` 는 없음)이면 저장소를 읽지 않는다.
 //! 저장소는 막힐 수 있다(키체인 암호 창). 서버는 귀를 먼저 열고, 저장소는 이름마다 따로 뗀 스레드와 마감으로 한 번만 읽는다.
@@ -14,6 +14,7 @@ use crate::App;
 use crate::settings::Env;
 
 pub const JEV_KEY: &str = "TYPESAFE_API_KEY";
+pub const GEMINI_KEY: &str = "GEMINI_API_KEY";
 pub const TELEGRAM_TOKEN: &str = "DOCENT_TELEGRAM_TOKEN";
 /// 키체인 서비스 이름. 계획과 ADR 에 정해진 이름이 없어 앱 이름을 쓴다. 항목 이름은 환경변수 이름과 같다.
 pub const SERVICE: &str = "vibecoder-docent";
@@ -63,15 +64,17 @@ pub fn store_allowed(env: Env) -> bool {
 pub struct Boot {
     token: Option<String>,
     pending: Vec<&'static str>,
+    allowed: bool,
 }
 
 /// 환경변수에서 읽을 수 있는 것을 곧바로 적용한다(Jev 키). 귀를 열기 전에 불러 준비 줄과 첫 SSE 줄이 정확하게 한다.
 pub fn from_environment(app: &App, env: Env) -> Boot {
-    let mut boot = Boot { token: None, pending: Vec::new() };
     let allowed = store_allowed(env);
-    for name in [JEV_KEY, TELEGRAM_TOKEN] {
+    let mut boot = Boot { token: None, pending: Vec::new(), allowed };
+    for name in [JEV_KEY, GEMINI_KEY, TELEGRAM_TOKEN] {
         match (name, from_env(env, name)) {
             (JEV_KEY, Some(Some(key))) => app.jev.set_key(key),
+            (GEMINI_KEY, Some(Some(key))) => app.judges.set_key("gemini", key),
             (TELEGRAM_TOKEN, Some(token)) => boot.token = token,
             (_, Some(_)) => {}
             (_, None) if allowed => boot.pending.push(name),
@@ -86,6 +89,9 @@ impl Boot {
     pub fn start(self, app: &Arc<App>, store: Arc<dyn SecretStore>, deadline: Duration) {
         if let Some(token) = self.token {
             app.start_bot(token);
+        }
+        if self.allowed {
+            app.judges.set_store(store.clone());
         }
         if !self.pending.is_empty() {
             spawn_reads(app.clone(), store, self.pending, deadline);
@@ -123,9 +129,14 @@ fn spawn_reads(app: Arc<App>, store: Arc<dyn SecretStore>, names: Vec<&'static s
 fn apply(app: &App, name: &str, result: Result<Option<String>, String>, late: bool) {
     match result {
         Ok(Some(value)) if !value.is_empty() => {
+            // 읽는 사이에 화면에서 새 키를 넣었으면(ADR 0167) 옛 키로 덮지 않는다.
             if name == JEV_KEY {
-                app.jev.set_key(value);
+                if !app.judges.fill_key("jev", value) {
+                    return;
+                }
                 (app.log)(if late { "docent: 비밀 저장소의 늦은 답으로 Jev 를 켰어요" } else { "docent: 비밀 저장소에서 Jev 키를 읽어 켰어요" });
+            } else if name == GEMINI_KEY {
+                app.judges.fill_key("gemini", value);
             } else {
                 app.start_bot(value);
             }

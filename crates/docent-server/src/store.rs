@@ -49,6 +49,7 @@ fn empty_state(lang: Lang) -> JsValue {
                 ("codeContext", JsValue::Bool(true)),
                 ("lightModel", JsValue::Null),
                 ("autoBrief", JsValue::Bool(true)),
+                ("judge", JsValue::Null),
             ])]),
         ),
         ("items", arr(vec![])),
@@ -182,6 +183,7 @@ fn parse_state(text: &str, lang: Lang) -> Result<JsValue> {
             set_default(profile, "codeContext", JsValue::Bool(true));
             set_default(profile, "lightModel", JsValue::Null);
             set_default(profile, "autoBrief", JsValue::Bool(true));
+            set_default(profile, "judge", JsValue::Null);
         }
     }
     compact_answer_copies(&mut state)?;

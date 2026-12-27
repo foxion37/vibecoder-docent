@@ -73,7 +73,9 @@ export class HttpTransport {
 		const raw = await response.text().catch(() => "");
 		let value = raw;
 		try { value = raw ? JSON.parse(raw) : null; } catch {}
-		return new TransportError(apiMessage(value, fallback), response.status);
+		const error = new TransportError(apiMessage(value, fallback), response.status);
+		error.body = value;
+		return error;
 	}
 
 	/** 요청을 보내고 응답을 연다. 연결 실패는 status 0 의 TransportError, 서버 실패는 서버 문구와 status. */

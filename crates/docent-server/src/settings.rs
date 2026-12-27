@@ -57,6 +57,8 @@ pub struct Settings {
     pub env_host: bool,
     /// `TYPESAFE_URL`, `TYPESAFE_MODEL`.
     pub jev_config: JevConfig,
+    /// Gemini 판정 주소(ADR 0167). 시험만 바꾼다.
+    pub gemini_url: String,
     pub open_on_listen: bool,
     /// 모바일 릴레이 서버의 WebSocket 주소(`ws://` 나 `wss://`). `DOCENT_RELAY_URL`, 없으면 config.json `relayUrl`, 그것도 없으면 `DEFAULT_RELAY_URL`.
     pub relay_url: String,
@@ -136,6 +138,7 @@ impl Settings {
             env_peers: env_peers(env("DOCENT_PEERS").as_deref()),
             env_host: env("DOCENT_HOST").is_some(),
             jev_config: JevConfig::from_env(env),
+            gemini_url: crate::judge::Judges::url_from(env),
             open_on_listen: env("DOCENT_ON_LISTEN").as_deref() == Some("open"),
             docent_home,
             host_input,

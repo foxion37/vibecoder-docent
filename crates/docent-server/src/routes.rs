@@ -544,7 +544,24 @@ async fn route(app: &App, ctx: &Ctx, body: Body) -> Result<Option<Reply>> {
             }
             return ok(update::apply(app, ctx.local()).await?);
         }
-        "/api/models" if get => return ok(models::model_catalog(lang).await?),
+        "/api/models" if get => {
+            // 목록을 읽지 못해도(AI 도구가 하나도 없을 때) 권하는 모델과 가입할 곳은 함께 준다.
+            let (status, mut out) = match models::model_catalog(lang).await {
+                Ok(out) => (200, out),
+                Err(e) => (e.status, object([("error", JsValue::str(&e.message))])),
+            };
+            let suggested = models::suggested(&out);
+            jv::set(&mut out, "suggested", suggested);
+            jv::set(&mut out, "judges", app.judges.list());
+            jv::set(&mut out, "keyEntry", JsValue::Bool(ctx.local()));
+            return Ok(Some(json(status, &out)));
+        }
+        // 판정 모델의 키(ADR 0167). 이 컴퓨터에서 연 화면에서만 받고, 값은 돌려주지 않는다.
+        "/api/judge-key" if post => {
+            peers::require_local(ctx.local(), lang)?;
+            let input = read_json_object(&ctx.headers, body, lang).await?;
+            return ok(app.judges.accept_key(input.get("id"), input.get("key"), lang).await?);
+        }
         "/api/evidence" if get => return ok(evidence_for(app, ctx).await?),
         // local=1 은 다른 컴퓨터의 도슨트가 부르는 목록이다. 이 컴퓨터 세션만 준다. 서로 붙인 두 컴퓨터가 끝없이 서로 묻지 않게 한다 (ADR 0080).
         "/api/sessions" if get => return ok(arr(app.catalog.list(ctx.param("local").as_deref() == Some("1")).await?)),

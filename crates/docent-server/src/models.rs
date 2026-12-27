@@ -119,6 +119,27 @@ async fn omp_catalog(lang: Lang) -> Result<JsValue> {
     Ok(object([("models", arr(models)), ("source", s("omp")), ("billingNotice", s(t(lang, "server.models.billing_notice")))]))
 }
 
+/// 짧은 정리에 알맞다고 잰 저렴한 모델(ADR 0167)과 연결하는 곳. `selector` 는 이 컴퓨터가 지금 부를 수 있는 선택값이고 없으면 null 이다.
+pub fn suggested(catalog: &JsValue) -> JsValue {
+    let known = models_of(catalog);
+    // 같은 모델을 여러 곳에서 살 수 있으면 만든 회사의 로그인부터 쓴다.
+    let find = |home: &str, id: &str| {
+        let same = known.iter().map(|m| jv::string_or_empty(m.get("selector"))).filter(|selector| selector.rsplit('/').next().is_some_and(|last| last.starts_with(id)));
+        let hit = same.min_by_key(|selector| !selector.starts_with(home));
+        hit.or_else(|| {
+            // Claude Code 는 목록 대신 별칭만 안다. Codex 의 모델은 omp 목록에 없어도 도구로 부를 수 있다.
+            let direct = tools::model_for(if id.starts_with("claude-haiku") { "anthropic/haiku" } else { id });
+            direct.truthy().then(|| jv::string_or_empty(direct.get("selector")))
+        })
+    };
+    let rows = [
+        ("haiku", "Claude Haiku 5.5", "anthropic/", "claude-haiku-5-5", "https://claude.com/claude-code"),
+        ("luna", "GPT-6 Luna", "openai-codex/", "gpt-6-luna", "https://developers.openai.com/codex/cli"),
+        ("deepseek", "DeepSeek V4.1 Flash", "deepseek/", "deepseek-v4.1-flash", "https://platform.deepseek.com/api_keys"),
+    ];
+    arr(rows.map(|(id, name, home, model, url)| object([("id", s(id)), ("name", s(name)), ("selector", find(home, model).map_or(JsValue::Null, |selector| s(&selector))), ("url", s(url))])).into())
+}
+
 fn models_of(catalog: &JsValue) -> Vec<JsValue> {
     catalog.get("models").as_array().cloned().unwrap_or_default()
 }
