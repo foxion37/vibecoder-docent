@@ -50,7 +50,7 @@ body:
     attributes:
       label: 도슨트 버전
       description: 설정 > 일반 맨 아래 도슨트 정보에 있습니다. 화면이 안 열리면 터미널에서 `docent --version`을 실행하거나 비워 두세요.
-      placeholder: "1.17.2"
+      placeholder: "1.18.0"
     validations:
       required: false
   - type: dropdown
