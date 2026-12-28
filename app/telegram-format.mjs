@@ -1,6 +1,6 @@
 // 답과 카드를 텔레그램 HTML 메시지로 바꾸는 순수 변환 (ADR 0076). 입출력과 node: 모듈을 쓰지 않는다.
 // 텔레그램 HTML 은 이스케이프가 & < > 세 글자뿐이고, 한 메시지는 4096자 이하다.
-import { blockTitle, summarySentences } from "./conversations.mjs";
+import { SENTENCE_GAP, blockTitle, summarySentences } from "./conversations.mjs";
 import { sessionPlace } from "./session-view.mjs";
 import { parseAnswer } from "./slots.mjs";
 
@@ -258,7 +258,7 @@ export function focusSummary(focus, sub) {
 	if (mark) {
 		const options = optionGroups(text.slice(mark.index + mark[0].length)).map(optionText).filter(Boolean);
 		if (options.length) {
-			const sentences = meaningfulLines(text.slice(0, mark.index)).flatMap((line) => line.split(/(?<=[.!?。？])\s+/));
+			const sentences = meaningfulLines(text.slice(0, mark.index)).flatMap((line) => line.split(SENTENCE_GAP));
 			const question = clipLine(sentences.find((entry) => /[?？]$/.test(entry)) ?? label);
 			const rest = options.length - OPTIONS_MAX;
 			const shown = options.slice(0, OPTIONS_MAX).map((line, i) => optionLine(line, rest > 0 && i === OPTIONS_MAX - 1 ? ` 외 ${rest}개` : ""));

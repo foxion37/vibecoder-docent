@@ -378,7 +378,7 @@
   "server.http.json_only": "application/json 요청만 받아요.",
   "server.http.object_required": "JSON 객체가 필요해요.",
   "server.http.too_large": "요청 본문이 너무 커요.",
-  "server.language.invalid": "언어는 ko, en, zh-CN 중 하나여야 해요.",
+  "server.language.invalid": "언어는 ko, en, zh-CN, ja, es 중 하나여야 해요.",
   "server.learning.auto_bool": "미리 설명 켜기는 참/거짓이어야 해요.",
   "server.learning.depth": "설명 깊이는 EASY, NORMAL, HARD 중 하나예요.",
   "server.learning.domain_depth": "분야별 설명 깊이 설정이 올바르지 않아요.",

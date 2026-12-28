@@ -56,15 +56,15 @@ const MAX_JOBS: usize = 8;
 /// 뒤늦은 학습 분류가 보고 있는 화면에 알리는 곳 `(sessionId, profileId, payload)`. 라이브 허브(슬라이스 D)가 붙는다.
 pub type Notify = Box<dyn Fn(&str, &str, JsValue) + Send + Sync>;
 
-/// 프롬프트 파일 경로. 도슨트, 학습 분류, 용어 추출, 세션 이름표는 언어별로 셋(`Lang as usize` 차례), 분야 판정은 영어 열거값만 내므로 한 벌.
+/// 프롬프트 파일 경로. 도슨트, 학습 분류, 용어 추출, 세션 이름표는 언어별로 하나씩(`Lang as usize` 차례), 분야 판정은 영어 열거값만 내므로 한 벌.
 pub struct Prompts {
-    pub docent: [String; 3],
-    pub planner: [String; 3],
+    pub docent: [String; Lang::COUNT],
+    pub planner: [String; Lang::COUNT],
     pub domains: String,
-    pub keywords: [String; 3],
-    pub about: [String; 3],
-    pub brief: [String; 3],
-    pub glossary: [String; 3],
+    pub keywords: [String; Lang::COUNT],
+    pub about: [String; Lang::COUNT],
+    pub brief: [String; Lang::COUNT],
+    pub glossary: [String; Lang::COUNT],
 }
 
 impl Prompts {
@@ -75,9 +75,13 @@ impl Prompts {
             std::fs::write(&path, text)?;
             Ok(path.to_string_lossy().into_owned())
         };
-        let per_lang = |stem: &str, ext: &str, text: fn(Lang) -> String| -> std::io::Result<[String; 3]> {
+        let per_lang = |stem: &str, ext: &str, text: fn(Lang) -> String| -> std::io::Result<[String; Lang::COUNT]> {
             let name = |lang: Lang| if lang == Lang::Ko { format!("{stem}.{ext}") } else { format!("{stem}-{}.{ext}", lang.tag()) };
-            Ok([file(&name(Lang::Ko), &text(Lang::Ko))?, file(&name(Lang::En), &text(Lang::En))?, file(&name(Lang::ZhCn), &text(Lang::ZhCn))?])
+            let mut paths: [String; Lang::COUNT] = Default::default();
+            for lang in Lang::ALL {
+                paths[lang as usize] = file(&name(lang), &text(lang))?;
+            }
+            Ok(paths)
         };
         Ok(Self {
             docent: per_lang("docent", "md", docent_prompt)?,

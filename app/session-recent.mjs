@@ -17,7 +17,7 @@ export function firstSentence(text) {
 			.replace(/\s+/g, " ")
 			.trim();
 		if (!plain) continue;
-		const end = /[.!?。](?=\s|$)/.exec(plain);
+		const end = /[.!?](?=\s|$)|[。！？](?![。！？」』）】》〉〕］”’"')\]])/.exec(plain);
 		const sentence = end ? plain.slice(0, end.index + 1) : plain;
 		return sentence.length > MAX ? `${sentence.slice(0, MAX - 1)}…` : sentence;
 	}

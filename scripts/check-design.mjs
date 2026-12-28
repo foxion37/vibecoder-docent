@@ -2,7 +2,7 @@
 // 디자인 검사: 실제 Chrome에서 대화 화면을 띄워 글자 크기, 여백, 정렬을 재고 규칙마다 통과 여부를 판정한다.
 // 수치 기준은 항상 검사한다. TYPESAFE_API_KEY가 있으면 같은 규칙을 Jev로도 판정하고, 둘 다 통과해야 성공이다.
 // 기준 출처: KRDS 타이포그래피와 레이아웃, 토스 TDS, 당근 SEED, WCAG 1.4.8 (CHANGELOG 0.16.6 참고).
-// 실행: cargo build -p docent 뒤 DOCENT_BIN=target/debug/docent npm run check:design (ADR 0095 5절). 언어는 DOCENT_LANGUAGE(ko, en, zh-CN, 기본 ko).
+// 실행: cargo build -p docent 뒤 DOCENT_BIN=target/debug/docent npm run check:design (ADR 0095 5절). 언어는 DOCENT_LANGUAGE(ko, en, zh-CN, ja, es, 기본 ko).
 // Chrome 경로는 CHROME_BIN, DESIGN_SHOTS=<경로 앞부분> 이면 크기마다 화면을 <앞부분><언어>-<폭>x<높이>.webp 로 남긴다.
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -34,14 +34,14 @@ if (!process.env.DOCENT_BIN) {
 	process.exit(1);
 }
 const LANGUAGE = process.env.DOCENT_LANGUAGE || "ko";
-if (!["ko", "en", "zh-CN"].includes(LANGUAGE)) {
-	console.error(`DOCENT_LANGUAGE 는 ko, en, zh-CN 중 하나예요: ${LANGUAGE}`);
+if (!["ko", "en", "zh-CN", "ja", "es"].includes(LANGUAGE)) {
+	console.error(`DOCENT_LANGUAGE 는 ko, en, zh-CN, ja, es 중 하나예요: ${LANGUAGE}`);
 	process.exit(1);
 }
 
 /**
- * 언어별 표본 답과 한 줄 글자 수 상한(ADR 0095 5절 3). 문단 너비(42em)는 세 언어가 같다.
- * ko, zh-CN 은 전각 글자 수(문단 너비 / 글자 크기), en 은 라틴 글자 수(문단 너비 / 표본 문단의 글자 평균 너비)로 잰다.
+ * 언어별 표본 답과 한 줄 글자 수 상한(ADR 0095 5절 3). 문단 너비(42em)는 모든 언어가 같다.
+ * ko, zh-CN, ja 는 전각 글자 수(문단 너비 / 글자 크기), en, es 는 라틴 글자 수(문단 너비 / 표본 문단의 글자 평균 너비)로 잰다.
  */
 const SAMPLES = {
 	ko: {
@@ -80,6 +80,30 @@ const SAMPLES = {
 		cardTitle: "需要决定由谁把仓库切换为公开",
 		multi: "第一行\n第二行\n第三行",
 	},
+	ja: {
+		charsPerLine: 44, script: "全角",
+		badge: "完了",
+		headline: "どちらを選んでも準備作業は同じで、公開ボタンをだれが押すかだけが違います。",
+		explain: "この質問で決めるのは、リポジトリの公開をだれが、いつ行うかです。どちらを選んでも、準備作業とリリースは同じように進みます。\n\n違うのは最後の段階で、公開ボタンをAIがすぐに押すか、自分で確認してから押すかです。\n\n### 1. すぐに公開する\nこちらを選ぶと、整理が終わったあとにAIがまず二つのことを確認します。どちらも問題なければ、AIがそのままリポジトリを公開します。\n\nこの方法の利点は、自分で何も操作しなくても終わることです。\n\n**確認すること**\n\n- リモートのCIが通ったか\n- リリース用のファイルができたか\n- 説明とトピックが入っているか\n\n### 2. 非公開のままにして、確認後に切り替える\nこちらを選ぶと、AIはリリースまで進めて止まります。",
+		details: "詳しく見る",
+		detail: "**比較**\n\n| 項目 | すぐ公開 | 確認後に公開 |\n|---|---|---|\n| 操作 | なし | 1回 |",
+		actions: ["用語の意味を調べる", "原文を見る：エージェントのメッセージ（9月24日 9:11）", "「だれが公開するかを決める」カードのチャットへ移動"],
+		meta: "ドーセントモード NORMAL（デフォルト）、リクエストしたモデル：ompのデフォルトモデル、19秒",
+		cardTitle: "だれがリポジトリを公開するかを決める必要があります",
+		multi: "1行目\n2行目\n3行目",
+	},
+	es: {
+		charsPerLine: 90, script: "Latin",
+		badge: "Listo",
+		headline: "Las dos opciones necesitan la misma preparación; solo cambia quién pulsa el botón de publicar.",
+		explain: "Esta pregunta decide quién hace público el repositorio y cuándo. Las dos opciones siguen la misma preparación y el mismo lanzamiento.\n\nLa diferencia es si la IA pulsa el último botón de inmediato, o si tú revisas primero y lo pulsas después.\n\n### 1. Publicar de inmediato\nCon esta opción, la IA comprueba dos cosas al terminar la limpieza. Si las dos están bien, hace público el repositorio en ese momento.\n\nLa ventaja es que termina sin que tengas que hacer nada.\n\n**Qué comprueba**\n\n- Si pasó la CI remota\n- Si se crearon los archivos del lanzamiento\n- Si están la descripción y los temas\n\n### 2. Dejarlo privado y cambiarlo después de revisar\nCon esta opción, la IA se detiene después del lanzamiento.",
+		details: "Más detalles",
+		detail: "**Comparación**\n\n| Punto | Publicar ya | Publicar tras revisar |\n|---|---|---|\n| Tus pasos | Ninguno | Uno |",
+		actions: ["Buscar significado", "Ver original: Mensaje del agente (24 sep, 9:11)", "Ir al chat de la tarjeta 'Decidir quién publica'"],
+		meta: "Modo de Docent NORMAL (predeterminado), Modelo solicitado: modelo predeterminado de omp, tardó 19 s",
+		cardTitle: "Decidir quién hace público el repositorio",
+		multi: "Primera línea\nSegunda línea\nTercera línea",
+	},
 };
 const SAMPLE = SAMPLES[LANGUAGE];
 
@@ -100,7 +124,7 @@ const RULES = [
 	{ name: "목록 항목 사이", rule: "listItemGapPx 가 8 이상 12 이하", pass: (m) => m.listItemGapPx >= 8 && m.listItemGapPx <= 12, show: (m) => `${m.listItemGapPx}px` },
 	{ name: "자간", rule: "bodyLetterSpacing 과 headingLetterSpacing 이 모두 normal 또는 0px", pass: (m) => zero(m.bodyLetterSpacing) && zero(m.headingLetterSpacing), show: (m) => `본문 ${m.bodyLetterSpacing}, 소제목 ${m.headingLetterSpacing}` },
 	{ name: "소제목 크기", rule: "headingFontPx 를 bodyFontPx 로 나눈 값이 1.2 이상", pass: (m) => m.headingFontPx / m.bodyFontPx >= 1.2 - 1e-9, show: (m) => `${(m.headingFontPx / m.bodyFontPx).toFixed(2)}배` },
-	{ name: "한 줄 글자 수", rule: "approxCharsPerLine 이 charsPerLineLimit 이하 (ko 한글 44, zh-CN 한자 44, en 라틴 90)", pass: (m) => m.approxCharsPerLine <= m.charsPerLineLimit, show: (m) => `${m.charsPerLineScript} 약 ${m.approxCharsPerLine}자 (상한 ${m.charsPerLineLimit})` },
+	{ name: "한 줄 글자 수", rule: "approxCharsPerLine 이 charsPerLineLimit 이하 (ko 한글, zh-CN 한자, ja 전각 44, en, es 라틴 90)", pass: (m) => m.approxCharsPerLine <= m.charsPerLineLimit, show: (m) => `${m.charsPerLineScript} 약 ${m.approxCharsPerLine}자 (상한 ${m.charsPerLineLimit})` },
 	{ name: "답 아래 영역", rule: "headlineToExplainPx 가 paragraphGapPx 이하이고, explainToDetailsPx 와 detailsToActionsPx 가 paragraphGapPx 보다 크고, actionsToMetaPx 가 12 이상이고, actionButtonGapPx 가 8 이상", pass: (m) => m.headlineToExplainPx <= m.paragraphGapPx && m.explainToDetailsPx > m.paragraphGapPx && m.detailsToActionsPx > m.paragraphGapPx && m.actionsToMetaPx >= 12 && m.actionButtonGapPx >= 8, show: (m) => `${m.headlineToExplainPx}, ${m.explainToDetailsPx}, ${m.detailsToActionsPx}, ${m.actionsToMetaPx}px` },
 	{ name: "용어 뜻 찾기 강조", rule: "termButton.background 가 현재 색 테마의 강조색(--accent)과 같고 termButton.color 가 --on-accent 와 같으며 둘의 대비가 4.5 이상 (기본 색 테마 gray 에서는 노란 바탕에 검정에 가까운 글씨)", pass: (m) => m.termButton.background === m.termButton.accent && m.termButton.color === m.termButton.onAccent && contrast(m.termButton.background, m.termButton.color) >= 4.5, show: (m) => `${m.termButton.background} 위 ${m.termButton.color}` },
 	{ name: "입력창 한 줄 정렬", rule: "composer.single 에서 textarea, quickQuestion, send 의 centerY 가 서로 1px 이내이고 composer 의 centerY 와도 1.5px 이내", pass: (m) => { const c = m.composer.single; return spread([c.textarea.centerY, c.quickQuestion.centerY, c.send.centerY]) <= 1 && spread([c.composer.centerY, c.send.centerY]) <= 1.5; }, show: (m) => { const c = m.composer.single; return [c.textarea, c.quickQuestion, c.send].map((b) => b.centerY).join(", "); } },
@@ -174,7 +198,7 @@ async function pageMeasure(sample) {
 	const ps = [...ex.querySelectorAll("p:not(.md-lead)")], h3 = ex.querySelector("h3"), lead = ex.querySelector(".md-lead"), lis = [...ex.querySelectorAll("li")];
 	const fs = parseFloat(cs(ps[0]).fontSize), lh = parseFloat(cs(ps[0]).lineHeight);
 	// 한 줄 길이는 글 줄(문단) 너비로 잰 한 줄에 들어가는 글자 수다. 표와 코드는 답 칸 전체 너비를 쓸 수 있다.
-	// 전각 글(ko, zh-CN)은 문단 너비를 글자 크기로, 라틴 글(en)은 소문자 알파벳 26자 길이의 평균(타이포그래피의 알파벳 길이 셈)으로 나눈다.
+	// 전각 글(ko, zh-CN, ja)은 문단 너비를 글자 크기로, 라틴 글(en, es)은 소문자 알파벳 26자 길이의 평균(타이포그래피의 알파벳 길이 셈)으로 나눈다.
 	const pen = document.createElement("canvas").getContext("2d"); pen.font = `${cs(ps[0]).fontWeight} ${cs(ps[0]).fontSize} ${cs(ps[0]).fontFamily}`;
 	const charWidth = sample.charsPerLine === 90 ? pen.measureText("abcdefghijklmnopqrstuvwxyz").width / 26 : fs;
 	const metrics = {

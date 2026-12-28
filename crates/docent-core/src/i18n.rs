@@ -17,10 +17,15 @@ pub enum Lang {
     Ko,
     En,
     ZhCn,
+    Ja,
+    Es,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 3] = [Lang::Ko, Lang::En, Lang::ZhCn];
+    /// 언어 수. 언어마다 하나씩 두는 표의 길이다.
+    pub const COUNT: usize = 5;
+    /// `lang as usize` 와 같은 차례.
+    pub const ALL: [Lang; Lang::COUNT] = [Lang::Ko, Lang::En, Lang::ZhCn, Lang::Ja, Lang::Es];
 
     /// config.json, API, `<html lang>` 에 쓰는 값.
     pub fn tag(self) -> &'static str {
@@ -28,20 +33,35 @@ impl Lang {
             Lang::Ko => "ko",
             Lang::En => "en",
             Lang::ZhCn => "zh-CN",
+            Lang::Ja => "ja",
+            Lang::Es => "es",
         }
     }
 
-    /// 저장 값 세 개만 받는다.
+    /// 언어 자신의 이름. 어느 화면 언어에서도 같다.
+    pub fn name(self) -> &'static str {
+        match self {
+            Lang::Ko => "한국어",
+            Lang::En => "English",
+            Lang::ZhCn => "简体中文",
+            Lang::Ja => "日本語",
+            Lang::Es => "Español",
+        }
+    }
+
+    /// 저장 값(`ALL` 의 태그)만 받는다.
     pub fn parse(tag: &str) -> Option<Lang> {
         Self::ALL.into_iter().find(|l| l.tag() == tag)
     }
 
-    /// OS 언어 태그(`ko-KR`, `zh-Hans-CN`, `zh_TW.UTF-8` 등)를 고른다. `ko*` 는 ko, `zh`, `zh-Hans*`, `zh-CN`, `zh-SG` 는 zh-CN, 번체와 나머지는 en.
+    /// OS 언어 태그(`ko-KR`, `zh-Hans-CN`, `zh_TW.UTF-8` 등)를 고른다. `ko*`, `ja*`, `es*` 는 그 언어, `zh`, `zh-Hans*`, `zh-CN`, `zh-SG` 는 zh-CN, 번체와 나머지는 en.
     pub fn from_os(tag: &str) -> Lang {
         let tag = tag.split(['.', '@']).next().unwrap_or("").replace('_', "-").to_ascii_lowercase();
         let mut parts = tag.split('-');
         match (parts.next(), parts.next()) {
             (Some("ko"), _) => Lang::Ko,
+            (Some("ja"), _) => Lang::Ja,
+            (Some("es"), _) => Lang::Es,
             (Some("zh"), None | Some("hans" | "cn" | "sg")) => Lang::ZhCn,
             _ => Lang::En,
         }
@@ -57,11 +77,13 @@ fn load(text: &str) -> HashMap<String, String> {
         .collect()
 }
 
-static CATALOGS: LazyLock<[HashMap<String, String>; 3]> = LazyLock::new(|| {
+static CATALOGS: LazyLock<[HashMap<String, String>; Lang::COUNT]> = LazyLock::new(|| {
     [
         load(include_str!("../../../app/i18n/ko.json")),
         load(include_str!("../../../app/i18n/en.json")),
         load(include_str!("../../../app/i18n/zh-CN.json")),
+        load(include_str!("../../../app/i18n/ja.json")),
+        load(include_str!("../../../app/i18n/es.json")),
     ]
 });
 
@@ -102,39 +124,50 @@ pub fn t_with(lang: Lang, key: &str, vars: &[(&str, &str)]) -> String {
     fill(t(lang, key), vars)
 }
 
-/// 복수형. `키.one`, `키.other` 중 en 의 n==1 만 `.one`. `{n}` 은 저절로 채운다.
+/// 복수형. `키.one`, `키.other` 중 en, es 의 n==1 만 `.one`. `{n}` 은 저절로 채운다.
 pub fn tn(lang: Lang, key: &str, n: u64, vars: &[(&str, &str)]) -> String {
-    let form = if lang == Lang::En && n == 1 { "one" } else { "other" };
+    let form = if matches!(lang, Lang::En | Lang::Es) && n == 1 { "one" } else { "other" };
     let n = n.to_string();
     let mut all = vec![("n", n.as_str())];
     all.extend_from_slice(vars);
     fill(t(lang, &format!("{key}.{form}")), &all)
 }
 
+/// 영어, 스페인어 달 이름의 짧은 꼴(1월부터).
+pub const MONTHS_EN: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+pub const MONTHS_ES: [&str; 12] = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
 /// 짧은 시각(이 컴퓨터 시간). ko 는 `Intl.DateTimeFormat("ko-KR", {month:"long", day:"numeric", hour:"numeric", minute:"2-digit"})` 와 같은
-/// "9월 26일 오전 11:30", en "Sep 26, 11:30 AM", zh-CN "9月26日 上午11:30". JS(`app/conversations.mjs`)와 같은 손 표.
+/// "9월 26일 오전 11:30", en "Sep 26, 11:30 AM", zh-CN "9月26日 上午11:30", ja "9月26日 11:30", es "26 sep, 11:30"(ja, es 는 24시간). JS(`app/conversations.mjs`)와 같은 손 표.
 pub fn short_time(lang: Lang, ms: f64) -> Option<String> {
-    const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     let (_, month, day, hour, minute) = local_fields(ms)?;
     let h12 = if hour % 12 == 0 { 12 } else { hour % 12 };
     let am = hour < 12;
     Some(match lang {
         Lang::Ko => format!("{month}월 {day}일 {} {h12}:{minute:02}", if am { "오전" } else { "오후" }),
-        Lang::En => format!("{} {day}, {h12}:{minute:02} {}", MONTHS[(month - 1) as usize], if am { "AM" } else { "PM" }),
+        Lang::En => format!("{} {day}, {h12}:{minute:02} {}", MONTHS_EN[(month - 1) as usize], if am { "AM" } else { "PM" }),
         Lang::ZhCn => format!("{month}月{day}日 {}{h12}:{minute:02}", if am { "上午" } else { "下午" }),
+        Lang::Ja => format!("{month}月{day}日 {hour}:{minute:02}"),
+        Lang::Es => format!("{day} {}, {hour}:{minute:02}", MONTHS_ES[(month - 1) as usize]),
     })
 }
 
-// zh 정렬은 0.x 에 없던 규칙이라 `js` 모듈(0.x 동등) 밖에 둔다.
+// zh, ja, es 정렬은 0.x 에 없던 규칙이라 `js` 모듈(0.x 동등) 밖에 둔다.
 static ZH: LazyLock<CollatorBorrowed<'static>> =
     LazyLock::new(|| Collator::try_new(locale!("zh").into(), CollatorOptions::default()).expect("compiled zh collation data"));
+static JA: LazyLock<CollatorBorrowed<'static>> =
+    LazyLock::new(|| Collator::try_new(locale!("ja").into(), CollatorOptions::default()).expect("compiled ja collation data"));
+static ES: LazyLock<CollatorBorrowed<'static>> =
+    LazyLock::new(|| Collator::try_new(locale!("es").into(), CollatorOptions::default()).expect("compiled es collation data"));
 
-/// 이름 정렬: ko `ko`, en `en`, zh-CN `zh`(JS `localeCompare(b, 언어)`).
+/// 이름 정렬: ko `ko`, en `en`, zh-CN `zh`, ja `ja`, es `es`(JS `localeCompare(b, 언어)`).
 pub fn locale_compare(lang: Lang, a: &str, b: &str) -> Ordering {
     match lang {
         Lang::Ko => locale_compare_ko(a, b),
         Lang::En => locale_compare_root(a, b),
         Lang::ZhCn => ZH.compare(a, b),
+        Lang::Ja => JA.compare(a, b),
+        Lang::Es => ES.compare(a, b),
     }
 }
 
@@ -202,6 +235,8 @@ pub fn marker_slots(lang: Lang) -> [(&'static str, &'static str); 4] {
         Lang::Ko => ["더 자세히:", "> 주의:", "근거:", "없음"],
         Lang::En => ["More details:", "> Caution:", "Evidence:", "none"],
         Lang::ZhCn => ["更多细节：", "> 注意：", "依据：", "无"],
+        Lang::Ja => ["詳しく：", "> 注意：", "根拠：", "なし"],
+        Lang::Es => ["Más detalles:", "> Atención:", "Evidencia:", "ninguna"],
     };
     [("DETAIL_HEAD", detail), ("CAUTION_HEAD", caution), ("EVIDENCE_HEAD", evidence), ("EVIDENCE_NONE", none)]
 }
@@ -212,7 +247,13 @@ pub fn fill_slots(text: &str, slots: &[(&str, &str)]) -> String {
 }
 
 const CORE_PROMPT: &str = include_str!("../../../prompt/docent.md");
-const LANG_PROMPTS: [&str; 3] = [include_str!("../../../prompt/lang/ko.md"), include_str!("../../../prompt/lang/en.md"), include_str!("../../../prompt/lang/zh-CN.md")];
+const LANG_PROMPTS: [&str; Lang::COUNT] = [
+    include_str!("../../../prompt/lang/ko.md"),
+    include_str!("../../../prompt/lang/en.md"),
+    include_str!("../../../prompt/lang/zh-CN.md"),
+    include_str!("../../../prompt/lang/ja.md"),
+    include_str!("../../../prompt/lang/es.md"),
+];
 
 /// 도슨트 시스템 프롬프트(ADR 0095 3절) = 코어(표식 자리표시를 그 언어 값으로 채움) + `prompt/lang/<언어>.md`. ko 는 0094 S6 뒤의 `docent.md` 와 바이트가 같다.
 pub fn docent_prompt(lang: Lang) -> String {
@@ -227,6 +268,8 @@ pub fn answer_language_line(lang: Lang) -> &'static str {
         Lang::Ko => "",
         Lang::En => "Answer in English.",
         Lang::ZhCn => "请用简体中文回答。",
+        Lang::Ja => "日本語で答えてください。",
+        Lang::Es => "Responde en español.",
     }
 }
 

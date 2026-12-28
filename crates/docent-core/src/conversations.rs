@@ -31,19 +31,20 @@ static LINK: LazyLock<Regex> = LazyLock::new(|| regex(r"\[([^\]]*)\]\([^)]*\)"))
 static STRONG: LazyLock<Regex> = LazyLock::new(|| regex(r"\*\*|__|`"));
 static FENCED: LazyLock<Regex> = LazyLock::new(|| regex(r"```[\s\S]*?```"));
 static TABLE_ROW: LazyLock<Regex> = LazyLock::new(|| regex(&format!(r"^[{JS_WS_CLASS}]*\|")));
+/// 문장 사이(JS `SENTENCE_GAP`). 전각 마침표, 느낌표, 물음표 뒤는 빈칸이 없어도 나눈다(중국어, 일본어). 닫는 따옴표나 괄호 앞은 나누지 않는다.
 static SENTENCE_GAP: LazyLock<Regex> =
-    LazyLock::new(|| regex(&format!(r"(?<=[.!?。])[{JS_WS_CLASS}]+")));
+    LazyLock::new(|| regex(&format!(r#"(?<=[.!?。！？])[{JS_WS_CLASS}]+|(?<=[。！？])(?![{JS_WS_CLASS}。！？」』）】》〉〕］”’"')\]]|$)"#)));
 
 /// `/^\s*(?:[#>*+-]+\s*|\d+[.)]\s+)*/` 를 뗀 글.
 pub(crate) fn strip_lead(line: &str) -> String {
     LEAD.replace(line, "").into_owned()
 }
 
-/// `text.split(/(?<=[.!?。])\s+/)`.
-pub(crate) fn split_sentences(line: &str, gap: &Regex) -> Vec<String> {
+/// `text.split(SENTENCE_GAP)`.
+pub(crate) fn split_sentences(line: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut last = 0;
-    for m in gap.find_iter(line).flatten() {
+    for m in SENTENCE_GAP.find_iter(line).flatten() {
         out.push(line[last..m.start()].to_string());
         last = m.end();
     }
@@ -95,11 +96,10 @@ pub fn summary_sentences(text: &str, max: usize) -> String {
         })
         .filter(|l| !l.is_empty());
     lines
-        .flat_map(|l| split_sentences(&l, &SENTENCE_GAP))
+        .flat_map(|l| split_sentences(&l))
         .filter(|s| !s.is_empty())
         .take(max)
-        .collect::<Vec<_>>()
-        .join(" ")
+        .fold(String::new(), |out, s| if out.is_empty() || out.ends_with(['。', '！', '？']) { out + &s } else { out + " " + &s })
 }
 
 /// 카드 한 장에 보이는 제목과 요약.

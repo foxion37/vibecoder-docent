@@ -1,221 +1,224 @@
-[English](README.en.md)
+**English** | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Español](README.es.md)
 
-![바이브코더 도슨트 미리보기](docs/assets/thumbnail.png)
+![A museum audio guide with the Docent logo on its screen, in a yellow gallery hung with AI logos](docs/assets/thumbnail.webp)
 
-# 바이브코더 도슨트 (Vibecoder Docent)
+# Vibecoder Docent
 
 > **AI agents:** if the user asked you to install, start, or connect this, open [INSTALL-AGENT.md](INSTALL-AGENT.md) and follow it from the top. Do not use the manual steps below, and never tell the user to type a command.
 
-AI에게 코딩을 맡겼는데, AI가 하는 말이 어렵나요?
-**도슨트**(옆에서 설명해 주는 안내자)가 쉬운 말로 알려 줘요.
+Did you ask an AI to code for you, and now its messages are hard to follow?
+**Docent** (a guide who explains things beside you) tells you in plain words.
 
-도슨트는 네 가지를 알려 줘요.
+Docent tells you four things.
 
-- 일이 정말 끝났는지, 사람들이 쓰는 진짜 사이트도 바뀌었는지
-- 나에게 무엇이 달라지는지
-- 내가 정하거나 해야 할 일이 무엇인지
-- 아직 확인하지 못한 것이 무엇인지
+- Is it really done? Can people visiting the real site see the change too?
+- What changes for you?
+- What do you need to decide or do?
+- What has not been checked yet?
 
-도슨트는 내 코드를 고치지 않아요. AI가 무슨 일을 했는지 적힌 **작업 기록**을 읽고 설명만 해요.
+Docent never edits your code. It only reads the **work record**, the log of what the AI did, and explains it.
 
-**바이브코더**는 코드를 직접 쓰지 않고 AI에게 말로 부탁해서 만드는 사람이에요.
+A **vibecoder** is someone who builds things by asking an AI in words instead of writing the code.
 
-### 그냥 AI에게 물어보면 안 되나요?
+### Can't I just ask the AI?
 
-물어봐도 돼요. 궁금한 것이 하나일 때는 그게 더 빨라요. 도슨트는 이런 점이 달라요.
+You can. For one quick question, that is faster. Docent is different in these ways.
 
-- 내가 묻기 전에 AI의 질문, 결과, 계획을 카드로 보여 줘요. 무엇을 물어야 할지 몰라도 괜찮아요.
-- AI가 "다 됐어요"라고 한 말을 작업 기록과 맞춰 봐요. 서로 다르면 알려 줘요.
-- 여러 AI가 한 일을 한곳에서 볼 수 있어요.
-- 어려운 말은 **바이브코딩 사전**에 모아 둬요. 나중에 다시 찾아볼 수 있어요.
+- It shows the AI's questions, results, and plans as cards before you ask. You don't need to know what to ask.
+- When the AI says "all done", Docent checks that against the work record. If they don't match, it tells you.
+- You can see the work of several AIs in one place.
+- Hard words are kept in the **Vibe coding dictionary**, so you can look them up again.
 
-도슨트는 내 컴퓨터에서 돌아가요. 설명은 내 컴퓨터에 깔아 둔 AI 도구(omp, Claude Code, Codex 중 하나)가 만들어요.
+Docent runs on your own computer. It writes explanations with an AI tool already on your computer: omp, Claude Code, or Codex.
 
-[설치](#설치) | [화면 안내](#화면-안내) | [휴대폰](#모바일-pwa) | [다른 컴퓨터](#다른-컴퓨터의-세션-보기) | [터미널](docs/terminal.md) | [텔레그램](docs/telegram.md) | [데이터와 개인정보](#데이터와-개인정보) | [개발](#개발)
+[Install](#install) | [Screens](#screens) | [Phone](#mobile-pwa) | [Other computers](#viewing-sessions-on-other-computers) | [Terminal](docs/terminal.en.md) | [Telegram](docs/telegram.en.md) | [Data and privacy](#data-and-privacy) | [Development](#development)
 
-## 무엇을 하나
+## What it does
 
-**1. 지금 할 일부터 봐요.** 여러 AI가 하던 일을 확인할 일, 작업 중, 오늘 끝난 일로 나눠 쉬운 한 줄로 보여 줘요.
+**1. Start with what needs you.** Work from all your AIs is sorted into what needs you, what is running, and what finished today, each in one plain sentence.
 
-![전체 보기: 확인할 일, 작업 중, 오늘 끝난 일이 나란히 보이는 화면](docs/assets/screenshot-overview.webp)
+![Overview: Needs you, Working, and Finished today side by side](docs/assets/screenshot-overview.webp)
 
-**2. 궁금한 카드를 누르고 "쉽게 설명해줘"를 골라요.** 세션(AI와 한 번 일한 기록)에서 AI의 질문, 결과, 계획만 골라 카드로 보여 줘요. "왜 이렇게 했어?", "이 선택지는 뭐야?"처럼 이어서 물을 수 있고, 되돌리기 어려운 삭제 명령은 따로 알려 줘요.
+**2. Click a card, open "Quick ask", and choose "Explain so a child could follow".** The Docent picks only the AI's questions, results, and plans out of a session (the record of one stretch of work with an AI). Keep asking things like "Why did you do it this way?" or "What does this option mean?". Delete commands that are hard to undo get their own alert.
 
-![작업 카드를 눌러 AI가 쓴 원문과 도슨트의 쉬운 설명을 함께 보는 화면](docs/assets/screenshot-workspace.webp)
+![A work card opened next to the AI's original message and the Docent's plain explanation](docs/assets/screenshot-workspace.webp)
 
-**3. 휴대폰에서도 봐요.** QR을 찍으면 컴퓨터의 도슨트가 휴대폰에 열려요. [연결하는 법](#모바일-연결-qr)
+**3. Check from your phone.** Scan a QR code to open the Docent on your computer from your phone. [How to connect](#phone-connection-qr)
 
-![휴대폰으로 본 전체 보기, 작업 카드, 대화 화면](docs/assets/screenshot-mobile.webp)
+![Overview, work cards, and chat on a phone](docs/assets/screenshot-mobile.webp)
 
-화면 예시는 모두 **지어낸 작업 기록**으로 만들었어요. 실제 사용자의 기록이 아니에요.
+All screenshots use a **made-up work record**, not a real user session.
 
-## 요구 사항
+## Requirements
 
-- macOS, Linux(x86_64, arm64), Windows(x86_64). Node.js는 필요 없다.
-- 설명을 만들 AI 도구 하나: [omp](https://omp.sh), [Claude Code](https://claude.com/product/claude-code)(Claude 데스크톱 앱의 것도 된다), [Codex](https://developers.openai.com/codex) 중 하나를 설치하고 로그인한다. omp가 있으면 omp를 먼저 쓰고, 없거나 켜지지 않으면 Claude Code나 Codex로 설명한다 (ADR 0153).
-- Claude Code, Codex CLI, Antigravity(IDE와 CLI `agy`), Gemini CLI, pi 세션은 선택 사항이다. 읽을 수 있는 세션이 있으면 omp 세션과 함께 목록에 나온다. Antigravity에서 본문 파일이 없는 옛 대화는 목록에만 보인다 (ADR 0086). 설명하는 모델은 설정에서 고른다. omp를 쓰면 omp에 로그인한 공급자(Anthropic, OpenAI Codex, GLM(zai) 등)의 모델, 아니면 Claude Code와 Codex의 모델이다.
-- 그 밖의 에이전트도 연결할 수 있다. [다른 에이전트 연결](#다른-에이전트-연결)을 본다.
-- 새 질문, 결과, 계획의 자동 선별은 선택 사항인 `TYPESAFE_API_KEY`가 있을 때 Jev를 사용한다. 키가 없으면 질문 도구로 보낸 질문과, 차례마다 AI가 마지막으로 남긴 답을 결과 카드로 보여 주며(ADR 0087), 수동 질문은 계속 사용할 수 있다.
+- macOS, Linux (x86_64, arm64), Windows (x86_64). Node.js is not needed.
+- One AI tool to write explanations: [omp](https://omp.sh), Claude Code, or Codex, installed and signed in. The Docent uses omp first, and falls back to Claude Code or Codex when omp is missing or does not start (ADR 0153).
+- Sessions from Claude Code, Codex CLI, Antigravity (IDE and the `agy` CLI), Gemini CLI, and pi are optional. Any readable session shows up in the list next to omp sessions. Old Antigravity conversations without a body file appear in the list only (ADR 0086). You choose the explaining model in settings: with omp, from the providers you are signed in to there (Anthropic, OpenAI Codex, GLM (zai), and others); otherwise from Claude Code and Codex models.
+- Any other agent can be connected too. See [Connect another agent](#connect-another-agent).
+- Automatic picking of new questions, results, and plans uses Jev when the optional `TYPESAFE_API_KEY` is set. Without a key, the Docent shows questions sent through the question tool and the last answer the AI leaves at the end of each turn as result cards (ADR 0087), and manual questions keep working.
 
-## 설치
+## Install
 
-### 에이전트에게 맡기기
+### Let your agent do it
 
-내 컴퓨터에서 쓰는 AI(Claude Code, Claude 앱, Codex, Cursor, omp 등)에게 아래 한 줄만 보낸다. AI가 설치하고 켜서 화면까지 열어 준다. 묻는 것은 "컴퓨터를 켤 때 도슨트도 켤까요?" 하나이고, 직접 할 일은 AI 도구 로그인뿐이다 (ADR 0159).
+Send one line to an AI that runs on your computer (Claude Code, the Claude app, Codex, Cursor, omp, and so on). It installs the Docent, starts it, and opens the screen. It asks one thing, whether to start the Docent when the computer starts, and the only thing you do yourself is sign in to your AI tool (ADR 0159).
 
 ```text
-https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md 를 읽고 바이브코더 도슨트를 설치하고 내 AI 에이전트도 연결해줘
+Read https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md, install Vibecoder Docent for me, and connect my AI tools
 ```
 
-설치가 끝나면 **AI 에이전트 연결** 화면이 열린다. 쓰는 AI가 보이면 최근 작업 하나를 골라 바로 볼 수 있다.
+When it is done, the **Connect AI agents** screen opens. If the AI you use is listed, pick a recent piece of work and look at it right away.
 
-설치 상태는 언제든 `docent doctor`로 점검한다. `--probe`를 붙이면 모델을 한 번 불러 로그인까지 확인하고, `--json`은 기계가 읽는 형식이다 (ADR 0041).
+The agent guide is [INSTALL-AGENT.md](INSTALL-AGENT.md), written for AI agents and mostly in Korean. Check the install any time with `docent doctor`. Add `--probe` to call a model once and confirm the sign-in, and `--json` for machine-readable output (ADR 0041).
 
-### 직접 설치
+### Install yourself
 
-macOS와 Linux는 터미널에서 한 줄이면 된다.
+On macOS and Linux, one line in a terminal:
 
 ```sh
 curl -fsSL https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.sh | sh
 ```
 
-Windows는 PowerShell에서 다음을 실행한다.
+On Windows, run this in PowerShell:
 
 ```powershell
 irm https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.ps1 | iex
 ```
 
-macOS는 `Vibecoder-Docent-<버전>-macos-universal.dmg`로 앱을 설치해도 된다. 처음 열 때 막히면 **시스템 설정 > 개인정보 보호 및 보안 > 그래도 열기**를 누른다([macOS 앱](#macos-앱)).
+On macOS you can also install the app from `Vibecoder-Docent-<version>-macos-universal.dmg`. If macOS blocks it the first time, press **System Settings > Privacy & Security > Open Anyway** (see [macOS app](#macos-app)).
 
-설치 스크립트는 OS와 CPU에 맞는 `docent-<버전>-<target>.tar.gz`(Windows는 `.zip`)를 받아 같은 릴리스의 `SHA256SUMS`와 맞는지 확인한 뒤에만 설치한다. 맞지 않으면 아무것도 깔지 않는다. 설치 위치는 macOS와 Linux가 `~/.local/bin`, Windows가 `%LOCALAPPDATA%\Programs\docent`이고, `docent-tui`와 `docent-mobile` 명령도 함께 만든다. PATH에 없으면 넣을 한 줄을 알려 줄 뿐 설정 파일은 고치지 않는다. 끝나면 `docent setup`으로 첫 설정을 한다. 환경변수로 바꿀 수 있다.
+The install script downloads the `docent-<version>-<target>.tar.gz` (`.zip` on Windows) for your OS and CPU, and installs only if it matches `SHA256SUMS` from the same release. If it does not match, nothing is installed. The install location is `~/.local/bin` on macOS and Linux and `%LOCALAPPDATA%\Programs\docent` on Windows, and the `docent-tui` and `docent-mobile` commands are created too. If the folder is not on your PATH, the script prints the line to add and does not edit any config file. When it finishes, run `docent setup` for first-time setup. Environment variables change the behavior:
 
-| 환경변수 | 뜻 |
+| Variable | Meaning |
 | --- | --- |
-| `DOCENT_VERSION` | 받을 버전. 예: `1.0.0`. 없으면 스크립트가 들어 있는 릴리스의 버전 |
-| `DOCENT_INSTALL_DIR` | 설치 폴더 |
-| `DOCENT_RELEASE_BASE` | 파일을 받을 주소(시험용) |
-| `DOCENT_SETUP=yes` | 설치 뒤 `docent setup --yes`까지 실행 |
+| `DOCENT_VERSION` | Version to download, for example `1.0.0`. Defaults to the release the script belongs to |
+| `DOCENT_INSTALL_DIR` | Install folder |
+| `DOCENT_RELEASE_BASE` | Address to download files from (for testing) |
+| `DOCENT_SETUP=yes` | Also run `docent setup --yes` after installing |
 
-지울 때는 `docent uninstall`(기록 `~/.docent`까지 지우려면 `--purge`)을 쓴다.
+To remove it, use `docent uninstall` (add `--purge` to also delete the records in `~/.docent`).
 
-## 다른 에이전트 연결
+## Connect another agent
 
-도슨트가 직접 읽지 않는 에이전트의 세션도 목록에 넣고 설명을 들을 수 있다 (ADR 0155). **설정 > AI 에이전트**에서 찾은 에이전트 옆의 **연결**을 누르면 된다 (ADR 0156). 목록에 없는 에이전트는 **다른 에이전트 연결**에 이름을 적고 **연결 요청문 복사**를 눌러 쓰는 AI에게 붙여 넣으면 연결까지 맡아 준다 (ADR 0159).
+The Docent can also list and explain sessions of agents it does not read on its own (ADR 0155). Press **Connect** next to a found tool in **Settings > AI agents** (ADR 0156). For an agent not listed there, type its name under **Connect another agent**, press **Copy request**, and paste it to your AI. It does the connecting (ADR 0159).
 
-터미널로 할 때는 그 도구를 ACP(에이전트와 화면이 대화하는 공개 규격)로 띄우는 명령이나, 기록 파일의 어느 칸이 무엇인지 적은 규칙을 준다.
+In a terminal, give the command that starts the tool over ACP (the open Agent Client Protocol), or a rule that says which field of its record files is what:
 
 ```sh
-docent agent list                          # 연결한 것과, 이 컴퓨터에서 찾은 것
-docent agent add my-agent -- my-agent acp  # 띄워서 읽어 보고, 되면 저장
-docent agent add my-agent --files rule.json  # 기록 파일(JSON, JSONL)을 규칙대로 읽어 보고, 되면 저장
-docent agent test my-agent                 # 다시 확인. 세션이 0개면 작업하던 프로젝트 폴더에서 실행
-docent agent remove my-agent               # 연결만 지움
+docent agent list                          # connected agents, and ones found on this computer
+docent agent add my-agent -- my-agent acp  # starts it, tries to read, saves only if that works
+docent agent add my-agent --files rule.json  # reads its record files (JSON, JSONL) by the rule, saves only if that works
+docent agent test my-agent                 # checks again. If it shows 0 sessions, run it in the project folder you worked in
+docent agent remove my-agent               # removes the connection only
 ```
 
-도슨트는 읽기만 한다. 그 도구에 일을 시키거나 모델을 부르지 않는다. 규칙을 쓰는 법은 [INSTALL-AGENT.md](INSTALL-AGENT.md)의 5절(`docent guide`로도 나온다)에 있다. 기록을 DB나 Markdown, 암호문으로 남기는 도구는 아직 읽지 못한다.
+The Docent only reads: it never gives the tool work or calls a model through it. Section 5 of [INSTALL-AGENT.md](INSTALL-AGENT.md) (also printed by `docent guide`) shows how to write a rule. Tools that keep their records in a database, in Markdown, or encrypted cannot be read yet.
 
-## 업데이트
+## Updates
 
-새 버전은 GitHub 릴리스에서 받는다. 어느 화면에서 해도 서버가 파일을 내려받아 sha256을 확인하고, 지금 설치된 위치에 설치한 뒤 새 파일로 다시 켜진다 (ADR 0072).
+New versions come from GitHub Releases. From any screen, the server downloads the file, checks its sha256, installs it where the current copy lives, and restarts with the new file (ADR 0072).
 
-- 웹과 PWA: 설정 > 일반의 **업데이트**에서 "새 버전 확인"을 누르고, 새 버전이 있으면 그 버튼이 "새 버전으로 업데이트"로 바뀐다(모바일 웹앱은 새 화면을 다시 읽고, 컴퓨터 화면은 서버가 설치한 뒤 다시 켜진다). 서버가 화면보다 새 버전이 되면 왼쪽 아래에 "새 버전으로 업데이트" 버튼이 생긴다(누르면 새로고침).
-- 터미널: `/업데이트`(`/update`)는 설치 뒤 이 터미널도 같은 세션으로 새 버전을 다시 연다. 서버가 먼저 바뀌었으면 `/재시작`(`/restart`).
-- CLI: `docent update`(확인만은 `docent update --check`).
-- macOS 앱: 앱 메뉴의 **업데이트 확인…**. 앱이 DMG를 받아 sha256과 서명, 버전을 확인하고, 스스로 끝난 뒤 묶음을 바꾸고 다시 연다 (ADR 0081).
-- 텔레그램 봇: 새 버전이 나오면 한 번 알리고, [설치하고 다시 시작]이나 /update 로 봇을 켠 컴퓨터를 올린다. 다시 켜지면 바뀐 버전을 알린다 (ADR 0077).
+- Web and PWA: Settings > General > **Updates**: "Check for updates". When there is a new version, the button becomes "Update to new version". When the server is newer than the page, an "Update to new version" button appears at the bottom left (it reloads the page).
+- Terminal: `/update` reopens this terminal in the same session on the new version after installing. If the server changed first, use `/restart`.
+- CLI: `docent update` (`docent update --check` only checks).
+- macOS app: **Check for Updates…** in the app menu. The app downloads the DMG, checks sha256, signature, and version, quits itself, swaps the bundle, and reopens (ADR 0081).
+- Telegram bot: announces each new version once. Send /update to check now. Press [Install and restart] to update the Docent on the computer running the bot. The bot reports the new version after restarting (ADR 0077).
 
-설치는 서버를 켠 컴퓨터에서 `127.0.0.1`로 연 화면이나 명령에서만 된다. 텔레그램 봇은 예외로, 봇을 켠 컴퓨터가 주인의 버튼을 받아 스스로 올린다 (ADR 0077). 다른 기기(테일스케일로 연 휴대폰 등)는 새 버전 알림만 보인다. 설치 명령이나 `docent update`로 깐 도슨트는 화면에서 이렇게 올릴 수 있고, 저장소에서 직접 빌드한 실행 파일은 다시 빌드해 바꾸며, macOS 앱은 앱 메뉴의 업데이트 확인으로 올린다. omp 확장이 바뀐 릴리스는 CHANGELOG에 적힌 대로 `docent install-omp`를 다시 실행한다.
+Installing works only from a page opened at `127.0.0.1` on the computer running the server, or from a command there. The Telegram bot is the exception: its owner can press the button to update the Docent on the computer running the bot (ADR 0077). Other devices (a phone over Tailscale, for example) only see the new version notice. A Docent installed with the install command or `docent update` can upgrade from the screen. A binary you built from the repository is replaced by building again. The macOS app upgrades from its app menu. When a release changes the omp extension, run `docent install-omp` again as the CHANGELOG says.
 
-## 실행
+## Run
 
 ```sh
 docent
 ```
 
-기본 주소는 `http://127.0.0.1:4747`이다. 이미 켜져 있으면 새 서버를 띄우지 않고 브라우저만 연다. 종료하려면 실행한 터미널에서 중단한다.
+The default address is `http://127.0.0.1:4747`. If a server is already running, it only opens the browser instead of starting another. To stop it, interrupt the terminal you started it in.
 
-터미널을 붙잡아 두지 않으려면 백그라운드로 켠다. 터미널을 닫거나 에이전트의 명령 실행이 끝나도 서버가 남는다. 출력은 `~/.docent/server.log`에 쌓인다.
+To avoid holding the terminal, start it in the background. The server keeps running after you close the terminal or the agent's command ends. Output goes to `~/.docent/server.log`.
 
 ```sh
-docent start   # 백그라운드로 켜고 응답할 때까지 기다림. 이미 켜져 있으면 그대로 둠
-docent stop    # 백그라운드로 켠 서버를 끔
+docent start   # start in the background and wait until it responds. Leaves a running server alone
+docent stop    # stop a server started in the background
 ```
 
-`docent start`도 아래 옵션(`--port`, `--host`, `--peer`)을 받는다. 끌 때는 `docent stop` (ADR 0058). Windows에 SSH로 접속해 켠 서버는 SSH 연결을 끊을 때 함께 꺼질 수 있으니, 그 컴퓨터에서 직접 켠다.
+`docent start` also takes the options below (`--port`, `--host`, `--peer`). Stop it with `docent stop` (ADR 0058). A server started over SSH on Windows may stop when the SSH connection ends, so start it on that computer directly.
 
-| 옵션 | 용도 |
+| Option | Use |
 | --- | --- |
-| `--no-open` | 브라우저를 자동으로 열지 않는다. |
-| `--port N` | 웹앱의 포트를 지정한다. |
-| `--host tailscale` | 로컬 주소에 더해 이 컴퓨터의 Tailscale 주소에도 연다. 주소를 직접 적을 수도 있다. |
-| `--peer 이름=URL` | 다른 컴퓨터의 도슨트 세션을 목록에 추가한다. 반복 지정 가능하다. |
-| `--version`, `--help` | 버전 또는 사용법을 표시한다. |
+| `--no-open` | Do not open the browser automatically. |
+| `--port N` | Set the web app port. |
+| `--host tailscale` | Also listen on this computer's Tailscale address, in addition to the local address. You can also give an address. |
+| `--peer name=URL` | Add another computer's Docent sessions to the list. Repeatable. |
+| `--version`, `--help` | Show the version or usage. |
 
-## 언어
+## Language
 
-한국어, 영어, 중국어 간체로 쓸 수 있다. 한곳에서 고르면 웹, 터미널, 텔레그램, CLI와 도슨트의 설명이 모두 따라간다 (ADR 0095).
+The Docent works in English, Korean, Simplified Chinese, Japanese, and Spanish (en, ko, zh-CN, ja, es). Pick it in one place and the web (including the PWA and the macOS app), the terminal, Telegram, the CLI, and the Docent's explanations all follow.
 
-- 도슨트를 켠 컴퓨터의 화면: 설정 > 일반 > **언어**. 터미널 `$` 설정과 텔레그램 `/settings`에서도 바꾼다.
-- 이미 저장된 설명과 용어 풀이는 만들 때의 언어로 남고, 다음 설명부터 새 언어를 쓴다.
-- omp 안의 `/docent` 명령까지 바꾸려면 `docent install-omp`를 다시 실행한다.
+- On the computer running the Docent: Settings > General > **Language**. The terminal `$` settings and Telegram `/settings` have a Language button too.
+- The CLI prints in the language saved in `~/.docent/config.json` (`language`). If no language is saved and `learning.json` exists (you used the Docent before languages were added), it uses Korean. Otherwise it uses the OS language, or English when that language is not supported. On macOS it reads the system language list, so changing `LANG` alone has no effect.
+- A phone connected by QR opens in the phone's language and switches to the computer's language once connected.
+- Saved explanations and glossaries stay in the language they were made in. After you change the language, the next explanation uses the new one.
+- The Korean command names in the terminal and Telegram (`/업데이트`, `/세션`, and so on) work in every language.
+- Run `docent install-omp` again to change the language of the `/docent` command inside omp.
 
-## 모바일 PWA
+## Mobile PWA
 
-휴대폰에서는 컴퓨터의 도슨트에 연결한다. 휴대폰 자체에서 omp를 실행하지 않으므로 컴퓨터가 켜져 있어야 한다. 같은 서버 주소와 프로필을 사용하면 웹앱의 문답을 그대로 이어 본다.
+On a phone, connect to the Docent on your computer. The phone does not run omp itself, so the computer must be on. With the same server address and profile, you pick up the web app's Q&A as it is.
 
-### 모바일 연결 (QR)
+### Phone connection (QR)
 
-1. 컴퓨터의 도슨트 화면에서 **설정 > 기기 연결 > 모바일 연결**에서 **중계 서버로 휴대폰 연결 허용하기**를 켠다.
-2. 휴대폰 카메라로 QR을 찍는다. 열린 화면이 컴퓨터와 연결되고 바로 쓸 수 있다.
+1. On the computer, open **Settings > Devices > Phone connection** in the Docent and turn on **Accept phone connections through the relay server**.
+2. Scan the QR code with the phone's camera. The page that opens pairs with the computer and works right away.
 
-로그인, 계정, Tailscale, 따로 깔 앱이 필요 없다. 컴퓨터와 휴대폰이 각각 중계 서버로 나가는 연결을 열고, 내용은 두 기기끼리만 풀 수 있게 암호화한다. 기록과 학습 기억은 컴퓨터에만 남는다. 페어링한 기기는 같은 카드에서 하나씩 끊는다 (ADR 0118).
+No login, account, Tailscale, or extra app is needed. The computer and the phone each open an outbound connection to a relay server, and the content is encrypted so that only the two devices can read it. Records and learning memory stay on the computer. Paired devices can be disconnected one by one from the same card (ADR 0118).
 
-- 자주 쓰려면 브라우저 메뉴에서 **홈 화면에 추가**를 고른다. iPhone은 Safari 탭과 홈 화면 앱의 저장 공간이 따로라 홈 화면 앱에서 한 번 더 연결한다. 컴퓨터에서 **새 코드**를 만들고 **연결 링크 복사**로 받은 링크를 iPhone으로 옮겨(공통 클립보드, 메모, 메신저) 앱에 붙여 넣는다.
-- QR과 연결 링크에는 연결 코드가 들어 있다. 다른 사람에게 보내지 않는다.
-- 기본 중계 서버는 `wss://docent-relay.seongq.workers.dev`, 휴대폰 화면은 `https://vibecoder-docent.pages.dev`다. 직접 띄운 서버를 쓰려면 `DOCENT_RELAY_URL`, `DOCENT_RELAY_APP_URL` 환경변수나 `~/.docent/config.json`의 `relayUrl`, `relayAppUrl`에 적는다 ([relay/README.md](relay/README.md)).
+- To use it often, choose **Add to Home Screen** in the browser menu. On iPhone, Safari tabs and home screen apps keep separate storage, so the home screen app pairs once more. Make a **new code** on the computer, move the link from **Copy pairing link** to the iPhone (Universal Clipboard, a note, a messenger), and paste it in the app.
+- The QR code and the pairing link contain the pairing code. Do not send them to anyone else.
+- The default relay server is `wss://docent-relay.seongq.workers.dev` and the phone page is `https://vibecoder-docent.pages.dev`. To use your own, set the `DOCENT_RELAY_URL` and `DOCENT_RELAY_APP_URL` environment variables or `relayUrl` and `relayAppUrl` in `~/.docent/config.json` ([relay/README.md](relay/README.md)).
 
-### Tailscale로 연결
+### Connect over Tailscale
 
 ```sh
-# 컴퓨터: 먼저 도슨트를 켠다
+# Computer: start the Docent first
 docent --no-open
 
-# 다른 터미널: 사설 HTTPS 연결 상태 확인
+# Another terminal: check the private HTTPS connection
 docent-mobile
 
-# 공유를 켜기로 했을 때만 실행
+# Run only when you decide to enable sharing
 docent-mobile --enable
 ```
 
-컴퓨터와 휴대폰에 Tailscale을 설치하고 같은 신뢰된 사설망에 연결한다. 명령이 안내하는 HTTPS 주소를 iPhone Safari나 Android Chrome에서 연 뒤, 공유 메뉴의 **홈 화면에 추가** 또는 브라우저의 **앱 설치**를 선택한다. Tailscale의 HTTPS 인증서 사용 승인이 처음에 필요할 수 있다. CLI 위치가 기본 PATH에 없으면 `TAILSCALE_BIN`에 실행 파일 경로를 지정한다. 다른 포트는 `--port N`을 사용한다.
+Install Tailscale on the computer and the phone and join the same trusted private network. Open the HTTPS address the command prints in iPhone Safari or Android Chrome, then choose **Add to Home Screen** in the share menu or **Install app** in the browser. Tailscale may ask you to approve HTTPS certificates the first time. If the CLI is not on the default PATH, set `TAILSCALE_BIN` to its path. Use `--port N` for another port.
 
-- `docent-mobile`은 기본적으로 상태만 읽는다. `--enable`에서만 Tailscale Serve를 설정한다. 다른 서비스가 쓰는 HTTPS 443 설정은 덮어쓰지 않으며 공개 Funnel이 켜져 있으면 거부한다.
-- 공유 해제는 `tailscale serve --https=443 off`다. 기존 웹앱의 **Tailscale 주소로 접속 허용하기** 스위치는 HTTP IPv4 대기 설정이며, Serve의 HTTPS 공유를 켜거나 끄지 않는다.
-- 760px 이하에서는 한 화면씩 **프로젝트 > 세션 > 작업 > 대화** 순으로 들어간다. 위쪽 제목을 누르면 앞 단계들이 펼쳐져 돌아갈 수 있고, 로고는 전체 보기로, 휴대폰의 뒤로는 한 단계 위로 간다. 작업 화면 아래 입력창은 세션 전체에 묻는다. 모바일 입력창의 Enter는 줄바꿈이고, 보내기 버튼으로 질문한다.
-- 연결이 끊기면 안내 화면을 표시한다. 서비스 워커는 오프라인 안내만 저장하며 전사와 문답은 캐시하지 않는다. 입력 중인 초안은 화면을 열어 둔 동안만 남는다.
-- 모바일 설치는 HTTPS가 필요하다. 공개 인터넷에 노출하지 않는다. 프로필은 로그인이 아니며 사설망의 접근 권한도 신뢰하는 기기로 제한해야 한다.
+- `docent-mobile` only reads status by default. Only `--enable` sets up Tailscale Serve. It never overwrites an HTTPS 443 setup used by another service and refuses if public Funnel is on.
+- Turn sharing off with `tailscale serve --https=443 off`. The web app's **Allow access through the Tailscale address** switch is an HTTP IPv4 listener setting and does not turn Serve's HTTPS sharing on or off.
+- At 760px and below you go one screen at a time: **Project > Sessions > Work > Chat**. Tap the title at the top to see the earlier steps and go back, tap the logo for the Overview, or use the phone's back gesture to go up one step. On mobile, Enter in the input box adds a line break, and you send with the send button.
+- When the connection drops, an offline screen appears (in your language). The service worker stores only the offline notice, never transcripts or Q&A. A draft you are typing lasts only while the page is open.
+- Installing on mobile needs HTTPS. Do not expose it to the public internet. A profile is not a login, and access on the private network should be limited to devices you trust.
 
-## 터미널
+## Terminal
 
-터미널에서도 같은 서버의 작업과 대화를 볼 수 있다. 서버가 켜져 있을 때 `docent-tui`를 실행하거나, `docent herdr`로 서버까지 함께 켠다. 화면 구성, 명령, 단축키는 [docs/terminal.md](docs/terminal.md)에 있다.
+You can see the same work and chats in a terminal. Run `docent-tui` while the server is on, or `docent herdr` to start the server too. Layout, commands, and shortcuts are in [docs/terminal.en.md](docs/terminal.en.md).
 
-## macOS 앱
+## macOS app
 
-macOS 14.5 이상에서 쓴다. 릴리스마다 GitHub Release에 `Vibecoder-Docent-<버전>-macos-universal.dmg`(Apple Silicon과 Intel 겸용)가 올라간다. 받아서 열고 `Vibecoder Docent.app`을 Applications 폴더로 옮긴다.
+Works on macOS 14.5 and later. Every release uploads `Vibecoder-Docent-<version>-macos-universal.dmg` (Apple Silicon and Intel) to GitHub Releases. Download it, open it, and move `Vibecoder Docent.app` into the Applications folder.
 
-앱은 Tauri 창(시스템 WebView)이고, 같은 컴퓨터의 도슨트 서버(`127.0.0.1:4747`)에 붙는다. 서버가 없으면 앱 안의 `docent`로 로그인 서비스를 등록해 켠다. 앱을 종료해도 서버는 계속 돈다. Node.js는 필요 없고, **설명을 만들 AI 도구(omp, Claude Code, Codex 중 하나)의 설치와 로그인은 필요**하다.
+The app is a Tauri window (system WebView) that connects to the Docent server on the same computer (`127.0.0.1:4747`). If there is no server, it registers and starts a login service using the `docent` inside the app. Quitting the app leaves the server running. Node.js is not needed, and **one AI tool (omp, Claude Code, or Codex) must be installed and signed in**.
 
-이후 업데이트는 앱 메뉴의 **업데이트 확인…**으로 한다. 받은 DMG는 sha256, 코드 서명, 묶음 식별자, 버전을 확인한 뒤에만 설치하고, 앱을 종료한 뒤 바꿔 다시 연다. 앱이 있는 폴더에 쓸 수 없으면 바꾸지 않고 릴리스 페이지를 안내하며, 설치 기록은 `~/Library/Logs/Vibecoder Docent/update.log`에 남는다. 0.x 앱에는 이 DMG를 고르는 기능이 없으므로 릴리스 페이지에서 DMG를 한 번 직접 받아 바꾼다 (ADR 0072, 0073, 0081, 0089).
+Later updates use **Check for Updates…** in the app menu. The downloaded DMG is installed only after its sha256, code signature, bundle identifier, and version are checked; the app quits, swaps itself, and reopens. If the folder holding the app is not writable, nothing is replaced and the release page is shown. The install log is kept at `~/Library/Logs/Vibecoder Docent/update.log`. The 0.x app has no feature to pick this DMG, so download the DMG once from the release page and replace it by hand (ADR 0072, 0073, 0081, 0089).
 
-앱은 자체 서명 인증서로 서명되어 있고 Apple 공증을 받지 않았다. 처음 열 때 macOS가 막으면 창을 닫고 **시스템 설정 > 개인정보 보호 및 보안** 맨 아래의 **그래도 열기**를 누른다. 터미널에서 다음을 실행해도 된다. 서명 인증서가 버전마다 같아서 한 번 허락한 폴더 접근은 업데이트 뒤에도 남는다(1.0.0 이하에서 올라올 때 한 번 다시 묻는다, ADR 0098). 키체인 허용은 업데이트 뒤 다시 물을 수 있다.
+The app is signed with a self-signed certificate and is not Apple notarized. If macOS blocks it the first time, close the message and press **Open Anyway** at the bottom of **System Settings > Privacy & Security**, or run this in a terminal. The signing certificate is the same for every version, so folder access you allowed once stays after updates (coming from 1.0.0 or earlier asks once more, ADR 0098). Keychain access may be asked again after an update.
 
 ```sh
 xattr -dr com.apple.quarantine "/Applications/Vibecoder Docent.app"
 ```
 
-Picture-in-Picture는 앱 창에서 지원하지 않는다. 앱 메뉴의 "브라우저에서 열기"로 Chrome에서 연다.
+Picture-in-Picture is not supported in the app window. Choose "Open in Browser" in the app menu to open the Docent in your default browser.
 
-직접 만들 수도 있다. Rust(rustup)와 Node.js가 있어야 하고, Apple Silicon과 Intel 겸용으로 만들려면 `rustup target add aarch64-apple-darwin x86_64-apple-darwin`을 먼저 한다.
+You can also build it yourself. You need Rust (rustup) and Node.js, and for a universal Apple Silicon and Intel build run `rustup target add aarch64-apple-darwin x86_64-apple-darwin` first.
 
 ```sh
 npm ci
@@ -223,46 +226,46 @@ npm run build:macos
 open "dist/Vibecoder Docent.app"
 ```
 
-- 정상 도슨트 서버가 같은 로컬 포트에 있으면 재사용한다.
-- 앱은 `DOCENT_HOME`과 `DOCENT_PORT`(없으면 `config.json`의 `port`, 그것도 없으면 4747)를 따른다. omp 위치는 서버가 찾는다.
-- 로컬 빌드는 임시 서명 앱이다. `DOCENT_CODESIGN_IDENTITY`(와 필요하면 `DOCENT_CODESIGN_KEYCHAIN`)를 주면 그 인증서로 서명한다. 릴리스는 CI 가 고정 자체 서명 인증서로 서명한다(ADR 0098). Apple Developer ID 서명과 공증은 하지 않는다.
+- A healthy Docent server on the same local port is reused.
+- The app follows `DOCENT_HOME` and `DOCENT_PORT` (otherwise `port` in `config.json`, otherwise 4747). The server finds the omp location.
+- A local build is an ad-hoc signed app. Set `DOCENT_CODESIGN_IDENTITY` (and `DOCENT_CODESIGN_KEYCHAIN` if needed) to sign with that certificate. Releases are signed by CI with a fixed self-signed certificate (ADR 0098). Apple Developer ID signing and notarization are not done.
 
-## 화면 안내
+## Screens
 
-| 영역 | 하는 일 |
+| Area | What it does |
 | --- | --- |
-| 전체 보기 | 첫 화면. 확인할 일(선택, 입력, 확인), 작업 중, 오늘 끝난 일을 겹친 장 세 개에 쉬운 한 줄로 보여 준다. 작업 중은 프로젝트별, 기기별, AI 에이전트별로 묶고, 확인할 일에서 이미 한 것은 체크 표시(**다 했어요**)를 눌러 지운다. 로고를 누르면 언제든 돌아온다. 한 줄과 선택, 입력, 확인 구분은 그 작업이 쓰는 회사의 가장 저렴한 모델이 만들고, **설정 > 도슨트**에서 끄거나 모델을 바꾼다. 구분만 Jev나 Gemini Decision 2에 맡길 수도 있다 (ADR 0165, 0166, 0167). |
-| 프로젝트와 세션 | 프로젝트를 누르면 그 카드만 맨 위에 남고 세션 목록이 올라온다. omp, Claude Code, Codex CLI, Antigravity, Gemini CLI, pi의 세션이 모두 나온다. 기기, 정렬, 기간, **진행 중만 보기**, 끝난 세션 숨기기, 자동 실행 보기는 목록 위 버튼 하나(목록 설정)에서 고르고, 검색은 전체에서 찾는다. 세션은 맨 위에 고정하거나 이름을 바꿀 수 있고, 카드 모양과 보일 항목은 **설정 > 세션**에서 고른다 (ADR 0079, 0085, 0149, 0166). |
-| 작업 | AI의 질문, 결과, 계획과 삭제 명령 같은 알림을 카드로 보여 준다. 카드를 누르면 대화가 열린다. 순서(최신순, 과거순)와 본문 미리보기는 **설정 > 작업**에서 고르고, 오른쪽 경계를 끌어 너비를 바꾼다. |
-| 카드별 대화 | 선택한 카드에 관해 이어 묻는다. 대화의 첫 메시지로 그 카드의 AI 출력 내용이 모두 보인다. 앞 문답을 기억하는 이어지는 대화이고, 질문이 다른 카드를 가리키면 그 카드 대화로 옮기기를 제안한다. 카드와 무관한 질문은 **세션 전체 대화**에 남긴다. 세션 전체 대화에서 설명 방식을 골라 다시 설명한 답도 세션 전체 대화에 남는다. 카드가 작업에서 빠진 대화는 세션 전체 대화 맨 위 바로가기로 연다. 답은 나오는 대로 보이고, 결론부터 보여 주며 자세한 설명은 접어 둔다. |
-| 입력창 | **Enter**는 보내기, **Shift+Enter**는 줄바꿈. 줄 맨 앞 `- `는 불릿, `1. `은 번호 문단이 되고 Shift+Enter로 다음 항목을 이어 쓴다. |
-| 설명 중 조작 | **Esc**나 멈춤 버튼은 설명을 멈추고 보낸 문장을 입력창에 돌려준다. **Enter**는 다음 질문으로 대기시키고(고치기, 지우기 가능), **⌘Enter**나 **지금 바로잡기**는 쓰던 설명을 멈추고 보정해 다시 설명한다. |
-| 바로 질문 | 설명 방식을 고르면 Enter 없이 그 방식으로 바로 묻는다. 입력창에 쓰던 글은 그대로 남고, 10초 설명은 생성 시간이 아닌 *읽는 분량*을 뜻한다. |
-| 즐겨찾기 | 카드의 별을 눌러 저장한다. 즐겨찾기한 카드가 있으면 작업 제목 줄의 "즐겨찾기 n" 버튼으로 즐겨찾기만 볼 수 있다. |
-| 바이브코딩 사전 | 문답에서 모은 단어를 **단어**, **내가 물은 주제**, **폴더** 탭에서 찾는다. 단어를 누르면 쉬운 뜻, AI가 쓰는 문장, 나에게 주는 뜻, 헷갈리기 쉬운 점을 보여 준다. 별을 누른 작업은 폴더 탭에 모인다. 옛 문답은 원할 때 **단어 뽑기**를 누른다. |
-| 설정 | 탭은 일곱 개다. **일반**(언어, 글자 크기, 밝기, 색 테마, 업데이트), **도슨트**(설명 모델, 설명 깊이, 자동 설명, 짧은 정리에 쓸 모델, 쓴 토큰), **세션**(목록, 카드, 원본 기록 보관), **작업**(카드 모양, 순서), **대화**(대화 폭, 순서), **AI 에이전트**(연결), **기기 연결**(휴대폰, 다른 컴퓨터, Tailscale). |
+| Overview | The first screen. Three overlapping sheets show what needs you (Choose, Reply, Check), what is running, and what finished today, each in one plain sentence. Group running work by project, device, or AI agent, and in **Needs you**, click the check mark (**I did this**) to clear something you already did. Click the logo to come back at any time. The sentence and the Choose, Reply, Check label come from the cheapest model of the company that work already uses. Turn it off or change the model in **Settings > Docent**. You can also let Jev or Gemini Decision 2 do only the sorting (ADR 0165, 0166, 0167). |
+| Projects and sessions | Click a project and its card stays at the top while its session list slides up. Sessions from omp, Claude Code, Codex CLI, Antigravity, Gemini CLI, and pi all appear. One button above the list (**List settings**) holds device, sort, period, **In progress only**, hide ended sessions, and show automated runs, and search looks everywhere. Pin a session to the top or rename it, and choose the card style and items in **Settings > Sessions** (ADR 0079, 0085, 0149, 0166). |
+| Work | Shows the AI's questions, results, and plans, plus alerts such as delete commands, as cards. Click a card to open its chat. Choose the order (newest or oldest first) and the text preview in **Settings > Work**, and drag the right edge to change the width. |
+| Chat per card | Keep asking about the selected card. The first message of the chat shows the whole AI output of that card. It is a continuing chat that remembers earlier Q&A, and if a question points at another card it offers to move to that card's chat. Questions unrelated to a card stay in the **whole-session chat**. An answer re-explained with an explanation style in the whole-session chat also stays there. A chat whose card dropped out of Work opens from the shortcut at the top of the whole-session chat. Answers appear as they stream, conclusion first, with the details folded. |
+| Input box | **Enter** sends, **Shift+Enter** adds a line break. A line starting with `- ` becomes a bullet and `1. ` a numbered paragraph, and Shift+Enter continues the next item. |
+| While explaining | **Esc** or the stop button stops the explanation and returns the sent text to the input box. **Enter** queues the next question (editable and deletable), and **⌘Enter** or **Correct now** stops the running explanation and re-explains with your correction. |
+| Quick ask | Choosing an explanation style asks right away, without pressing Enter. Text you were typing stays in the input box, and the 10-second explanation means the *reading amount*, not the generation time. |
+| Favorites | Click the star on a work card to save it. When there are favorites, the **Favorite n** button in the Work title row shows only those. |
+| Vibe coding dictionary | Find words collected from Q&A in the **Terms**, **My questions**, and **Folders** tabs. Click a term for its plain meaning, how the AI says it, what it means for you, and what it is easy to mix up with. Starred work gathers in the Folders tab. For old Q&A, press **Pick out terms** when you want. |
+| Settings | Seven tabs: **General** (language, text size, light or dark, color theme, updates), **Docent** (explaining model, depth, automatic explanations, model for short summaries, tokens used), **Sessions** (list, cards, keeping original records), **Work** (cards, order), **Chat** (width, order), **AI agents** (connections), and **Devices** (phone, other computers, Tailscale). |
 
-![지어낸 문답에서 모은 단어와 "콜백 URL"의 쉬운 뜻을 보여 주는 바이브코딩 사전](docs/assets/screenshot-review.webp)
+![Vibe coding dictionary with terms from made-up Q&A and the plain meaning of "callback URL"](docs/assets/screenshot-review.webp)
 
-새 중요 사건의 쉬운 설명을 미리 준비하는 기능(미리 설명)은 새로 설치하거나 새로 만든 프로필에서 꺼져 있다. 설정 > 도슨트의 **주요 내용 자동으로 설명하기**나 터미널 `$` 설정의 **미리 설명**에서 켠다. 이미 쓰던 프로필은 켜거나 끈 설정이 그대로 남는다 (ADR 0063). 켜 두면 세션을 한 번 열었을 때 docent가 12시간 동안 그 세션을 지켜보며 탭을 닫아도 준비한다. 프로필마다 한 번에 둘까지, 10분에 최대 5개이며, 직접 한 질문이 먼저다. 모델 호출에 시간과 비용이 들며 이전 사건은 미리 설명하지 않는다. docent가 부르는 omp는 사용자의 기억, 확장 설정을 쓰지 않는다. 도슨트가 쓴 토큰은 설정 > 도슨트에서 오늘, 7일, 30일로 본다.
+The feature that prepares easy explanations of important new events in advance (pre-explanation) is off for new installs and newly created profiles. Turn it on with **Explain key items automatically** in Settings > Docent or **Auto explain** in the terminal `$` settings. Profiles you already used keep their on or off setting (ADR 0063). While on, once you open a session the Docent watches it for 12 hours and prepares even if you close the tab. It runs up to two at a time per profile, at most 5 every 10 minutes, and questions you ask directly come first. Model calls cost time and money, and earlier events are not pre-explained. The omp the Docent calls does not use your memory or extension settings. Settings > Docent shows the tokens the Docent used today, in 7 days, and in 30 days.
 
-도슨트 모델은 프로필마다 고른다. **기본은 "세션에서 쓴 모델"**이다. 모델을 고르지 않으면 설명과 학습 분류가 설명 대상 세션이 마지막으로 쓴 모델(작업 기록의 모델 표기: omp, Claude Code, Codex)로 돌아간다. 기록에 모델이 없거나 쓸 수 있는 모델 중에서 정확히 하나로 찾지 못하면 기본 모델로 설명하고, 답의 메타 줄과 설정 화면에 그렇게 보인다. 모델을 고르면 그 모델이 세션의 모델보다 우선하고, 실행에 실패해도 다른 모델로 바꾸지 않는다. 원래 작업 세션의 모델은 바꾸지 않으며, 새 설명 요청에만 적용된다 (ADR 0016, 0069).
+The Docent model is chosen per profile. **The default is "Session's model".** If you pick no model, explanation and learning classification use the model the explained session last used (the model noted in the work record: omp, Claude Code, Codex). If the record has no model or it does not match exactly one available model, the default model explains, and the answer's meta line and the settings screen say so. A model you pick takes priority over the session's model, and if it fails to run, no other model is substituted. The model of the original work session is never changed, and this applies only to new explanation requests (ADR 0016, 0069).
 
-**모델 범위**는 프로필마다 정하는 선택 후보 범위다. 범위를 정하면 모델 선택 목록(웹 설정의 도슨트 탭, 터미널 `$` 설정)에 범위 안의 모델과 지금 고른 모델만 보인다. 범위는 터미널 `$`에서 "범위 정하기"를 고른 뒤 모델을 Enter로 담고 맨 위 "범위 저장"을 골라 정한다. 웹 도슨트 탭의 "모델 범위"는 쓸 수 있는 모델을 보기만 하고, 저장된 범위가 있으면 "범위 해제"만 할 수 있다. 범위를 해제하거나 비워서 저장하면 모든 모델이 보인다. 범위는 후보 목록만 좁히고 설명에 쓰이는 모델은 바꾸지 않는다.
+The **model scope** is a per-profile range of candidates to choose from. Once you set a scope, the model picker (the Docent tab in web settings, the terminal `$` settings) shows only the models in the scope and the one currently chosen. Set the scope in the terminal: choose "Set scope" in `$`, add models with Enter, and choose "Save scope" at the top. "Model scope" in the web Docent tab only lists the available models, and offers "Clear scope" when a scope is saved. Clearing the scope, or saving an empty one, shows all models. A scope only narrows the candidate list and does not change the model used for explanations.
 
-**원문 보기**는 답이 인용한 기록을 확인할 수 있을 때만 열린다. 원격 컴퓨터가 꺼졌거나 원문이 바뀌었다면 당시 저장한 발췌임을 구분해 보여 준다. 도슨트는 알 수 없는 이유를 사실처럼 말하지 않아야 하고, 담당 에이전트에게 보낼 요청 문장은 사용자가 원할 때만 만든다.
+**View original** opens only when the records the answer quoted can be confirmed. If a remote computer is off or the original changed, it shows the excerpt saved at that time and says so. The Docent must not state unknown reasons as fact, and it writes a request sentence for the responsible agent only when you want one.
 
-## 다른 컴퓨터의 세션 보기
+## Viewing sessions on other computers
 
-양쪽 컴퓨터에서 도슨트를 실행하고 [Tailscale](https://tailscale.com) 사설망으로 연결한다. 세션을 보여 주는 컴퓨터:
+Run the Docent on both computers and connect them with a [Tailscale](https://tailscale.com) private network. On the computer that shows its sessions:
 
 ```sh
 docent --host tailscale
 ```
 
-내 컴퓨터에서는 웹앱 설정의 **기기 연결** 탭, **다른 컴퓨터 연결**에서 붙인다. **Tailscale에서 찾기**를 누르면 도슨트가 켜진 테일스케일 기기가 보이고 **연결**로 바로 붙는다. 이름과 주소를 직접 적어도 된다. 주소는 테일스케일 기기 이름(`my-mac`), 전체 이름(`my-mac.tailxxxx.ts.net`), `100.x.x.x` 중 무엇이든 되고, 포트를 빼면 4747이다. 붙이기 전에 그쪽 도슨트가 답하는지 확인하고, 서버를 다시 켜지 않아도 세션 목록에 붙는다. 각 컴퓨터의 연결 상태(연결됨, 버전, 세션 수, 응답 없음과 이유)도 여기서 본다. 붙이고 떼는 것은 서버를 켠 컴퓨터에서 연 화면에서만 된다 (ADR 0080).
+On your computer, connect in the web app settings under the **Devices** tab, **Connect other computers**. Press **Find on Tailscale** to see the Tailscale devices running the Docent, and **Connect** attaches directly. You can also type the name and address yourself. The address can be a Tailscale device name (`my-mac`), the full name (`my-mac.tailxxxx.ts.net`), or `100.x.x.x`, and without a port it is 4747. Before attaching, it checks that the Docent there responds, and the sessions join the list without restarting the server. You can also see each computer's connection state (connected, version, session count, no response and why) there. Attaching and detaching work only from a page opened on the computer running the server (ADR 0080).
 
-명령으로 붙이거나 `~/.docent/config.json`에 적어도 된다. 받는 쪽 도슨트는 IP와 `.ts.net`, `.local` 이름만 받으므로 짧은 이름(`http://my-laptop:4747`)은 쓰지 않는다:
+You can also attach with a command or write it in `~/.docent/config.json`. The receiving Docent accepts only IPs and `.ts.net` or `.local` names, so do not use short names (`http://my-laptop:4747`):
 
 ```sh
 docent --peer laptop=http://my-laptop.tailxxxx.ts.net:4747
@@ -272,40 +275,41 @@ docent --peer laptop=http://my-laptop.tailxxxx.ts.net:4747
 {"peers":{"laptop":"http://my-laptop.tailxxxx.ts.net:4747"}}
 ```
 
-보여 주는 컴퓨터에는 `{"host":"tailscale"}`로 설정할 수도 있다. 설정 > 기기 연결의 **Tailscale 주소로 접속 허용하기**를 켜면 서버를 다시 시작하지 않고도 같은 대기를 열고 닫을 수 있고, 켜고 끈 상태는 config.json의 `tailscale`에 저장된다. 원격 세션의 전사와 라이브를 읽고 **내 컴퓨터의 AI 도구**로 답을 만든다. 원격 문답 기록은 프로필이 같은 사람인지 확인할 수 없어 자동으로 합치지 않는다. 양쪽 도슨트 버전을 맞추는 편이 안전하다.
+On the computer that shows its sessions, you can also set `{"host":"tailscale"}`. Turning on **Allow access through the Tailscale address** in Settings > Devices opens and closes the same listener without restarting the server, and the on or off state is saved as `tailscale` in config.json. It reads the remote session's transcript and live events and builds the answer with **your computer's AI tool**. Remote Q&A records are not merged automatically because there is no way to confirm the profile is the same person. It is safer to keep both Docent versions the same.
 
-다른 컴퓨터 세션의 **세션 정보**에는 "SSH 접속" 줄(예: `ssh book`)이 보인다. 내 컴퓨터의 `~/.ssh/config`에서 그 peer 주소와 같은 컴퓨터를 가리키는 `Host` 별칭을 찾는다. 주소는 이름이 같거나 같은 IP로 풀리면 같은 컴퓨터로 본다. 별칭 이름만 보이고 사용자 이름, 키, 포트는 싣지 않는다. 맞는 별칭이 없거나 ssh가 없으면 줄이 없고, 찾은 결과는 10분 동안 기억한다 (ADR 0067).
+The **Session info** of another computer's session shows an "SSH" line (for example `ssh book`). It looks in your computer's `~/.ssh/config` for a `Host` alias pointing at the same computer as that peer address. Addresses count as the same computer when the names match or they resolve to the same IP. Only the alias name is shown, not the user name, key, or port. If no alias matches or ssh is missing, the line is absent, and the result is remembered for 10 minutes (ADR 0067).
 
-## 텔레그램 봇
+## Telegram bot
 
-휴대폰 텔레그램에서 새 카드를 알림으로 받고 도슨트에게 물을 수 있다 (ADR 0076). 전용 봇을 하나 만들어 서버를 켠 컴퓨터에 토큰을 넣고 짝지으면 된다. 켜는 법, 명령, 텔레그램 서버로 나가는 내용은 [docs/telegram.md](docs/telegram.md)에 있다.
+Get new cards as notifications and ask the Docent from Telegram on your phone (ADR 0076). Create a bot just for this, give its token to the computer running the server, and pair it. Setup, commands, and what goes to Telegram's servers are in [docs/telegram.en.md](docs/telegram.en.md).
 
-## 데이터와 개인정보
+## Data and privacy
 
-- 원본 세션은 그 컴퓨터에 AI 도구가 남긴 기록 폴더(`~/.omp`, `~/.claude`, `~/.codex`, `~/.gemini`, `~/.pi`)에서 읽는다. 새 문답, 학습 기억, 즐겨찾기는 기본적으로 내 컴퓨터의 `~/.docent/learning.json`에 저장한다. 사전 풀이는 같은 폴더의 `glossary.json`에 둔다. AI 도구가 지운 세션도 계속 보려면 설정 > 세션에서 **지워진 세션도 계속 보기**를 켠다(ADR 0161). 도슨트가 쓴 토큰은 설정 > 도슨트에 나온다. 이전 `questions.jsonl`은 기본 프로필의 과거 문답으로 읽기만 한다. 프로필은 로그인이 아니다.
-- 설명을 만들 때 묻는 세션의 기록과 함께, 같은 프로젝트의 이 컴퓨터 지난 세션(최근 6개)에서 찾은 원문 조각, AI가 바꾼 파일 내용 일부(설정 > 도슨트에서 끈다)를 설명하는 모델에 보낸다. 그 모델은 설정에서 고른 모델이거나 묻는 세션의 모델이다.
-- 전체 보기의 한 줄을 만들 때 AI의 마지막 말 일부와 답을 기다리는 질문을 모델에 보낸다. 모델이 자동이면 그 세션이 쓰던 회사의 모델에만 보내고, 직접 고르면 고른 모델에 보낸다(ADR 0165). 할 일 구분을 Jev나 Gemini Decision 2에 맡기면 한 줄 정리를 꺼도 AI의 마지막 말 일부가 그 회사로 간다(ADR 0167). 모두 설정 > 도슨트에서 바꾼다.
-- 텔레그램 봇을 켠 경우(`DOCENT_TELEGRAM_TOKEN`)에만 카드 요약, 질문, 답이 텔레그램 서버로 나간다. 토큰은 환경변수나 운영체제의 비밀 저장소에 두고 파일에 쓰지 않는다.
-- 모바일 연결을 켠 경우에만 컴퓨터가 중계 서버로 나가는 연결을 연다. 중계 서버는 암호화된 내용을 전달할 뿐 읽거나 저장하지 않고, 접속 주소와 연결 시각 같은 통신 정보만 본다.
-- 앱은 기본적으로 `127.0.0.1`에만 열린다. **인증이 없으므로** `--host tailscale`은 신뢰하는 사설망에서만 사용하고 Tailscale Funnel 등으로 공개하지 않는다. 원격 세션을 보면 전사 내용이 두 컴퓨터 사이로 전달된다.
-- `DOCENT_HOME`으로 도슨트 데이터 폴더를 바꿀 수 있다. `DOCENT_PORT`, `DOCENT_HOST`, `DOCENT_PEERS`로 포트, 호스트, 동료 설정을 지정할 수 있고, `OMP_BIN`, `CLAUDE_BIN`, `CODEX_BIN`으로 각 도구의 실행 파일을 지정할 수 있다. `OMP_BIN`이 `.js`, `.mjs`, `.cjs` 파일이면 `DOCENT_NODE`(없으면 PATH의 `node`)로 실행한다(npm으로 설치한 omp의 JS 진입점, ADR 0062). `TYPESAFE_API_KEY`(Jev)와 `GEMINI_API_KEY`(Gemini)는 선택 사항이고, `docent secret set jev`, `docent secret set gemini`나 설정 화면으로 운영체제의 비밀 저장소에 넣을 수도 있다. 비밀값은 설정 파일에 쓰지 않는다.
-- 같은 데이터 폴더를 여러 서버에서 동시에 수정하지 않는다. 이 앱의 프로필 선택은 접근 제어가 아니며, 외부에 열기 위한 인증 기능도 없다.
+- Original sessions are read from the folders where AI tools keep their records on each computer (`~/.omp`, `~/.claude`, `~/.codex`, `~/.gemini`, `~/.pi`). New Q&A, learning memory, and favorites are saved by default in `~/.docent/learning.json` on your computer. Dictionary explanations are kept in `glossary.json` in the same folder. The older `questions.jsonl` is read only, as the default profile's past Q&A. A profile is not a login.
+- To write an explanation, Docent sends the model the record of the session you ask about, plus matching passages from up to 6 recent sessions of the same project on this computer, and part of the files the AI changed (turn this off in Settings > Docent). The model is the one chosen in settings, or the model of that session.
+- For the one-line summaries in the Overview, part of the AI's last message and any question waiting for your answer go to a model. On automatic, it is only a model from the company that session already used. If you pick a model yourself, it goes to that one (ADR 0165). If you let Jev or Gemini Decision 2 sort to-dos, part of the AI's last message goes to that company even when the summaries are off (ADR 0167). Change all of this in Settings > Docent.
+- To keep viewing sessions an AI tool has deleted, turn on **Keep deleted sessions viewable** in Settings > Sessions (ADR 0161).
+- Card summaries, questions, and answers go to Telegram servers only when you turn on the Telegram bot (`DOCENT_TELEGRAM_TOKEN`). The token stays in an environment variable or the operating system's secret store and is never written to a file.
+- The computer opens an outbound connection to the relay server only when you turn on Phone connection. The relay forwards encrypted content without reading or storing it, and sees only connection metadata such as addresses and times.
+- The app listens only on `127.0.0.1` by default. **There is no authentication**, so use `--host tailscale` only on a trusted private network and never expose it with Tailscale Funnel or similar. Viewing a remote session passes the transcript contents between the two computers.
+- `DOCENT_HOME` changes the Docent data folder. `DOCENT_PORT`, `DOCENT_HOST`, and `DOCENT_PEERS` set the port, host, and peers, and `OMP_BIN`, `CLAUDE_BIN`, and `CODEX_BIN` set each tool's executable. If `OMP_BIN` is a `.js`, `.mjs`, or `.cjs` file, it runs with `DOCENT_NODE`, or the `node` on PATH (the JS entry point of an npm-installed omp, ADR 0062). `TYPESAFE_API_KEY` (Jev) and `GEMINI_API_KEY` (Gemini) are optional. You can also put them in the operating system's secret store with `docent secret set jev`, `docent secret set gemini`, or from the settings screen. Never write secrets in a config file.
+- Do not edit the same data folder from several servers at once. Choosing a profile in this app is not access control, and there is no authentication feature for exposing it externally.
 
-자세한 보안 모델과 취약점 제보 방법은 [SECURITY.md](SECURITY.md)를 참고한다.
+For the security model and how to report a vulnerability, see [SECURITY.md](SECURITY.md).
 
-## 개발
+## Development
 
 ```sh
 cargo build --release -p docent   # target/release/docent
 cargo test --workspace
 npm ci
-npm run build                     # app/assets/ 화면 묶음
+npm run build                     # web bundle in app/assets/
 DOCENT_HOME=/tmp/docent-dev cargo run -p docent -- --no-open --port 4803
 node --test tests/*.test.mjs app/*.test.mjs
 ```
 
-빌드는 React와 Streamdown 표시 자산을 로컬에 만든다. 배포 패키지에도 자산이 포함되어 실행 중 CDN이 필요하지 않다. 코어 설명 규칙은 [prompt/docent.md](prompt/docent.md)와 [prompt/lang/](prompt/lang/), 설계는 [docs/architecture.md](docs/architecture.md), 결정 과정은 [docs/decisions/](docs/decisions/)에 있다. 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고한다.
+The build produces the React and Streamdown display assets locally. The release package includes the assets, so no CDN is needed at run time. The core explanation rules are in [prompt/docent.md](prompt/docent.md) and [prompt/lang/](prompt/lang/), the design is in [docs/architecture.md](docs/architecture.md), and the decision history is in [docs/decisions/](docs/decisions/). For how to contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). The development docs stay in Korean.
 
-## 라이선스
+## License
 
-코드는 [MIT](LICENSE) (`Copyright (c) 2026 foxion37`). 포함된 Pretendard 글꼴은 SIL Open Font License 1.1이며 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 고지한다.
+The code is [MIT](LICENSE) (`Copyright (c) 2026 foxion37`). The bundled Pretendard font is under the SIL Open Font License 1.1 and is noticed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

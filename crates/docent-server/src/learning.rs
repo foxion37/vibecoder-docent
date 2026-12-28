@@ -259,6 +259,8 @@ pub(crate) fn fill_output_language(template: &str, lang: Lang, note: &str) -> St
         Lang::Ko => ("쉬운 한국어", "80", "20자 안팎", ""),
         Lang::En => ("쉬운 영어", "120", "영어 40자 안팎", "영어"),
         Lang::ZhCn => ("쉬운 중국어 간체", "80", "20자 안팎", "중국어 간체"),
+        Lang::Ja => ("쉬운 일본어", "80", "20자 안팎", "일본어"),
+        Lang::Es => ("쉬운 스페인어", "120", "스페인어 40자 안팎", "스페인어"),
     };
     let note = if lang == Lang::Ko { String::new() } else { format!("\n{}", note.replace("{언어}", name)) };
     fill_slots(template, &[("OUTPUT_LANGUAGE", language), ("GLOSS_LENGTH", gloss), ("TITLE_LENGTH", title), ("LANGUAGE_NOTE", &note)])
@@ -477,7 +479,7 @@ fn is_one_of(v: &JsValue, allowed: &[&str]) -> bool {
 }
 
 /// 모델 출력은 신뢰된 저장 명령이 아니다. 잘못된 식별자/범위는 어떤 기록도 갱신하지 않는다(알 수 없음).
-/// `lang` 은 답한 때의 언어로, 카드 제목 상한(UTF-16)을 정한다: ko, zh-CN 40, en 60.
+/// `lang` 은 답한 때의 언어로, 카드 제목 상한(UTF-16)을 정한다: en, es 60, 나머지 40.
 pub fn parse_plan(raw: &str, context: &JsValue, lang: Lang) -> JsValue {
     parse_plan_checked(raw, context, lang).unwrap_or_else(|| JsValue::Object(unknown_plan(lang)))
 }
@@ -553,7 +555,7 @@ fn parse_plan_checked(raw: &str, context: &JsValue, lang: Lang) -> Option<JsValu
         ]));
     }
     let keywords = parse_keywords(value.get("keywords")).unwrap_or_else(|| arr(vec![]));
-    let title_max = if lang == Lang::En { 60 } else { 40 };
+    let title_max = if matches!(lang, Lang::En | Lang::Es) { 60 } else { 40 };
     let title = value.get("title").as_str().map(JsStr::trim).filter(|t| t.len() <= title_max).map_or_else(|| s(""), JsValue::String);
     let cards = context.get("cards").as_array().map(Vec::as_slice).unwrap_or_default();
     let card = value.get("card");

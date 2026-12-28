@@ -12,9 +12,6 @@ use crate::jv::{is_str, object, s, string_or_empty};
 use crate::learning;
 use docent_core::version::is_newer;
 
-/// 언어 버튼. 이름은 그 언어 자신의 이름이라 어느 화면 언어에서도 같다(웹 설정창과 같은 글).
-const LANGUAGES: [(Lang, &str); 3] = [(Lang::Ko, "한국어"), (Lang::En, "English"), (Lang::ZhCn, "简体中文")];
-
 const HEALTH_TIMEOUT: Duration = Duration::from_millis(3000);
 
 impl Bot {
@@ -60,7 +57,7 @@ impl Bot {
         lines.push(t_with(lang, "tg.settings.peers", &[("peers", &attached)]));
         let following = self.following_label().await;
         lines.push(t_with(lang, "tg.settings.following", &[("title", &following)]));
-        lines.push(t_with(lang, "tg.settings.language", &[("name", language_name(lang))]));
+        lines.push(t_with(lang, "tg.settings.language", &[("name", lang.name())]));
         lines.extend(self.place_line().await);
         let mut codes = Vec::new();
         for kind in ["t", "p", "v", "w", "i"] {
@@ -148,7 +145,8 @@ impl Bot {
     pub(super) async fn show_languages(&self) {
         let lang = self.lang();
         let mut rows = Vec::new();
-        for (choice, name) in LANGUAGES {
+        for choice in Lang::ALL {
+            let name = choice.name();
             let n = self.state.lock().await.add_button(object([("kind", s("l")), ("language", s(choice.tag()))]));
             let label = if choice == lang { format!("✓ {name}") } else { name.to_string() };
             rows.push(vec![button(&label, &format!("l:{n}"))]);
@@ -166,7 +164,7 @@ impl Bot {
             return;
         }
         self.refresh_commands();
-        self.show_settings(Some(&t_with(lang, "tg.language.changed", &[("name", language_name(lang))]))).await;
+        self.show_settings(Some(&t_with(lang, "tg.language.changed", &[("name", lang.name())]))).await;
     }
 
     /// 붙인 컴퓨터 목록. 컴퓨터마다 해제 버튼, 아래에 Tailscale에서 찾기.
@@ -309,7 +307,3 @@ impl Bot {
     }
 }
 
-/// 언어 자신의 이름(`LANGUAGES`).
-fn language_name(lang: Lang) -> &'static str {
-    LANGUAGES.iter().find(|(l, _)| *l == lang).map_or("", |(_, name)| name)
-}

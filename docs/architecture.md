@@ -22,7 +22,7 @@ crates/docent-server/src/telegram/  도슨트 봇: Bot API, 롱 폴링, 페어�
 crates/docent-server/src/relay/  모바일 릴레이: PC 신원, 기기 장부, 종단 암호화, 허용 경로, 연결 워커 (ADR 0118, 0120, 0122)
 crates/docent-server/src/assets.rs, error.rs, jv.rs, jev.rs, capacity.rs  웹 자산 허용 목록, 오류, JS 값 도우미, Jev 판정, 동시 작업 수 제한 (ADR 0075)
 crates/docent-core/       여러 곳이 함께 쓰는 순수 규칙과 언어팩
-crates/docent-core/src/i18n.rs, js/  언어(ko, en, zh-CN), 화면 글 카탈로그, 시스템 프롬프트 조립, JS 값과 의미론 호환 (ADR 0095, 계획 §3.1)
+crates/docent-core/src/i18n.rs, js/  언어(ko, en, zh-CN, ja, es), 화면 글 카탈로그, 시스템 프롬프트 조립, JS 값과 의미론 호환 (ADR 0095, 계획 §3.1)
 crates/docent-core/src/conversations.rs, dialogue.rs, thread.rs, ask_request.rs  대화 목록, 질문 대상, 스레드 식별자, 요청 정규화 (ADR 0022, 0052, 0053, 0068)
 crates/docent-core/src/slots.rs, evidence.rs, work_map.rs, related.rs, review.rs, trim.rs  답 읽기, 근거와 인용, 작업 지도, 관련 조각, 용어 규칙, 긴 전사 줄이기 (ADR 0009, 0014, 0017, 0094, 0152)
 crates/docent-core/src/depth.rs, live.rs, session_view.rs, session_place.rs, session_recent.rs, herdr.rs, watch.rs, telegram_format.rs  깊이와 thinking, 라이브 선별, 세션 보기 규칙, 자동 실행 판정, 최근 작업 한 줄, Herdr 정렬, 감시 구독, 텔레그램 형식 (ADR 0040, 0051, 0076, 0085, 0162)
@@ -41,7 +41,7 @@ app/relay-crypto.mjs, relay-transport.mjs  모바일 릴레이의 브라우저 �
 app/build.mjs, markdown.jsx, markdown-remark.mjs, assets/docent-markdown.js  React와 Streamdown Markdown 묶음 (ADR 0015, 0061)
 app/agent-logos.mjs, icons.mjs  에이전트 로고와 Lucide 아이콘 (ADR 0132, 0163)
 prompt/docent.md          호스트 중립 코어 프롬프트
-prompt/lang/ko.md, en.md, zh-CN.md  언어별 말투와 답 언어 규칙 (ADR 0095)
+prompt/lang/<언어>.md             언어별 말투와 답 언어 규칙 (ADR 0095, 0168)
 adapters/omp/             omp 서브에이전트 프론트매터, `/docent` 확장, 설치 안내 (ADR 0002, 0044)
 adapters/acp/             ACP를 말하는 도구 개발자용 규칙과 작은 예제 (ADR 0155)
 relay/                    휴대폰 연결용 릴레이 서버: Cloudflare Worker, 공용 core, Bun 서버 (ADR 0118, 0122)
@@ -97,7 +97,7 @@ scripts/                  화면과 앱 빌드, 디자인과 색 검사, 전사 
 
 설명 요청에는 긴 세션을 위한 두 맥락이 붙는다. 작업 지도(`docent-core::work_map`)는 앞쪽 요청과 결정, 바꾼 파일, 실행과 검증, 남은 일을 모은 구간이고, 어댑터 층 사실(`docent-transcripts::work_facts`)로 만든다. 세션 카탈로그가 전사와 사실을 한 번에 캐시해 같은 파일을 두 번 읽지 않는다. 코드 맥락(`docent-server::code_context`)은 지도에 든 바꾼 파일의 지금 내용 가운데 바뀐 곳 주변을 남는 자리에서만 보낸다(프로필 설정, 비밀값 파일 제외). 스레드는 `sent_refs`(이미 보낸 전사 줄, delta 기준)로 새 기록만 보내고, 근거는 보낸 `sources` 안에서 검증하되 지도 줄이 가리킨 `indexed` 의 ref 는 본문 포함 검사 없이 받는다(`extract_citations_indexed`) (ADR 0094).
 
-언어(ADR 0095): 정본은 `~/.docent/config.json` 의 `language`(ko, en, zh-CN)이다. `GET /api/health` 의 `language` 로 화면이 현재 값을 알고, `POST /api/language {language}` 가 저장한 뒤 다음 설명부터 새 언어를 쓴다. 시스템 프롬프트는 언어마다 하나(코어의 표식 자리표시를 그 언어 값으로 채우고 `prompt/lang/<언어>.md` 를 이음)이고, 스레드 풀 키에 언어가 들어 있어 언어가 바뀌면 새 대화를 연다. 라이브 알림은 키와 값으로 두고 보낼 때 지금 언어로 만든다(`docent_core::watch::render_notice`). 화면 글은 `app/i18n/*.json` 카탈로그를 서버가 `docent_core::i18n` 으로 읽는다.
+언어(ADR 0095): 정본은 `~/.docent/config.json` 의 `language`(ko, en, zh-CN, ja, es)이다. `GET /api/health` 의 `language` 로 화면이 현재 값을 알고, `POST /api/language {language}` 가 저장한 뒤 다음 설명부터 새 언어를 쓴다. 시스템 프롬프트는 언어마다 하나(코어의 표식 자리표시를 그 언어 값으로 채우고 `prompt/lang/<언어>.md` 를 이음)이고, 스레드 풀 키에 언어가 들어 있어 언어가 바뀌면 새 대화를 연다. 라이브 알림은 키와 값으로 두고 보낼 때 지금 언어로 만든다(`docent_core::watch::render_notice`). 화면 글은 `app/i18n/*.json` 카탈로그를 서버가 `docent_core::i18n` 으로 읽는다.
 
 `GET /api/models`는 설치된 omp 카탈로그를 공개 필드만 골라 반환한다. 프로필의 `model`은 정확한 selector 또는 null이며, `PATCH /api/profiles/:id`로 저장한다. `model`이 null(기본)이면 설명 대상 세션의 모델을 쓴다: `crates/docent-server/src/models.rs`가 정규화 전사의 마지막 `(모델: X)` 표식을 카탈로그의 정확한 모델 하나로 바꾸고(omp는 `공급자/id`, Claude와 Codex는 id만 적으므로 같은 id가 여러 공급자에 있으면 세션 호스트의 공급자가 하나로 가려질 때만 고름), 못 찾으면 omp 기본 모델로 간다. `GET /api/session-model?id=`가 이 결과를 `{raw, model}`로 보여 준다. 새 설명 요청은 시작 시 모델을 고정하고 분류·설명 모두 같은 provider/model로 호출한다. 프로필에서 명시적으로 고른 모델의 실행 실패는 다른 모델로 대체하지 않는다. `answer.model`은 요청 당시 선택값이고 `answer.modelSource`는 `profile`, `session`, `default`(omp 기본 모델) 중 하나이며 실제 과금·호스트 내부 실행 계측값은 아니다. 프로필의 `modelScope`는 모델 선택 목록을 좁히는 selector 목록 또는 null(전체)이고 설명에 쓰이는 모델은 바꾸지 않는다. 가격은 USD/백만 토큰 참고값으로 입력·출력을 나눠 표시한다. 완료 요청 재전송은 이후 모델 설정이나 카탈로그가 바뀌어도 기존 답과 모델 선택을 유지한다 (ADR 0016·0069).
 

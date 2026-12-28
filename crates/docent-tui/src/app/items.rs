@@ -15,8 +15,6 @@ use crate::width::{truncate_to_width, visible_width};
 use crate::{language, tr, trf};
 
 const ENDED_AFTER_MS: f64 = 3.0 * 24.0 * 60.0 * 60.0 * 1000.0;
-/// 언어 항목. 이름은 그 언어 자신의 이름이라 어느 화면 언어에서도 같다(웹 설정창과 같은 글).
-const LANGUAGES: [(Lang, &str); 3] = [(Lang::Ko, "한국어"), (Lang::En, "English"), (Lang::ZhCn, "简体中文")];
 const DEPTHS: [(&str, &str); 3] = [("EASY", "tui.depth.easy"), ("NORMAL", "tui.depth.normal"), ("HARD", "tui.depth.hard")];
 
 pub(super) struct Spec {
@@ -655,7 +653,8 @@ impl Ui {
                 ItemMeta::run(Action::ChooseProfile(entry.clone())),
             );
         }
-        for (lang, name) in LANGUAGES {
+        for lang in Lang::ALL {
+            let name = lang.name();
             list.push(
                 SelectItem { tag: Some(tr("tui.settings.tag.language").to_string()), label: name.to_string(), search: Some(format!("language {} {name}", lang.tag())), description: Some(tr("tui.settings.language_note").to_string()), current: language() == lang, ..SelectItem::default() },
                 ItemMeta::keep(Action::SetLanguage(lang)),

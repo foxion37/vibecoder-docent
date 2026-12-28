@@ -1,85 +1,87 @@
-# 보안 정책
+**English** | [한국어](SECURITY.ko.md)
 
-## 보안 모델
+# Security policy
 
-바이브코더 도슨트는 사용자 컴퓨터에서만 도는 로컬 도구다. 기록을 맡는 중앙 서버도, 계정·로그인도 없다. 신뢰 경계는 **이 컴퓨터**(그리고 켠 경우 테일스케일 사설망, 페어링한 휴대폰)다.
+## Security model
 
-- **한 사람이 쓰는 컴퓨터를 전제로 한다.** 같은 컴퓨터의 다른 계정도 `127.0.0.1:4747`에 닿을 수 있고, 닿으면 아래의 모든 일과 휴대폰 연결까지 할 수 있다. 여러 계정이 함께 쓰는 컴퓨터에서는 켜 두지 않는다.
-- 브라우저로 연 다른 사이트는 닿지 못한다. 요청의 Host 가 이 컴퓨터의 주소나 이름일 때만 받고, 다른 사이트가 보낸 요청을 거절한다(ADR 0075, 0160).
-- 서버는 기본으로 `127.0.0.1`, 기본 포트 4747에만 연다. **인증이 없다.** 포트에 닿을 수 있는 사람은 세션 목록·전사를 읽고, 질문을 보내고, 문답·학습 기록을 읽을 수 있다.
-- `--host tailscale`(또는 `DOCENT_HOST=tailscale`)은 이 컴퓨터의 테일스케일 IPv4에 **추가로** 연다. loopback은 그대로 유지한다.
-- `--host`·`DOCENT_HOST`에는 임의 주소를 넣을 수 있다. `0.0.0.0`, 공인 IP, 포트 포워딩으로 공개 인터넷에 열지 않는다. 테일스케일 Funnel에도 올리지 않는다.
-- 원격 접근의 인증과 암호화는 테일스케일이 담당한다. peer 트래픽은 평문 HTTP다(`http://<기기>:4747`). 모바일 PWA는 Tailscale Serve에서 HTTPS를 종료하고 도슨트의 loopback HTTP로 연결한다. `docent-mobile --enable`만 명시적으로 Serve를 설정하며, 기존 다른 서비스의 443 설정과 공개 Funnel이 있으면 거부한다.
+Vibecoder Docent is a local tool that runs only on the user's computer. There is no central server that holds records, and there are no accounts or logins. The trust boundary is **this computer** (plus the Tailscale private network, if turned on, and paired phones).
 
-## 모바일 연결
+- **It assumes a computer used by one person.** Other accounts on the same computer can also reach `127.0.0.1:4747`, and once they do, they can do everything below, including connecting a phone. Do not leave it running on a computer shared by several accounts.
+- Other sites opened in a browser cannot reach it. It accepts a request only when the Host is this computer's address or name, and rejects requests sent by other sites (ADR 0075, 0160).
+- By default the server opens only on `127.0.0.1`, default port 4747. **There is no authentication.** Anyone who can reach the port can read the session list and transcripts, send questions, and read the Q&A and learning records.
+- `--host tailscale` (or `DOCENT_HOST=tailscale`) **additionally** opens it on this computer's Tailscale IPv4. Loopback stays as is.
+- `--host` and `DOCENT_HOST` accept any address. Do not open it to the public internet through `0.0.0.0`, a public IP or port forwarding. Do not put it on Tailscale Funnel either.
+- Tailscale handles authentication and encryption for remote access. Peer traffic is plain HTTP (`http://<device>:4747`). For the mobile PWA, Tailscale Serve terminates HTTPS and connects to Docent's loopback HTTP. Only `docent-mobile --enable` explicitly sets up Serve, and it refuses if there is an existing 443 configuration for another service or a public Funnel.
 
-설정에서 모바일 연결을 켠 경우에만 동작한다 (ADR 0118). 켜지 않으면 릴레이 서버로 나가는 요청이 없다.
+## Phone connection
 
-- **릴레이 서버가 보는 것**: 컴퓨터와 휴대폰이 각각 릴레이 서버(기본 `wss://docent-relay.seongq.workers.dev`, Cloudflare Workers)로 나가는 연결을 연다. 내용은 두 기기가 P-256 키 합의와 AES-256-GCM으로 직접 암호화하므로 릴레이 서버는 읽지 못하고 저장하지도 않는다. 접속 주소, 연결 시각, 전송 크기 같은 통신 정보는 본다.
-- **페어링**: QR과 연결 링크에는 컴퓨터의 공개키와 한 번만 쓰는 페어링 코드가 들어 있다. 코드가 맞은 기기만 장부에 오르고, 장부는 `DOCENT_HOME`에 `0600`으로 둔다. 링크를 받은 사람은 페어링할 수 있으니 남에게 보내지 않는다. 코드를 발급하고 기기를 끊는 것은 이 컴퓨터에서 연 화면에서만 된다.
-- **휴대폰이 할 수 있는 것**: 세션과 전사 읽기, 질문하기처럼 허용 목록에 든 요청뿐이다. 업데이트, 공유 설정, 다른 컴퓨터 연결, 모바일 연결 관리는 받지 않는다.
-- **끊기**: 기기를 끊으면 그 기기의 열린 연결이 바로 닫히고 다시 붙지 못한다.
-- **휴대폰 화면의 코드**: 휴대폰은 화면 코드를 휴대폰 화면 주소(기본 `https://vibecoder-docent.pages.dev`)에서 받는다. 이 주소가 내보내는 코드를 믿는 것이므로, 믿을 수 없으면 `relay/README.md` 대로 릴레이 서버와 휴대폰 화면을 직접 띄워 `relayUrl`, `relayAppUrl` 로 바꾼다.
+This works only if you turn on Phone connection in settings (ADR 0118). If you don't, no requests go out to the relay server.
 
-## 설명만 한다
+- **What the relay server sees**: The computer and the phone each open an outgoing connection to the relay server (default `wss://docent-relay.seongq.workers.dev`, Cloudflare Workers). The two devices encrypt the content directly between themselves with P-256 key agreement and AES-256-GCM, so the relay server cannot read it and does not store it. It does see communication metadata such as IP addresses, connection times and transfer sizes.
+- **Pairing**: The QR code and connection link contain the computer's public key and a single-use pairing code. Only devices with the correct code are added to the device register, which is kept in `DOCENT_HOME` with `0600`. Anyone who receives the link can pair, so do not send it to others. Issuing codes and disconnecting devices is possible only from a screen opened on this computer.
+- **What the phone can do**: Only requests on the allowlist, such as reading sessions and transcripts and asking questions. Updates, sharing settings, connecting other computers and managing phone connections are not accepted.
+- **Disconnecting**: When you disconnect a device, its open connections close immediately and it cannot reconnect.
+- **Code for the phone screen**: The phone gets its screen code from the phone screen address (default `https://vibecoder-docent.pages.dev`). This means trusting the code that address serves, so if you cannot trust it, run the relay server and phone screen yourself as described in `relay/README.md` and change `relayUrl` and `relayAppUrl` to point to them.
 
-- 파일을 고치거나 명령을 실행하는 경로가 없다. 유일한 예외는 도슨트 자신의 업데이트다(ADR 0072의 화면과 명령, ADR 0077의 텔레그램 주인 버튼).
-- **설명하는 모델에는 도구를 하나도 주지 않는다**(ADR 0160). 세션 기록에 악성 지시가 섞여 있어도 모델이 파일을 읽거나 인터넷에 접속하거나 사용자가 연결한 도구(MCP)를 부를 수 없다. 틀린 설명을 쓰게 만들 수는 있다. Codex 는 끄는 옵션이 기능마다 나뉘어 있어, 읽기 전용 샌드박스에서 셸, 웹 검색, 앱 연결을 하나씩 끈다.
-- 설명은 이 컴퓨터의 omp, Claude Code, Codex 중 있는 것으로 만든다(ADR 0153). 그 도구의 로그인을 그대로 쓴다. Claude Code 와 Codex 의 사용자 설정에서는 모델 주소, 인증, 기본 모델만 읽는다. 훅, 플러그인, 권한 설정은 읽지 않고, 저장소 안의 설정도 읽지 않는다.
-- 질문 하나에 모델을 두 번 부른다(설명 → 학습 분류). 전체 보기의 한 줄과 세션 이름은 묻지 않아도 부른다. 네트워크로 나가는 것은 그 도구가 하는 호출, 켠 경우 Jev 판정(`https://api.typesafe.ai`, `TYPESAFE_API_KEY`), 고른 경우 Gemini 판정(`https://generativelanguage.googleapis.com`, `GEMINI_API_KEY`), 켠 경우 텔레그램 Bot API(`https://api.telegram.org`, 아래 "텔레그램 봇"), 켠 경우 모바일 연결의 릴레이 서버(위 "모바일 연결"), 새 버전 확인(GitHub 릴리스 API `https://api.github.com/repos/singandmong/vibecoder-docent/releases/latest`, 시험판 빌드는 `https://api.github.com/repos/singandmong/vibecoder-docent/releases?per_page=20`, 웹과 터미널의 업데이트 확인에도 쓰고, 봇을 켜면 시작 때와 매일 한 번 부른다), peer 조회뿐이다.
+## It only explains
 
-## 읽는 것과 저장하는 것
+- There is no path for editing files or running commands. The only exception is updating Docent itself (the screen and command in ADR 0072, and the Telegram owner button in ADR 0077).
+- **The model that writes explanations is given no tools at all** (ADR 0160). Even if malicious instructions are mixed into a session record, the model cannot read files, access the internet or call tools the user has connected (MCP). It can be made to write a wrong explanation. Codex has separate options for turning off each feature, so shell, web search and app connections are turned off one by one in a read-only sandbox.
+- Explanations are made with whichever of omp, Claude Code or Codex is available on this computer (ADR 0153). That tool's login is used as is. From the user settings of Claude Code and Codex, only the model address, authentication and default model are read. Hooks, plugins and permission settings are not read, and neither are settings inside the repository.
+- Each question calls the model twice (explanation → learning classification). The one-line summaries in the overview and the session names call it even when you ask nothing. The only things that go out to the network are: calls made by that tool; Jev decisions, if turned on (`https://api.typesafe.ai`, `TYPESAFE_API_KEY`); Gemini decisions, if selected (`https://generativelanguage.googleapis.com`, `GEMINI_API_KEY`); the Telegram Bot API, if turned on (`https://api.telegram.org`, see "Telegram bot" below); the relay server for Phone connection, if turned on (see "Phone connection" above); new version checks (the GitHub releases API `https://api.github.com/repos/singandmong/vibecoder-docent/releases/latest`, or `https://api.github.com/repos/singandmong/vibecoder-docent/releases?per_page=20` for preview builds; also used for update checks on the web and in the terminal, and called at startup and once a day if the bot is on); and peer queries.
 
-- 읽는 것: 지원하는 AI 도구와 사용자가 연결한 도구의 세션 기록, 그 세션이 바꾼 파일.
-- **모델에게 가는 것**: 묻는 세션의 기록, 같은 프로젝트의 지난 세션 최대 6개에서 고른 조각, 그 세션이 바꾼 파일의 지금 내용 일부(최대 16,000자)다. 바꾼 파일의 내용은 기본으로 함께 간다. 설정의 "바꾼 파일 내용도 함께 보내기"에서 끈다. 작업 폴더 밖, 비밀값 파일, 개인 키는 빼고 비밀값처럼 보이는 글은 가리지만, 모든 기밀을 알아보지는 못한다.
-- **전체 보기의 한 줄**(ADR 0165): 웹 화면을 보고 있으면 묻지 않아도 최근 3일 세션 20개까지의 마지막 말(최대 1,500자 안팎)과 기다리는 질문이 모델로 간다. 자동일 때는 그 세션이 쓰는 회사가 확실할 때만 그 회사의 모델로 보내고, 아니면 보내지 않는다. 비밀값처럼 보이는 글은 가린다. 설정의 "전체 보기를 쉬운 말로 정리하기"에서 끈다. 결과는 `session-brief.json`에 둔다.
-- **할 일 구분 모델**(ADR 0167): 설정에서 Jev나 Gemini Decision 2를 고르면 같은 마지막 말이 그 세션이 쓰던 회사와 관계없이 TypeSafe나 Google로 간다. 고르지 않으면 가지 않는다. Gemini 무료 등급에 보낸 글은 Google 제품 개선에 쓰인다. 키는 도슨트를 켠 컴퓨터의 화면에서만 받고, 화면으로 되돌려 주지 않는다.
-- 쓰는 것: `DOCENT_HOME`(기본 `~/.docent`) 하나뿐이다. `learning.json`에 프로필·문답·답·근거 발췌·학습 기록이 들어간다. 임시 파일 + fsync + rename으로 저장하고 `0600`으로 만든다. `~/.docent` 폴더는 서버를 켤 때 `0700`으로 맞춘다. 옛 `questions.jsonl`은 기본 프로필의 과거 기록으로 읽기만 한다. `usage.json`에는 날짜별 토큰 수만 들어간다. 설정에서 원본 기록 보관을 켜면(기본 꺼짐) `archive/`에 세션 원본이 남아, 도구에서 지운 기록도 "보관본 지우기"를 누를 때까지 없어지지 않는다. 그 밖에 `config.json`, `glossary.json`, `session-brief.json`, `telegram.json`, `telegram-pair.json`, `relay-key.json`, `relay-devices.json`, `server.log`도 이 폴더에 둔다.
-- 전사는 저장하지 않는다. 질문할 때 정규화해 모델에게 입력으로 넘긴다.
-- 비밀값(Jev 키, Gemini 키, 텔레그램 토큰)은 우리 파일에 쓰지 않는다. 환경변수를 먼저 보고, 없으면 운영체제의 비밀 저장소(`docent secret`으로 넣은 것)를 본다. `DOCENT_NO_KEYRING=1` 이면 비밀 저장소를 보지 않는다. 지우려면 환경변수를 지우고 운영체제의 비밀 저장소에서 `vibecoder-docent` 서비스의 해당 항목을 직접 지운다(`docent secret`에는 지금 set 만 있다). 설명을 만드는 프로세스에는 Jev 키와 텔레그램 토큰을 넘기지 않는다. 환경변수 `GEMINI_API_KEY` 는 omp 도 쓰는 이름이라 그대로 둔다.
-- 저장소에는 비밀값도 개인 세션 기록도 커밋하지 않는다. `.gitignore`가 `.env*`, `data/`, `evals/transcripts/`를 제외한다.
-- PWA 서비스 워커는 개인 기록이 없는 `/offline.html`만 캐시한다. API에는 `no-store`를 적용한다. 입력 초안은 화면을 열어 둔 동안만 메모리에 있다. 화면 설정과 모바일 연결 정보는 브라우저 localStorage에 남으므로 기기를 공유할 때 주의한다.
-- macOS 앱은 Tauri 창(시스템 WebView)이다. 창의 화면 설정(localStorage)은 앱 자체 데이터 폴더에 별도로 남고, 설명 기록의 정본은 여전히 `DOCENT_HOME`이다. 창은 도슨트 서버의 출처만 열며 앱 명령(invoke)은 없다. 자격 증명 없는 https 링크는 기본 브라우저가 연다.
-- 터미널 클라이언트는 세션 원문의 제어 문자를 제거해 터미널 명령으로 해석되지 않게 표시한다. 설명 생성은 서버의 기존 읽기 전용 경로만 사용한다.
+## What it reads and what it stores
 
-## 텔레그램 봇
+- What it reads: session records from supported AI tools and tools the user has connected, and the files those sessions changed.
+- **What goes to the model**: the record of the session you ask about, excerpts selected from up to 6 past sessions in the same project, and part of the current content of the files that session changed (up to 16,000 characters). The content of changed files is included by default. Turn it off with "Send changed file contents" in settings. Files outside the working folder, secret files and private keys are excluded, and text that looks like a secret is masked, but it cannot recognize every piece of confidential information.
+- **One-line summaries in the overview** (ADR 0165): While you are viewing the web screen, the last message (up to around 1,500 characters) and pending questions from up to 20 sessions in the last 3 days go to the model even if you ask nothing. In automatic mode, they are sent only to a model from the company that session uses, and only when that company is certain; otherwise they are not sent. Text that looks like a secret is masked. Turn it off with "Summarize the overview in plain words" in settings. The results are kept in `session-brief.json`.
+- **To-do classification model** (ADR 0167): If you choose Jev or Gemini Decision 2 in settings, the same last messages go to TypeSafe or Google, regardless of which company the session was using. If you don't choose one, they are not sent. Text sent on the Gemini free tier is used to improve Google products. Keys are accepted only from a screen on the computer running Docent, and are never returned to the screen.
+- What it writes: only `DOCENT_HOME` (default `~/.docent`). `learning.json` holds the profile, Q&A, answers, evidence excerpts and learning records. It is saved with a temporary file + fsync + rename and created with `0600`. The `~/.docent` folder is set to `0700` when the server starts. The old `questions.jsonl` is only read, as past records of the default profile. `usage.json` holds only token counts by date. If you turn on Keep original records in settings (off by default), original sessions stay in `archive/`, so even records deleted from the tool do not disappear until you press "Delete kept copies". `config.json`, `glossary.json`, `session-brief.json`, `telegram.json`, `telegram-pair.json`, `relay-key.json`, `relay-devices.json` and `server.log` are also kept in this folder.
+- Transcripts are not stored. When you ask a question, they are normalized and passed to the model as input.
+- Secrets (the Jev key, Gemini key and Telegram token) are not written to our files. Environment variables are checked first, and if they are missing, the operating system's secret store (what you put in with `docent secret`) is checked. With `DOCENT_NO_KEYRING=1`, the secret store is not checked. To delete a secret, remove the environment variable and directly delete the relevant entry of the `vibecoder-docent` service from the operating system's secret store (`docent secret` currently has only set). The Jev key and Telegram token are not passed to the process that writes explanations. The environment variable `GEMINI_API_KEY` is left in place because omp also uses that name.
+- Neither secrets nor personal session records are committed to the repository. `.gitignore` excludes `.env*`, `data/` and `evals/transcripts/`.
+- The PWA service worker caches only `/offline.html`, which contains no personal records. `no-store` is applied to the API. Input drafts are in memory only while the screen is open. Display settings and phone connection information remain in the browser's localStorage, so take care when sharing a device.
+- The macOS app is a Tauri window (system WebView). The window's display settings (localStorage) are kept separately in the app's own data folder, and the authoritative copy of explanation records is still `DOCENT_HOME`. The window opens only the Docent server's origin and has no app commands (invoke). https links without credentials are opened by the default browser.
+- The terminal client removes control characters from original session text so that it is not interpreted as terminal commands when displayed. Generating explanations uses only the server's existing read-only path.
 
-`DOCENT_TELEGRAM_TOKEN`을 서버에 넣은 경우에만 도슨트 봇이 켜진다 (ADR 0076). 넣지 않으면 텔레그램으로 나가는 요청이 없다.
+## Telegram bot
 
-- **텔레그램 서버에 남는 것**: 카드 알림(세션 이름, 컴퓨터와 AI 도구, 프로젝트와 브랜치 이름, 사건 종류와 시각, AI 가 한 말의 요약과 질문 선택지, 미리 설명을 켰으면 그 요약), 주인이 봇에 보낸 질문, 도슨트의 답, 주인이 눌러 받은 원문이다. 봇 채팅은 종단 간 암호화(비밀 대화)가 아니므로 텔레그램이 보관할 수 있다. 전사에 비밀이 섞일 수 있으니 이를 알고 쓴다. 카드 전문은 '원문 보기'를 누를 때만 보낸다.
-- **토큰**: 환경변수나 운영체제의 비밀 저장소에 둔다. 파일(config.json, 저장소)에 쓰지 않는다. 자식 프로세스에는 넘기지 않는다. 오류, 로그, `/api/bot` 응답에 토큰도 토큰이 든 주소도 넣지 않는다.
-- **주인 한 명**: config.json `telegram.owner`와 보낸 사람 id가 같고 개인 채팅일 때만 처리한다. 그룹과 채널, 다른 사람의 메시지와 버튼은 답 없이 버린다. 페어링 코드는 `docent telegram pair`가 이 컴퓨터의 `DOCENT_HOME/telegram-pair.json`(`0600`, 10분)에 만들고, 봇이 개인 채팅의 `/start <코드>`가 맞을 때만 그 사용자를 주인으로 저장한다. 틀린 코드에는 답하지 않는다. **HTTP로 코드를 발급하는 경로는 없다.** 테일스케일 Serve를 거친 요청은 서버에 loopback처럼 보이기 때문이다.
-- 봇도 설명만 한다. 코드·파일 수정, 명령 실행, 코딩 에이전트에게 메시지 보내기는 없다. 예외는 주인의 버튼으로 도슨트 자신을 공식 릴리스로 올리는 일 하나다(ADR 0077). 봇의 질문도 다른 화면과 같은 설명 경로를 쓴다.
-- **주인 버튼 업데이트**: 설치하는 것은 공식 최신 정식 릴리스뿐이고, sha256을 확인한 뒤 설치하고 다시 시작한다. 버튼은 누를 때 최신 버전을 다시 확인한다. HTTP로 원격 설치하는 경로는 여전히 없다. `POST /api/update`는 loopback 요청만 받는다.
-- **계정을 빼앗겼을 때의 영향**: 공격자는 주인처럼 질문하고 전사를 읽고, 테일스케일 공유를 켜고 끄고, 다른 도슨트 컴퓨터를 연결하거나 끊고(ADR 0084), 공식 릴리스를 다시 설치할 수 있다. 임의 명령을 실행하거나 파일을 고칠 수는 없다. 의심되면 `docent telegram pair`로 다시 페어링하고, 설정의 연결 탭에서 공유 상태와 연결된 컴퓨터를 확인한다.
+The Docent bot turns on only if you give the server `DOCENT_TELEGRAM_TOKEN` (ADR 0076). If you don't, no requests go out to Telegram.
 
-## 전사에 비밀이 섞일 수 있다
+- **What remains on Telegram's servers**: card notifications (session name, computer and AI tool, project and branch names, event type and time, a summary of what the AI said and question options, and the summary from explanations made in advance if that is turned on), questions the owner sent to the bot, Docent's answers, and original text the owner requested by pressing a button. Bot chats are not end-to-end encrypted (secret chats), so Telegram can keep them. Transcripts may contain secrets, so use the bot with this in mind. The full text of a card is sent only when you press "Original".
+- **Token**: Keep it in an environment variable or the operating system's secret store. It is not written to files (config.json, the repository). It is not passed to child processes. Neither the token nor any address containing it is put in errors, logs or `/api/bot` responses.
+- **One owner**: The bot processes a message only when the sender's id matches `telegram.owner` in config.json and it is a private chat. Messages and buttons from groups, channels and other people are discarded without a reply. `docent telegram pair` creates the pairing code in `DOCENT_HOME/telegram-pair.json` on this computer (`0600`, 10 minutes), and the bot saves a user as the owner only when `/start <code>` in a private chat matches. It does not reply to wrong codes. **There is no path for issuing codes over HTTP.** This is because requests that come through Tailscale Serve look like loopback to the server.
+- The bot only explains, too. It does not edit code or files, run commands or send messages to coding agents. The one exception is upgrading Docent itself to an official release through the owner's button (ADR 0077). Questions to the bot use the same explanation path as the other screens.
+- **Owner button update**: It installs only the latest official stable release, after verifying its sha256, and then restarts. The button checks the latest version again when pressed. There is still no path for remote installation over HTTP. `POST /api/update` accepts only loopback requests.
+- **Impact if the account is taken over**: An attacker can ask questions and read transcripts as the owner, turn Tailscale sharing on and off, connect or disconnect other Docent computers (ADR 0084), and reinstall the official release. They cannot run arbitrary commands or edit files. If you suspect this, pair again with `docent telegram pair`, then open Settings > Devices and check the sharing status and connected computers.
 
-에이전트 세션 기록에는 API 키, 토큰, 개인 경로, 사내 정보가 들어 있을 수 있다.
+## Transcripts may contain secrets
 
-- 질문할 때 그 전사 텍스트가 설명하는 도구(omp, Claude Code, Codex)로 넘어간다. 그 뒤 어디로 가는지는 그 도구의 로그인과 설정에 달려 있다.
-- peer를 켜면 원격 컴퓨터의 전사 텍스트를 평문 HTTP로 받아 온다. 암호화는 테일스케일 터널 몫이다. **신뢰하는 내 기기끼리만** 연결한다.
-- 근거 발췌는 `learning.json`에 남으므로 그 파일을 공유·백업할 때 주의한다.
+Agent session records may contain API keys, tokens, personal paths and internal company information.
 
-## 설치 파일과 업데이트
+- When you ask a question, the transcript text is passed to the tool that writes explanations (omp, Claude Code or Codex). Where it goes after that depends on that tool's login and settings.
+- If you turn on peers, transcript text from remote computers is fetched over plain HTTP. Encryption is left to the Tailscale tunnel. Connect **only between your own trusted devices**.
+- Evidence excerpts remain in `learning.json`, so take care when sharing or backing up that file.
 
-- 설치 스크립트와 업데이트는 이 저장소의 릴리스에서만 받고 sha256 이 맞을 때만 바꾼다. macOS 의 업데이트는 고정 인증서(ADR 0098)로 서명된 파일인지도 확인한다. Linux 와 Windows 파일에는 아직 따로 확인할 서명이 없다. 릴리스 권한을 빼앗기면 막지 못한다.
-- 릴리스를 쓰는 권한은 마지막 공개 작업에만 있고, 빌드에 쓰는 외부 액션과 도구는 커밋이나 해시로 고정한다(ADR 0160).
+## Installation files and updates
 
-## 취약점 제보
+- The install script and updates download only from this repository's releases and replace files only when the sha256 matches. Updates on macOS also check that the file is signed with the pinned certificate (ADR 0098). Linux and Windows files do not yet have a signature that can be checked separately. This cannot protect you if release permissions are taken over.
+- Only the final publishing job has permission to write releases, and external actions and tools used in the build are pinned by commit or hash (ADR 0160).
 
-GitHub Security 탭의 **Report a vulnerability**(Private vulnerability reporting)로 알린다.
+## Reporting vulnerabilities
+
+Report them through **Report a vulnerability** (Private vulnerability reporting) in the GitHub Security tab.
 
 <https://github.com/singandmong/vibecoder-docent/security/advisories/new>
 
-공개 이슈에는 쓰지 않는다. 함께 적으면 좋은 것:
+Do not post them in public issues. It helps to include:
 
-- 재현 방법과 영향(무엇을 읽거나 할 수 있게 되는지)
-- 도슨트 버전(`docent --version`), 설치 방법, OS
-- 설명하는 도구의 버전(`omp --version` 등)
+- How to reproduce it and its impact (what it makes possible to read or do)
+- Docent version (`docent --version`), installation method and OS
+- Version of the tool that writes explanations (`omp --version`, etc.)
 
-답변은 최선 노력으로 한다. 별도 포상 제도는 없다.
+Responses are on a best-effort basis. There is no separate reward program.
 
-## 지원 범위
+## Supported versions
 
-최신 릴리스만 지원한다. 수정은 최신 릴리스 기준으로 내보낸다.
+Only the latest release is supported. Fixes are released based on the latest release.

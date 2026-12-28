@@ -1,7 +1,7 @@
 // Only the public offline page is cached. Transcripts, API responses and the
 // application document remain network-only so no personal record enters CacheStorage.
-// v3: offline.html holds all three languages (ADR 0095). v4: gray palette and a dark offline page (ADR 0144).
-const CACHE = "docent-offline-v4";
+// v3: offline.html holds all three languages (ADR 0095). v4: gray palette and a dark offline page (ADR 0144). v5: Japanese and Spanish (ADR 0168).
+const CACHE = "docent-offline-v5";
 const OFFLINE = "/offline.html";
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.add(OFFLINE)).then(() => self.skipWaiting()));
@@ -11,7 +11,7 @@ self.addEventListener("activate", (event) => {
 });
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || event.request.mode !== "navigate" || new URL(event.request.url).origin !== self.location.origin) return;
-  if (new URL(event.request.url).pathname !== "/") return;
+  if (!/^\/(?:(?:ko|zh-CN|ja|es)\/)?$/.test(new URL(event.request.url).pathname)) return;
   event.respondWith(fetch(event.request).then(async (response) => {
     // Tailscale Serve stays up when the local server stops, returning a gateway
     // error rather than a rejected network request.

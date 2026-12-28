@@ -112,7 +112,7 @@ fn hangul(text: &str) -> bool {
 }
 
 #[test]
-fn the_three_catalogs_have_the_same_keys_and_no_empty_values() {
+fn every_catalog_has_the_same_keys_and_no_empty_values() {
     let ko = keys(Lang::Ko);
     assert!(!ko.is_empty());
     for lang in Lang::ALL {
@@ -124,8 +124,8 @@ fn the_three_catalogs_have_the_same_keys_and_no_empty_values() {
 }
 
 #[test]
-fn en_and_zh_values_have_no_hangul_and_no_forbidden_marks() {
-    for lang in [Lang::En, Lang::ZhCn] {
+fn foreign_values_have_no_hangul_and_no_forbidden_marks() {
+    for lang in Lang::ALL.into_iter().skip(1) {
         for (key, value) in catalog(lang) {
             assert!(!hangul(value), "{} {key}: {value}", lang.tag());
             assert!(!value.contains(['\u{00B7}', '\u{2014}', '\u{30FB}', '\u{2027}']), "{} {key}: {value}", lang.tag());
@@ -136,7 +136,7 @@ fn en_and_zh_values_have_no_hangul_and_no_forbidden_marks() {
 #[test]
 fn placeholders_match_across_languages() {
     for (key, value) in catalog(Lang::Ko) {
-        for lang in [Lang::En, Lang::ZhCn] {
+        for lang in Lang::ALL.into_iter().skip(1) {
             assert_eq!(placeholders(&catalog(lang)[key]), placeholders(value), "{} {key}", lang.tag());
         }
     }
@@ -299,7 +299,7 @@ const root = pathToFileURL(`${dir}/`).href;
 const { actionOf, answerMeta, sourceLabel } = await import(`${root}app/conversations.mjs`);
 const { EVENT_REQUEST } = await import(`${root}app/dialogue.mjs`);
 const out = { actions: questions.map((q) => actionOf(q) ?? null), dialogue: Object.values(EVENT_REQUEST).map(actionOf), labels: [], meta: [] };
-for (const lang of ["ko", "en", "zh-CN"]) {
+for (const lang of ["ko", "en", "zh-CN", "ja", "es"]) {
   const table = JSON.parse(readFileSync(new URL(`app/i18n/${lang}.json`, root), "utf8"));
   const ui = { lang, t: (key, vars = {}) => table[key].replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(vars, name) ? String(vars[name]) : whole)) };
   out.labels.push(entries.map((e) => sourceLabel(e, ui)));
@@ -340,6 +340,7 @@ fn t_fills_placeholders_falls_back_to_ko_and_picks_plural_forms() {
     assert_eq!(tn(Lang::En, "tg.options_more", 1, &[]), "and 1 more");
     assert_eq!(tn(Lang::Ko, "tg.options_more", 1, &[]), "외 1개");
     assert_eq!(tn(Lang::ZhCn, "tg.options_more", 2, &[]), "另外 2 个");
+    assert_eq!([1, 2].map(|n| tn(Lang::Es, "web.rel.minutes", n, &[])), ["hace 1 minuto", "hace 2 minutos"]);
 }
 
 #[test]
@@ -357,6 +358,12 @@ fn os_tags_pick_a_language() {
         ("zh_HK.UTF-8", Lang::En),
         ("zh-MO", Lang::En),
         ("en-US", Lang::En),
+        ("ja-JP", Lang::Ja),
+        ("ja_JP.UTF-8", Lang::Ja),
+        ("es", Lang::Es),
+        ("es-419", Lang::Es),
+        ("es_MX.UTF-8", Lang::Es),
+        ("est-EE", Lang::En),
         ("fr-FR", Lang::En),
         ("kok-IN", Lang::En),
     ];
@@ -421,6 +428,9 @@ fn short_times_share_one_clock_across_languages() {
         let (month, day, am, hour, minute) = (c[1].parse::<usize>().unwrap(), &c[2], &c[3] == "오전", &c[4], &c[5]);
         assert_eq!(short_time(Lang::En, ms).unwrap(), format!("{} {day}, {hour}:{minute} {}", MONTHS[month - 1], if am { "AM" } else { "PM" }));
         assert_eq!(short_time(Lang::ZhCn, ms).unwrap(), format!("{month}月{day}日 {}{hour}:{minute}", if am { "上午" } else { "下午" }));
+        let hour24 = hour.parse::<usize>().unwrap() % 12 + if am { 0 } else { 12 };
+        assert_eq!(short_time(Lang::Ja, ms).unwrap(), format!("{month}月{day}日 {hour24}:{minute}"));
+        assert!(short_time(Lang::Es, ms).unwrap().ends_with(&format!(", {hour24}:{minute}")));
     }
     assert_eq!(short_time(Lang::En, f64::NAN), None);
 }
@@ -431,6 +441,10 @@ fn zh_collation_is_pinyin_and_ko_puts_hangul_first() {
     use std::cmp::Ordering::*;
     assert_eq!(locale_compare(Lang::ZhCn, "阿", "中"), Less);
     assert_eq!(locale_compare(Lang::En, "阿", "中"), Greater);
+    // es 는 ñ 이 n 과 o 사이다. ja 는 음독 순이라 亜 가 一 앞이다.
+    assert_eq!(locale_compare(Lang::Es, "ñu", "nz"), Greater);
+    assert_eq!(locale_compare(Lang::En, "ñu", "nz"), Less);
+    assert_eq!(locale_compare(Lang::Ja, "亜", "一"), Less);
     assert_eq!(locale_compare(Lang::Ko, "가", "a"), Less);
     assert_eq!(locale_compare(Lang::En, "b", "a"), Greater);
 }

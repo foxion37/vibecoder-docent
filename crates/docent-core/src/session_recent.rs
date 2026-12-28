@@ -24,7 +24,7 @@ static MARKS: LazyLock<Regex> = LazyLock::new(|| {
 static LINK: LazyLock<Regex> = LazyLock::new(|| regex(r"\[([^\]]*)\]\([^)]*\)"));
 static EMPHASIS: LazyLock<Regex> = LazyLock::new(|| regex(r"\*\*|__|`"));
 static SENTENCE_END: LazyLock<Regex> =
-    LazyLock::new(|| regex(&format!(r"[.!?。](?=[{JS_WS_CLASS}]|$)")));
+    LazyLock::new(|| regex(&format!(r#"[.!?](?=[{JS_WS_CLASS}]|$)|[。！？](?![。！？」』）】》〉〕］”’"')\]])"#)));
 
 /// Markdown 답에서 화면 한 줄에 쓸 첫 문장. 코드 블록, 표, 구분선은 건너뛴다.
 pub fn first_sentence(text: &str) -> String {

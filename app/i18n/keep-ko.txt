@@ -1,7 +1,7 @@
 # 소스에 남겨 두는 한글 문자열 리터럴(ADR 0095 5절 "한글 리터럴 잔존"). 범위는 `crates/docent-core/src`, `crates/docent-server/src`, `crates/docent-tui/src`, `crates/docent-app/src`, `crates/docent/src` 전체.
 # 한 줄에 `경로<TAB>리터럴`, 리터럴은 소스에 적힌 그대로(이스케이프를 풀지 않음). `경로<TAB>*` 는 파일 통째 예외. `#` 로 시작하는 줄과 빈 줄은 주석.
 # 검사(`crates/docent-core/tests/i18n.rs`)는 파일별로 대조하고, 소스에 없는 줄도 실패로 본다.
-# 화면 글은 여기 넣지 않고 카탈로그(`ko.json`, `en.json`, `zh-CN.json`)로 옮긴다.
+# 화면 글은 여기 넣지 않고 카탈로그(`app/i18n/<언어>.json`)로 옮긴다.
 
 # 날짜 손 표의 ko 칸(`i18n::short_time`, 0.x Intl ko-KR 과 같은 모양)
 crates/docent-core/src/i18n.rs	{month}월 {day}일 {} {h12}:{minute:02}
@@ -38,7 +38,7 @@ crates/docent-core/src/dialogue.rs	계획
 crates/docent-core/src/slots.rs	더 자세히
 crates/docent-core/src/evidence.rs	근거
 crates/docent-core/src/slots.rs	근거
-crates/docent-core/src/slots.rs	없음|(?i:none)|无
+crates/docent-core/src/slots.rs	없음|(?i:none)|无|なし|(?i:ninguna)
 crates/docent-core/src/telegram_format.rs	^선택지[{JS_WS_CLASS}]*[:：]?$
 crates/docent-core/src/telegram_format.rs	(?:^|\n)선택지:\n
 crates/docent-core/src/review.rs	(?:^|[{JS_WS_CLASS}"“'(,·])([가-힣A-Za-z][가-힣A-Za-z0-9._/\-]{{0,23}})\(([^()\n]{{2,80}})\)
@@ -168,6 +168,11 @@ crates/docent-server/src/learning.rs	영어 40자 안팎
 crates/docent-server/src/learning.rs	영어
 crates/docent-server/src/learning.rs	쉬운 중국어 간체
 crates/docent-server/src/learning.rs	중국어 간체
+crates/docent-server/src/learning.rs	쉬운 일본어
+crates/docent-server/src/learning.rs	일본어
+crates/docent-server/src/learning.rs	쉬운 스페인어
+crates/docent-server/src/learning.rs	스페인어 40자 안팎
+crates/docent-server/src/learning.rs	스페인어
 crates/docent-server/src/learning.rs	{언어}
 crates/docent-server/src/learning.rs	title, concept, doubt, strategy, gloss 는 {언어}로 쓰고 위 예시가 한국어여도 따르지 않는다. 학습 기억 후보에 의미가 같은 개념이 있으면 언어가 달라도 그 priorId 를 쓰고 새 개념을 만들지 않는다.
 crates/docent-server/src/learning.rs	- 작업 폴더: 
@@ -258,8 +263,7 @@ crates/docent-server/src/telegram/bot.rs	설정
 crates/docent-server/src/telegram/bot.rs	컴퓨터
 
 # 언어 고르기의 언어 이름(그 언어로 쓴다, 웹 설정창과 같은 글)
-crates/docent-tui/src/app/items.rs	한국어
-crates/docent-server/src/telegram/settings.rs	한국어
+crates/docent-core/src/i18n.rs	한국어
 
 # 터미널 날짜의 ko 모양(`util::ago_label`, `util::date_label`, 0.x Intl ko-KR). en, zh-CN 은 다른 모양
 crates/docent-tui/src/app/util.rs	{month}월 {day}일

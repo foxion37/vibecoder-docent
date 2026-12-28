@@ -1,8 +1,10 @@
-//! 세 언어 표본 답이 답 읽기, 인용 뽑기, 텔레그램 변환, 용어 추출을 지나는지(ADR 0095 5절).
+//! 모든 언어 표본 답이 답 읽기, 인용 뽑기, 텔레그램 변환, 용어 추출을 지나는지(ADR 0095 5절).
 use docent_core::evidence::{MarkOpts, Prepared, extract_citations, extract_citations_indexed, prepare_evidence};
-use docent_core::i18n::Lang;
+use docent_core::conversations::summary_sentences;
+use docent_core::i18n::{Lang, t};
 use docent_core::js::JsValue;
 use docent_core::review::{Term, extract_term_spans, extract_terms, glossary};
+use docent_core::session_recent::first_sentence;
 use docent_core::slots::parse_answer;
 use docent_core::telegram_format::{answer_messages, answer_messages_in};
 use docent_core::evidence::SourceWriter;
@@ -25,10 +27,13 @@ fn answer(head: &str, explain: &str, detail: &str, evidence: &str, refs: &str) -
 }
 
 /// 언어마다 기본 꼴, 그리고 다른 언어의 콜론을 섞은 꼴과 라틴 표식의 대소문자 변형.
-const MARKERS: [(&str, &str, &str); 6] = [
+const MARKERS: [(&str, &str, &str); 9] = [
     ("더 자세히:", "근거:", "없음"),
     ("More details:", "Evidence:", "none"),
     ("更多细节：", "依据：", "无"),
+    ("詳しく：", "根拠：", "なし"),
+    ("Más detalles:", "Evidencia:", "ninguna"),
+    ("詳しく:", "EVIDENCIA：", "Ninguna"),
     ("More details：", "依据:", "无"),
     ("更多细节:", "Evidence：", "none"),
     ("MORE DETAILS:", "EVIDENCE:", "None"),
@@ -69,7 +74,7 @@ fn every_language_marker_set_parses_in_every_answer_language() {
 #[test]
 fn telegram_titles_follow_the_screen_language() {
     let raw = answer("It is done", "Here is why.", "더 자세히:", "근거:", "없음");
-    for (lang, title) in [(Lang::Ko, "더 자세히"), (Lang::En, "More details"), (Lang::ZhCn, "更多细节")] {
+    for (lang, title) in Lang::ALL.map(|lang| (lang, t(lang, "tg.detail"))) {
         let html = answer_messages_in(&raw, 3800, lang).join("\n");
         assert!(html.starts_with("✅ <b>It is done</b>"), "{html}");
         assert!(html.contains(&format!("<blockquote expandable>{title}\n")), "{html}");
@@ -87,6 +92,19 @@ fn foreign_footers_need_a_reference_or_none() {
     // 자세히 머리는 그 줄 하나만 있어야 한다.
     assert!(parse_answer("✅ Done\n\nMore details: see below").details.is_empty());
     assert_eq!(parse_answer("✅ Done\n\nMore details :\nbody").details, vec!["body".to_string()]);
+}
+
+/// 중국어와 일본어는 마침표 뒤에 빈칸이 없다. 인용 안의 마침표에서는 나누지 않는다.
+#[test]
+fn full_width_sentences_split_without_a_space() {
+    let ja = "計画を立てました。「はい。」と答えます。次に進みますか？はい。";
+    assert_eq!(summary_sentences(ja, 1), "計画を立てました。");
+    assert_eq!(summary_sentences(ja, 9), "計画を立てました。「はい。」と答えます。次に進みますか？はい。");
+    assert_eq!(first_sentence("已经完成。接下来部署。"), "已经完成。");
+    assert_eq!(first_sentence("「はい。」と答えます。次"), "「はい。」と答えます。");
+    let boxed = "【注意！】ファイルを削除します。次に進みます。";
+    assert_eq!((summary_sentences(boxed, 1), first_sentence(boxed)), ("【注意！】ファイルを削除します。".to_string(), "【注意！】ファイルを削除します。".to_string()));
+    assert_eq!(summary_sentences("v1.2 is out. Next step.", 1), "v1.2 is out.");
 }
 
 fn term(term: &str, gloss: &str, surface: &str) -> Term {
@@ -124,7 +142,17 @@ fn terms_are_extracted_by_answer_language_with_their_surface() {
             term("部署", "把代码放到服务器", "**部署**(把代码放到服务器)"),
         ]
     );
-    for (raw, lang) in [(en, Lang::En), (zh, Lang::ZhCn)] {
+    let ja = "**コールバックURL**（ログイン後に戻る場所の住所）を登録します。**デプロイ**(公開すること)も必要です。**一覧**（甲、乙、丙）と**略語**（API・SDK）は数えません。";
+    assert_eq!(
+        extract_term_spans(ja, Lang::Ja),
+        vec![
+            term("コールバックURL", "ログイン後に戻る場所の住所", "**コールバックURL**（ログイン後に戻る場所の住所）"),
+            term("デプロイ", "公開すること", "**デプロイ**(公開すること)"),
+        ]
+    );
+    let es = "La **caché** (una copia rápida) ayuda. La lista **pasos** (uno, dos, tres) no cuenta.";
+    assert_eq!(extract_term_spans(es, Lang::Es), vec![term("caché", "una copia rápida", "**caché** (una copia rápida)")]);
+    for (raw, lang) in [(en, Lang::En), (zh, Lang::ZhCn), (ja, Lang::Ja), (es, Lang::Es)] {
         for t in extract_term_spans(raw, lang) {
             assert!(raw.contains(&t.surface), "{}", t.surface);
         }

@@ -378,7 +378,7 @@
   "server.http.json_only": "只接受 application/json 请求。",
   "server.http.object_required": "需要 JSON 对象。",
   "server.http.too_large": "请求正文太大。",
-  "server.language.invalid": "语言只能是 ko、en、zh-CN 之一。",
+  "server.language.invalid": "语言只能是 ko、en、zh-CN、ja、es 之一。",
   "server.learning.auto_bool": "自动讲解开关必须是 true 或 false。",
   "server.learning.depth": "讲解深度必须是 EASY、NORMAL 或 HARD 之一。",
   "server.learning.domain_depth": "分领域讲解深度设置无效。",
