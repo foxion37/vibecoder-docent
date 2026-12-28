@@ -7,11 +7,11 @@ docent install-omp            # → ~/.omp/agent/agents/vibecoder-docent.md, ~/.
 docent install-omp --project  # → ./.omp/agents/, ./.omp/extensions/ (현재 폴더에서만)
 ```
 
-`frontmatter.md` + `../../prompt/docent.md` 를 이어 붙이고, `docent-command.ts` 확장을 복사한다(`app/install-omp.mjs`). 셸을 쓰지 않아 macOS, Linux, Windows PowerShell 에서 같은 명령이다. 코어나 확장을 고치면 다시 실행. 저장소에서는 `node bin/docent.mjs install-omp`.
+`frontmatter.md` + 언어별 코어(`prompt/docent.md` + `prompt/lang/<언어>.md`)를 이어 붙이고, `docent-command.ts` 확장을 복사한다(`crates/docent/src/install_omp.rs`). 셸을 쓰지 않아 macOS, Linux, Windows PowerShell 에서 같은 명령이다. 코어나 확장을 고치면 다시 실행.
 
 ## `/docent` (Herdr)
 
-Herdr 창의 omp 입력창에서 `/docent`를 치면 오른쪽 창에 도슨트 터미널이 뜨고 지금 omp 세션이 바로 열린다. 이미 같은 작업 공간에 도슨트 창이 있으면 그 창으로 이동한다. 확장은 `docent herdr --cwd <세션 폴더> --session-file <세션 파일>`만 부르므로 `docent`가 PATH 에 있어야 한다. 새 omp 세션은 첫 메시지 전에는 비어 있어서 같은 폴더의 최근 세션이 열린다 (ADR 0044).
+Herdr 창의 omp 입력창에서 `/docent`를 치면 오른쪽 창에 도슨트 터미널이 뜨고 지금 omp 세션이 바로 열린다. 이미 같은 작업 공간에 도슨트 창이 있으면 그 창으로 이동한다. 확장은 `docent herdr --split --cwd <세션 폴더> [--session-file <세션 파일>]`만 부르므로 `docent`가 PATH 에 있어야 한다. 새 omp 세션은 첫 메시지 전에는 비어 있어서 같은 폴더의 최근 세션이 열린다 (ADR 0044).
 
 ## 호출
 
