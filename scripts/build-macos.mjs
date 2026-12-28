@@ -7,7 +7,8 @@ import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const APP_NAME = "Vibecoder Docent";
@@ -155,6 +156,28 @@ function verifyBundle(app, { version, archs }) {
   }
 }
 
+function hdiutilAttach(dmg, mount) {
+  const result = spawnSync("hdiutil", ["attach", "-nobrowse", "-readonly", "-mountpoint", mount, dmg], {
+    encoding: "utf8", stdio: ["ignore", "inherit", "pipe"],
+  });
+  if (result.stderr) process.stderr.write(result.stderr);
+  if (result.error) throw result.error;
+  return { ok: result.status === 0, stderr: result.stderr };
+}
+
+/** DMG 를 연다. GitHub macOS 러너에서는 방금 만든 DMG 가 잠깐 잡혀 있어 "Resource temporarily unavailable" 로 실패할 때가 있다. 그 오류만 기다렸다 다시 한다. */
+export async function attachDmg(dmg, mount, { attach = hdiutilAttach, tries = 5, waitMs = 5000 } = {}) {
+  for (let attempt = 1; ; attempt += 1) {
+    const { ok, stderr } = attach(dmg, mount);
+    if (ok) return;
+    if (attempt >= tries || !/Resource (temporarily unavailable|busy)/i.test(stderr)) {
+      throw new Error(`hdiutil attach failed (attempt ${attempt}/${tries}): ${stderr.trim()}`);
+    }
+    console.warn(`hdiutil attach: resource busy, retrying in ${waitMs / 1000}s (attempt ${attempt}/${tries}).`);
+    await sleep(waitMs);
+  }
+}
+
 async function main() {
   if (process.platform !== "darwin") throw new Error("This build script must run on macOS.");
   const options = parseArgs(process.argv.slice(2));
@@ -217,7 +240,7 @@ async function main() {
     run("hdiutil", ["create", "-volname", APP_NAME, "-srcfolder", stage, "-format", "UDZO", "-ov", dmg]);
 
     await mkdir(mount);
-    run("hdiutil", ["attach", "-nobrowse", "-readonly", "-mountpoint", mount, dmg]);
+    await attachDmg(dmg, mount);
     try {
       verifyBundle(join(mount, `${APP_NAME}.app`), { version, archs });
     } finally {

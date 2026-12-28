@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  APP_BUNDLE_ID, cargoWorkspaceVersion, checkVersions, ensureReplaceableApp, infoPlist, parseArgs, pickTargets,
+  APP_BUNDLE_ID, attachDmg, cargoWorkspaceVersion, checkVersions, ensureReplaceableApp, infoPlist, parseArgs, pickTargets,
 } from "../scripts/build-macos.mjs";
 
 test("Cargo 작업공간 버전은 [workspace.package] 에서만 읽는다", () => {
@@ -53,6 +53,28 @@ test("Info.plist 는 번들 id, 이름, 버전, 최소 OS, 실행 파일을 담�
   assert.equal(value("NSHighResolutionCapable"), "true");
   assert.ok(value("LSApplicationCategoryType"));
   assert.match(infoPlist({ version: "1<&>" }), /<string>1&lt;&amp;&gt;<\/string>/);
+});
+
+test("DMG 열기는 잠깐 잡혀 있을 때만 다시 하고, 다른 오류는 바로 실패한다", async () => {
+  const fake = (...results) => {
+    const calls = [];
+    const attach = (...args) => { calls.push(args); return results[calls.length - 1] ?? results.at(-1); };
+    return { calls, attach };
+  };
+  const busy = { ok: false, stderr: "hdiutil: attach failed - Resource temporarily unavailable\n" };
+  const corrupt = { ok: false, stderr: "hdiutil: attach failed - image not recognized\n" };
+
+  const recovers = fake(busy, busy, { ok: true, stderr: "" });
+  await attachDmg("a.dmg", "/mnt", { attach: recovers.attach, waitMs: 0 });
+  assert.deepEqual(recovers.calls, Array(3).fill(["a.dmg", "/mnt"]));
+
+  const stuck = fake(busy);
+  await assert.rejects(attachDmg("a.dmg", "/mnt", { attach: stuck.attach, tries: 3, waitMs: 0 }), /attempt 3\/3.*temporarily unavailable/);
+  assert.equal(stuck.calls.length, 3);
+
+  const broken = fake(corrupt);
+  await assert.rejects(attachDmg("a.dmg", "/mnt", { attach: broken.attach, waitMs: 0 }), /image not recognized/);
+  assert.equal(broken.calls.length, 1);
 });
 
 test("출력 경로 안전 검사: .app, 프로젝트 폴더, 심볼릭 링크, 다른 번들 id", async () => {
