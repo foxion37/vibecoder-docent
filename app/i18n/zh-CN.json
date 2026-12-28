@@ -537,6 +537,8 @@
   "settings.card.title": "会话卡片",
   "settings.chat.notice": "简略只显示问题的第一行或所按按钮的名称。\n原文不同时，可用气泡上的原文按钮展开或收起。\n仅对本设备生效。",
   "settings.chat.title": "提问气泡",
+  "settings.chat_order.bottom": "新对话在下方",
+  "settings.chat_order.top": "新对话在上方",
   "settings.chat_width.title": "对话宽度和顺序",
   "settings.chat_width.label": "宽度",
   "settings.chat_width.notice": "对话内容和提问输入框按此宽度居中。窗口更窄时使用窗口宽度。\n手机上始终使用整个屏幕宽度。仅对本设备生效。",

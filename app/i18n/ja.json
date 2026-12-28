@@ -537,6 +537,8 @@
   "settings.card.title": "セッションカード",
   "settings.chat.notice": "短く表示にすると、質問の1行目か、押したボタンの名前だけが表示されます。\n短くした内容が原文と違う場合は、吹き出しの原文ボタンで開いたり閉じたりできます。\nこのデバイスにのみ適用されます。",
   "settings.chat.title": "質問の吹き出し",
+  "settings.chat_order.bottom": "新しい会話が下",
+  "settings.chat_order.top": "新しい会話が上",
   "settings.chat_width.title": "チャットの幅と順序",
   "settings.chat_width.label": "幅",
   "settings.chat_width.notice": "チャットの文章と質問の入力欄を、この幅で中央にそろえます。ウィンドウのほうが狭いときは、ウィンドウの幅に合わせます。\nスマートフォンでは常に画面の幅いっぱいに表示します。このデバイスにだけ適用されます。",

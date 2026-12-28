@@ -537,6 +537,8 @@
   "settings.card.title": "Tarjetas de sesión",
   "settings.chat.notice": "La vista corta solo muestra la primera línea de la pregunta o el nombre del botón que tocaste.\nSi el texto completo es distinto, usa el botón Original de la burbuja para mostrarlo u ocultarlo.\nSolo se aplica a este dispositivo.",
   "settings.chat.title": "Burbujas de pregunta",
+  "settings.chat_order.bottom": "Lo nuevo abajo",
+  "settings.chat_order.top": "Lo nuevo arriba",
   "settings.chat_width.title": "Ancho y orden del chat",
   "settings.chat_width.label": "Ancho",
   "settings.chat_width.notice": "Centra el chat y el cuadro de preguntas con este ancho. Si la ventana es más angosta, usa el ancho de la ventana.\nEn el celular siempre se usa toda la pantalla. Se aplica solo a este dispositivo.",

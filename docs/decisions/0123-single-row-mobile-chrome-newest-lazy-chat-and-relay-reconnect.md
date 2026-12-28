@@ -1,7 +1,7 @@
 # 0123: 모바일 1줄 통합 헤더와 1행 입력창, 최신순 지연 대화 목록, 릴레이 자동 재연결
 
 Date: 2026-12-17
-Status: Accepted, 구현됨(2026-12-17)
+Status: Accepted, 구현됨(2026-12-17). 결정 3의 순서는 [0169](0169-newest-at-bottom-and-floating-source.md)가 대신한다.
 
 ## 문제
 
