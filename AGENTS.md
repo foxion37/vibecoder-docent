@@ -160,6 +160,6 @@
 - [0166 전체 보기는 겹친 장 셋, 목록 고르기는 버튼 하나, 대화 폭은 다섯 단계](docs/decisions/0166-overview-sheets-one-list-menu-chat-width.md)
 - [0167 선택, 입력, 확인은 모델이 나누고, 구분만 하는 모델도 연결할 수 있다](docs/decisions/0167-model-sorts-todos-and-judge-models.md)
 - [0168 일본어와 스페인어 추가, 저장소 첫 화면은 영어](docs/decisions/0168-japanese-spanish-and-english-first-readme.md)
-- [0169 새 대화는 아래에 붙고, AI가 쓴 원문은 대화 위에 떠 있다](docs/decisions/0169-newest-at-bottom-and-floating-source.md)
+- [0169 새 대화는 아래에 붙고, 세션 원문은 대화 위에 떠 있다](docs/decisions/0169-newest-at-bottom-and-floating-source.md)
 - [0146 기본 색 테마 Docent-Purple, Tokyo Night 와 Gruvbox, 배치를 다시 하지 않는 접기, 화면째 내려오는 모바일 헤더](docs/decisions/0146-docent-purple-default-and-transform-only-fold.md)
 - [0145 겹친 드로어, 넓은 겹침 간격, 화면 움직임 끄기, 세션 칸 아래 버튼](docs/decisions/0145-stacked-drawers-wider-steps-and-motion-switch.md)
