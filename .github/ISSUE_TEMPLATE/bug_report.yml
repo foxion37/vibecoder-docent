@@ -50,7 +50,7 @@ body:
     attributes:
       label: Docent version
       description: Find it in About Docent, at the very bottom of Settings > General. If the screen doesn't open, run `docent --version` in a terminal or leave this blank.
-      placeholder: "1.18.0"
+      placeholder: "1.19.0"
     validations:
       required: false
   - type: dropdown
