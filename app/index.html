@@ -403,8 +403,10 @@
   #log .thread-source.collapsed { overflow:visible; min-height:0 }
   .thread-source.collapsed .thread-source-head { margin-bottom:0 }
   .thread-source.collapsed .thread-source-body { display:none }
-  /* 핀: 칸은 기본 자리(대화 맨 위)에 그대로 있고, 스크롤하면 그 자리에 붙어 따라온다 */
-  .thread-source.pinned { position:sticky; top:0; z-index:5; max-height:100% }
+  /* 고정(기본, ADR 0169): 스크롤해도 대화 맨 위에 떠 있다. 대화를 가리지 않게 높이는 칸의 40% 까지고 긴 글은 칸 안에서 넘긴다. 문답이 아직 없으면 다 펼친다. */
+  #log .thread-source.pinned { position:sticky; top:0; z-index:5; display:flex; flex-direction:column; max-height:40%; overflow:visible; box-shadow:0 10px 20px -10px var(--depth) }
+  .thread-source.pinned > .thread-source-head { flex:none } .thread-source.pinned > .thread-source-body { min-height:0; overflow:auto; margin-bottom:-12px; padding-bottom:12px }
+  #log:has(> .empty) .thread-source.pinned { max-height:100% }
   #logWrap { flex:1; min-height:0; position:relative; display:flex }
   .side-empty { margin:0; padding:16px; color:var(--mute); text-align:center }
   .thread-source ul { margin:8px 0 0; padding-left:20px } .thread-source li { margin:3px 0 }
@@ -1492,7 +1494,7 @@
         </div>
         <div class="set-row">
           <span class="set-lead"><span class="set-ico"><i data-icon="arrow-up-down" data-size="15"></i></span><label for="chatOrder">{{t:settings.order}}</label></span>
-          <span class="set-trail"><select id="chatOrder"><option value="newest">{{t:settings.order.newest}}</option><option value="oldest">{{t:settings.order.oldest}}</option></select></span>
+          <span class="set-trail"><select id="chatOrder"><option value="oldest">{{t:settings.chat_order.bottom}}</option><option value="newest">{{t:settings.chat_order.top}}</option></select></span>
         </div>
       </section>
     </div>
@@ -1924,7 +1926,7 @@ const favoriteThreads = new Set(), cardByThread = new Map();
 const currentThread = () => state.focus?.thread ?? "";
 let evidenceOpener = null;
 let termDialog = null;
-let chatOrder = saved("chatOrder") === "oldest" ? "oldest" : "newest";
+let chatOrder = saved("chatOrder") === "newest" ? "newest" : "oldest";
 let workOrder = saved("workOrder") === "oldest" ? "oldest" : "newest";
 const CHAT_BATCH = 4;
 let logMoreObserver = null, logLoadMore = null;
@@ -1932,6 +1934,7 @@ const clearSurface = (element) => {
   if (element?.id === "log") {
     if (logMoreObserver) { logMoreObserver.disconnect(); logMoreObserver = null; }
     logLoadMore = null;
+    releaseLog();
   }
   unmountMarkdown(element);
   element.replaceChildren();
@@ -2557,7 +2560,7 @@ function invalidateContext() {
   historyLoading = false;
   pastByThread.clear(); glossary = []; threadRecords = []; chatOpen = false; favoriteThreads.clear(); cardByThread.clear(); setFavOnly(false);
   eventCards.clear(); termDialog?.close();
-  logStick = true;
+  logStick = "turn";
   state.latest = null; state.focus = null; state.draft = ""; state.status = "";
   prefetchInfo = null; prefetchFailed = false; draftNotice = null;
   closeEvidence(false); setStage();
@@ -4149,7 +4152,7 @@ function setStage() {
 /** 스레드별 AI 출력 칸 상태: 접음, 화면 고정(핀). 같은 카드를 다시 열어도 유지된다. */
 const threadViews = new Map();
 const threadViewState = (key) => {
-  if (!threadViews.has(key)) threadViews.set(key, { collapsed: false, pinned: false });
+  if (!threadViews.has(key)) threadViews.set(key, { collapsed: false, pinned: true });
   return threadViews.get(key);
 };
 
@@ -4217,9 +4220,8 @@ function renderTurnNodes(r, c, source) {
   return nodes;
 }
 
-function renderThread({ top = false } = {}) {
+function renderThread() {
   const c = capture(), log = $("#log"), key = currentThread();
-  const wasNearBottom = isLogAtBottom();
   clearSurface(log);
   const source = threadSource(key, c);
   if (source) log.append(source);
@@ -4228,8 +4230,9 @@ function renderThread({ top = false } = {}) {
     : threadRecords.filter((record) => inThread(record, "") || !cardByThread.has(record.thread));
   const activeJobs = client.manual.filter((job) => job.thread === key && job.view.nodes);
   state.latest = rows.at(-1)?.answer ?? null;
-  const ordered = chatOrder === "newest" ? [...rows].reverse() : rows;
-  if (chatOrder === "newest") {
+  // 어느 순서든 최근 문답부터 그린다. 새 대화가 아래면 지난 문답을 위로 이어 붙인다(ADR 0169).
+  const ordered = [...rows].reverse(), newestFirst = chatOrder === "newest";
+  if (newestFirst) {
     for (const job of [...activeJobs].reverse()) log.append(...job.view.nodes);
   }
   let cursor = 0;
@@ -4240,15 +4243,20 @@ function renderThread({ top = false } = {}) {
     const end = Math.min(cursor + CHAT_BATCH, ordered.length);
     const frag = document.createDocumentFragment();
     for (; cursor < end; cursor++) {
-      for (const node of renderTurnNodes(ordered[cursor], c, source)) frag.append(node);
+      const nodes = renderTurnNodes(ordered[cursor], c, source);
+      if (newestFirst) frag.append(...nodes); else frag.prepend(...nodes);
     }
-    if (sentinel.isConnected) sentinel.before(frag);
-    else log.append(frag);
+    if (newestFirst) sentinel.before(frag);
+    else {
+      if (sentinel.nextElementSibling) holdLog(sentinel.nextElementSibling);
+      sentinel.after(frag);
+    }
     if (cursor >= ordered.length) {
       sentinel.remove();
       if (logMoreObserver) { logMoreObserver.disconnect(); logMoreObserver = null; }
       logLoadMore = null;
     }
+    keepHeld();
   };
   if (ordered.length) {
     log.append(sentinel);
@@ -4274,18 +4282,13 @@ function renderThread({ top = false } = {}) {
       armSentinel();
     }
   }
-  if (chatOrder !== "newest") {
+  if (!newestFirst) {
     for (const job of activeJobs) log.append(...job.view.nodes);
   }
   if (!rows.length && !activeJobs.length) {
     log.append(el("div", "empty", key ? t("web.thread.empty_card") : t("web.thread.empty_session")));
   }
-  if (chatOrder === "newest" || (top && source)) {
-    logStick = false;
-    log.scrollTop = 0;
-  } else if (logStick || wasNearBottom) {
-    followLog(true);
-  }
+  followLog(true);
   syncComposer();
   syncMobileHeader();
 }
@@ -4293,7 +4296,7 @@ function renderThread({ top = false } = {}) {
 function openThread(focus) {
   setFocus(focus); chatOpen = true; setStage();
   const body = $("#chatBody"); body.classList.remove("enter"); void body.offsetWidth; body.classList.add("enter");
-  renderThread({ top: true });
+  renderThread();
   if (!$("#q").disabled && !matchMedia("(max-width:760px)").matches) $("#q").focus();
 }
 
@@ -4310,7 +4313,7 @@ function displayOf(question) {
   return label.length > 240 ? `${label.slice(0, 240)}…` : label;
 }
 
-/** 사용자가 읽던 위치를 지킨다. 최신순이면 맨 위, 과거순이면 맨 아래에 새 문답을 붙인다. */
+/** 사용자가 읽던 위치를 지킨다. 새 문답은 맨 아래(기본)나 맨 위(설정)에 붙인다. */
 function appendKeepingPlace(box, nodes, force = false) {
   box.querySelector(":scope > .empty")?.remove();
   if (chatOrder === "newest") {
@@ -4319,9 +4322,9 @@ function appendKeepingPlace(box, nodes, force = false) {
     if (force || box.scrollTop < 80) box.scrollTop = 0;
     return;
   }
-  const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  const near = isLogAtBottom();
   box.append(...nodes);
-  if (force || near) box.scrollTop = box.scrollHeight;
+  if (force || near) followLog(true);
 }
 const toLog = (nodes, force = false) => appendKeepingPlace($("#log"), nodes, force);
 /**
@@ -4337,17 +4340,38 @@ function toFlow(node) {
 }
 /** 작업 카드와 대화의 순서(이 기기에만). 바꾸면 그려진 것도 바로 따른다. */
 function applyOrder(key, value) {
-  const order = value === "oldest" ? "oldest" : "newest", before = key === "chatOrder" ? chatOrder : workOrder;
+  const chat = key === "chatOrder", before = chat ? chatOrder : workOrder;
+  const order = value === "newest" || value === "oldest" ? value : chat ? "oldest" : "newest";
   $(`#${key}`).value = order;
   if (order === before) return;
-  if (key === "chatOrder") { chatOrder = order; if (chatOpen) renderThread({ top: true }); return; }
+  if (chat) { chatOrder = order; if (chatOpen) renderThread(); return; }
   workOrder = order;
   const box = $("#flow"); box.prepend(...[...box.querySelectorAll(":scope > .ev")].reverse()); box.scrollTop = 0;
 }
 
-/** 최신순에서는 위(scrollTop=0)가 최신이고, 과거순에서는 맨 아래를 따라간다. */
-let logStick = true, followScheduled = false, dragScroll = false, touchY = null;
+/**
+ * 새 대화가 아래일 때의 자동 이동(ADR 0169). "turn"은 마지막 질문을 고정된 원문 칸 바로 아래에 두어 긴 답도 첫 줄부터 읽게 하고(짧으면 맨 아래),
+ * "end"는 사용자가 직접 맨 아래로 내렸을 때 끝을 따라간다. 사용자가 다른 곳을 읽으면 false 다. 새 대화가 위면 맨 위로만 간다.
+ */
+let logStick = "turn", followScheduled = false, dragScroll = false;
 const logBox = $("#log");
+/** 스크롤과 상관없는, 대화 내용 안에서의 위치. */
+const logTop = (node) => node.getBoundingClientRect().top - logBox.getBoundingClientRect().top + logBox.scrollTop;
+// 지난 문답을 위에 붙일 때 읽던 문답을 제자리에 붙잡는다. Markdown 이 뒤늦게 차오르므로 잠깐 유지한다. 브라우저의 스크롤 고정은 겹치지 않게 그동안 끈다.
+let logHeld = null;
+function releaseLog() {
+  if (!logHeld) return;
+  clearTimeout(logHeld.timer); logHeld = null; $("#log").style.overflowAnchor = "";
+}
+function holdLog(node) {
+  releaseLog(); logBox.style.overflowAnchor = "none";
+  logHeld = { node, top: logTop(node), timer: setTimeout(releaseLog, 1000) };
+}
+function keepHeld() {
+  if (!logHeld) return;
+  const moved = logTop(logHeld.node) - logHeld.top;
+  if (moved) { logHeld.top += moved; logBox.scrollTop += moved; }
+}
 function isLogAtBottom() {
   return logBox.scrollHeight - logBox.scrollTop - logBox.clientHeight < 80;
 }
@@ -4356,30 +4380,31 @@ function followLog(force = false) {
     if (force) logBox.scrollTop = 0;
     return;
   }
-  if (force) logStick = true;
-  if (logStick) logBox.scrollTop = logBox.scrollHeight;
+  if (force) logStick = "turn";
+  if (!logStick) return;
+  const question = logStick === "turn" && [...logBox.querySelectorAll(":scope > .q")].at(-1);
+  const floating = logBox.querySelector(":scope > .thread-source.pinned")?.offsetHeight ?? 0;
+  logBox.scrollTop = question ? logTop(question) - floating - 16 : logBox.scrollHeight;
 }
-// 이어 보기는 사용자가 직접 위로 올릴 때만 끈다. 설명이 차오르는 자동 이동(스크롤 앵커 조정 포함)은 흔들지 않는다.
-logBox.addEventListener("wheel", (e) => { if (e.deltaY < 0) logStick = false; }, { passive: true });
-logBox.addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
-logBox.addEventListener("touchmove", (e) => {
-  if (touchY !== null && e.touches[0].clientY > touchY) logStick = false;
-  touchY = e.touches[0].clientY;
-}, { passive: true });
+// 자동 이동은 사용자가 직접 스크롤하면 멈춘다. 설명이 차오르며 생기는 이동은 사용자의 스크롤로 보지 않는다.
+const readByHand = () => { logStick = false; };
+logBox.addEventListener("wheel", readByHand, { passive: true });
+logBox.addEventListener("touchmove", readByHand, { passive: true });
+logBox.addEventListener("keydown", (e) => { if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) readByHand(); });
 logBox.addEventListener("pointerdown", (e) => { dragScroll = e.clientX > logBox.getBoundingClientRect().right - 16; });
 window.addEventListener("pointerup", () => { dragScroll = false; });
 logBox.addEventListener("scroll", () => {
-  if (logLoadMore && logBox.clientHeight > 0 && logBox.scrollTop > 0 && logBox.scrollHeight - logBox.scrollTop - logBox.clientHeight < 200) {
+  if (chatOrder === "newest" && logLoadMore && logBox.clientHeight > 0 && logBox.scrollTop > 0 && logBox.scrollHeight - logBox.scrollTop - logBox.clientHeight < 200) {
     logLoadMore();
   }
-  if (isLogAtBottom()) logStick = true;
-  else if (dragScroll) logStick = false;
+  if (dragScroll) logStick = false;
+  if (!logStick && isLogAtBottom()) logStick = "end";
 });
-// Markdown 이 비동기로 차오를 때도 맨 아래를 따라 간다. 읽던 위치를 지킨 사용자는 건드리지 않는다.
+// Markdown 이 비동기로 차오를 때도 따라간다. 직접 스크롤한 사용자가 읽던 자리는 건드리지 않는다.
 const logFollow = new MutationObserver(() => {
   if (followScheduled) return;
   followScheduled = true;
-  requestAnimationFrame(() => { followScheduled = false; followLog(); });
+  requestAnimationFrame(() => { followScheduled = false; keepHeld(); followLog(); });
 });
 logFollow.observe($("#log"), { childList: true, subtree: true, characterData: true });
 // 입력창이 늘거나 줄어 대화 칸 높이가 바뀌어도, 맨 아래를 보던 사용자는 마지막 줄이 입력창 뒤로 가려지지 않게 따라간다.
@@ -4523,9 +4548,8 @@ function applyRecordUpdate(answer) {
   if (record.thread && pastByThread.get(record.thread)?.recordId === answer.recordId) pastByThread.set(record.thread, answer);
   const card = cardByThread.get(record.thread);
   if (card?.answer?.recordId === answer.recordId) attachCardAnswer(card, answer);
-  // 같은 스레드에서 설명이 흐르는 중이면 다시 그리지 않는다. 다음에 스레드를 그릴 때 반영된다.
-  const key = currentThread();
-  if (chatOpen && inThread(record, key) && !client.manual.some((job) => job.thread === key && job.view.nodes)) renderThread();
+  // 읽던 자리가 움직이지 않게 그 답만 바꿔 끼운다.
+  [...logBox.children].find((node) => node.dataset.record === answer.recordId)?.replaceWith(renderAnswer(answer));
   loadGlossary();
 }
 
@@ -5399,6 +5423,7 @@ function detailsToWrite(r, c, done) {
 
 function renderAnswer(r, c = capture(), compact = false) {
   const a = el("div", "a"), head = el("div", "head"), used = new Set();
+  if (r.recordId) a.dataset.record = r.recordId;
   const status = ["done", "running", "blocked"].includes(r.status) ? r.status : "none";
   head.append(el("span", `badge ${status}`, status === "none" ? "" : t(`web.status.${status}`)), markdown(r.headline, c, r, "answer-headline", used));
   a.append(el("span", "docent-said", t("web.docent_said")), head);

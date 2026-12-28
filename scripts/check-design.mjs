@@ -657,28 +657,31 @@ async function main() {
 			if (!auxFontOk) throw new Error("모바일 보조 스위치(작업 중만 보기) 글자 크기가 12px 이 아니에요.");
 			if (process.env.DESIGN_SHOTS) await shot(tab, `${process.env.DESIGN_SHOTS}${LANGUAGE}-390x844-sessions.webp`);
 			await tab.evaluate(`tap("#currentOpen")`);
-			await until(() => tab.evaluate(`document.querySelectorAll("#log .q").length === 4 && document.querySelectorAll("#log .a .ex > *").length >= 4`), "최신순 첫 묶음 문답 4개");
+			await until(() => tab.evaluate(`document.querySelectorAll("#log .q").length === 4 && document.querySelectorAll("#log .a .ex > *").length >= 4`), "처음 그리는 최근 문답 4개");
 			const chatFeed = await tab.evaluate(`(async () => {
 				const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 				const noPastSection = !document.querySelector(".past-threads");
 				const qsBefore = [...document.querySelectorAll("#log .q .q-text")].map((n) => n.textContent.trim());
-				const newestFirst = qsBefore.length === 4 && qsBefore[0].endsWith("6") && qsBefore[1].endsWith("5");
+				const newestLast = qsBefore.length === 4 && qsBefore[0].endsWith("3") && qsBefore[3].endsWith("6");
 				// 모바일 1행 프롬프트 창: 좌측 바로 질문 아이콘 버튼, 입력칸, 전송 버튼이 한 줄에 선다.
 				const cy = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
 				const quick = document.querySelector("#explainMenu summary"), q = document.querySelector("#q"), send = document.querySelector("#send");
 				const ys = [cy(quick), cy(q), cy(send)];
 				const singleRowComposer = quick.innerText.trim() === "" && Math.max(...ys) - Math.min(...ys) <= 1.5;
-				// 스크롤하면 아래 과거 문답 나머지 2개가 추가로 생성된다.
-				const log = document.querySelector("#log");
-				log.scrollTop = log.scrollHeight;
-				await wait(250);
-				const qsAfter = [...document.querySelectorAll("#log .q .q-text")].map((n) => n.textContent.trim());
-				const lazyLoaded = qsAfter.length === 6 && qsAfter[5].endsWith("1");
+				// 위로 올리면 지난 문답 나머지 2개가 위에 붙고, 읽던 문답은 제자리에 있다.
+				const log = document.querySelector("#log"), reading = document.querySelector("#log .q");
+				log.dispatchEvent(new WheelEvent("wheel", { deltaY: -100 }));
 				log.scrollTop = 0;
+				const readingTop = reading.getBoundingClientRect().top;
+				await wait(400);
+				const qsAfter = [...document.querySelectorAll("#log .q .q-text")].map((n) => n.textContent.trim());
+				const lazyLoaded = qsAfter.length === 6 && qsAfter[0].endsWith("1");
+				const moved = reading.getBoundingClientRect().top - readingTop;
+				log.scrollTop = log.scrollHeight;
 				await wait(60);
-				return { ok: noPastSection && newestFirst && singleRowComposer && lazyLoaded, noPastSection, newestFirst, singleRowComposer, ys, lazyLoaded, before: qsBefore.length, after: qsAfter.length };
+				return { ok: noPastSection && newestLast && singleRowComposer && lazyLoaded && Math.abs(moved) <= 1, noPastSection, newestLast, singleRowComposer, ys, lazyLoaded, moved, before: qsBefore.length, after: qsAfter.length };
 			})()`);
-			if (!chatFeed.ok) throw new Error(`모바일 1행 입력창, 최신순, 또는 과거 대화 스크롤 지연 생성이 맞지 않아요: ${JSON.stringify(chatFeed)}`);
+			if (!chatFeed.ok) throw new Error(`모바일 1행 입력창, 대화 순서, 또는 지난 대화 이어 붙이기가 맞지 않아요: ${JSON.stringify(chatFeed)}`);
 			if (process.env.DESIGN_SHOTS) await shot(tab, `${process.env.DESIGN_SHOTS}${LANGUAGE}-390x844-past.webp`);
 			const menuOk = await tab.evaluate(`(async () => {
 				const wait = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -537,6 +537,8 @@
   "settings.card.title": "Session cards",
   "settings.chat.notice": "Short shows only the first line of the question or the name of the button you pressed.\nIf the full text differs, use the bubble's Original button to expand or collapse it.\nApplies to this device only.",
   "settings.chat.title": "Question bubbles",
+  "settings.chat_order.bottom": "New at the bottom",
+  "settings.chat_order.top": "New at the top",
   "settings.chat_width.title": "Chat width and order",
   "settings.chat_width.label": "Width",
   "settings.chat_width.notice": "Centers the chat and the question box at this width. A narrower window uses the window's width.\nPhones always use the full screen. Applies to this device only.",
