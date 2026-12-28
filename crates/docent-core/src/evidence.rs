@@ -710,7 +710,7 @@ pub struct Citations<'a> {
 
 /// 답 끝의 근거 푸터 줄(코드 울타리 밖, 마지막 비지 않은 줄)을 찾는다. (그 줄을 뺀 본문, 줄에 적힌 근거 id 들).
 /// 인용 뽑기 두 가지가 함께 쓴다. 표식 글을 바꿀 때는 여기와 `slots::is_evidence_line` 만 고친다.
-/// ko 의 `근거:` 는 0.x 처럼 뒤가 무엇이든 받고(반각 콜론만), en, zh-CN 표식은 반각, 전각 콜론 뒤에 `[ref:` 나 없음 표식이 올 때만 받는다.
+/// ko 의 `근거:` 는 0.x 처럼 뒤가 무엇이든 받고(반각 콜론만), 나머지 언어 표식은 반각, 전각 콜론 뒤에 `[ref:` 나 없음 표식이 올 때만 받는다.
 fn citation_footer(raw: &str) -> (String, Vec<&str>) {
     let mut lines: Vec<&str> = raw.split('\n').collect();
     let mut fence: Option<&str> = None;

@@ -1,6 +1,6 @@
 //! 화면 본체가 쓰는 작은 도우미 (0.x `app/terminal-ui.mjs` 의 `agoLabel`, `dateLabel`, `clipLine`, `moveVertical`, `stageText`, `reason`).
 //! 서버 값은 느슨한 JSON(`JsValue`)이라 JS 의 `String(v ?? "")`, `v || x` 를 그대로 옮긴 함수로 읽는다.
-use docent_core::i18n::{Lang, tn};
+use docent_core::i18n::{Lang, MONTHS_EN, MONTHS_ES, tn};
 use docent_core::js::{JsValue, date_parse, local_fields, to_js_string};
 
 use crate::text::{is_ws, terminal_safe_text, wrap_terminal_text};
@@ -66,18 +66,18 @@ pub fn ago_label(value: &str, now: f64) -> String {
     if minutes < 7.0 * 24.0 * 60.0 {
         return tn(language(), "tui.time.days_ago", (minutes / (24.0 * 60.0)).floor() as u64, &[]);
     }
-    const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     match local_fields(time) {
         Some((_, month, day, _, _)) => match language() {
             Lang::Ko => format!("{month}월 {day}일"),
-            Lang::En => format!("{} {day}", MONTHS[(month - 1) as usize]),
-            Lang::ZhCn => format!("{month}月{day}日"),
+            Lang::En => format!("{} {day}", MONTHS_EN[(month - 1) as usize]),
+            Lang::ZhCn | Lang::Ja => format!("{month}月{day}日"),
+            Lang::Es => format!("{day} {}", MONTHS_ES[(month - 1) as usize]),
         },
         None => tr("tui.time.unknown").to_string(),
     }
 }
 
-/// ko 는 `new Date(t).toLocaleString("ko-KR", { hour12: false })`: "2026. 1. 1. 9시 5분 9초"(Node 의 ICU 가 내는 모양). en, zh-CN 은 "2026-01-01 09:05:09".
+/// ko 는 `new Date(t).toLocaleString("ko-KR", { hour12: false })`: "2026. 1. 1. 9시 5분 9초"(Node 의 ICU 가 내는 모양). 나머지 언어는 "2026-01-01 09:05:09".
 pub fn date_label(value: &str) -> String {
     let Some(time) = date_parse(value).filter(|t| t.is_finite()) else { return tr("tui.time.unknown").to_string() };
     match local_fields(time) {
@@ -85,7 +85,7 @@ pub fn date_label(value: &str) -> String {
             let second = (time / 1000.0).floor().rem_euclid(60.0) as i64;
             match language() {
                 Lang::Ko => format!("{year}. {month}. {day}. {hour}시 {minute}분 {second}초"),
-                Lang::En | Lang::ZhCn => format!("{year}-{month:02}-{day:02} {hour:02}:{minute:02}:{second:02}"),
+                _ => format!("{year}-{month:02}-{day:02} {hour:02}:{minute:02}:{second:02}"),
             }
         }
         None => tr("tui.time.unknown").to_string(),

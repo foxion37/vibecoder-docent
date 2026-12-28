@@ -410,8 +410,6 @@ static OPTIONS_MARK: LazyLock<Regex> = LazyLock::new(|| regex("(?:^|\n)선택지
 static OPTION_DASH: LazyLock<Regex> = LazyLock::new(|| regex(&format!("[{JS_WS_CLASS}]*—[{JS_WS_CLASS}]*")));
 static OPTION_COLON: LazyLock<Regex> = LazyLock::new(|| regex(&format!("^:[{JS_WS_CLASS}]*")));
 static BULLET: LazyLock<Regex> = LazyLock::new(|| regex(&format!("^[-*+•][{JS_WS_CLASS}]+")));
-static QUESTION_GAP: LazyLock<Regex> =
-    LazyLock::new(|| regex(&format!(r"(?<=[.!?。？])[{JS_WS_CLASS}]+")));
 
 /// 선택지 한 글. 마크다운 표시를 벗기고, 빈 레이블 뒤에 남는 줄표와 모든 엠 대시를 정리한다.
 fn option_text(text: &str) -> String {
@@ -476,7 +474,7 @@ pub fn focus_summary_in(focus: &JsValue, sub: &JsValue, lang: Lang) -> Vec<Strin
         if !options.is_empty() {
             let sentences: Vec<String> = meaningful_lines(&text[..start])
                 .iter()
-                .flat_map(|l| split_sentences(l, &QUESTION_GAP))
+                .flat_map(|l| split_sentences(l))
                 .collect();
             let question = clip_line(
                 sentences.iter().find(|s| s.ends_with(['?', '？'])).map_or(label.as_str(), String::as_str),

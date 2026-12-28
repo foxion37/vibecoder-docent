@@ -27,8 +27,8 @@ const KO = {
 	"session.no_project": "프로젝트 없음",
 };
 export const KO_UI = { lang: "ko", t: (key) => KO[key] };
-/** 이름 정렬 로캘: ko `ko`, en `en`, zh-CN `zh`. */
-const COLLATION = { ko: "ko", en: "en", "zh-CN": "zh" };
+/** 이름 정렬 로캘: zh-CN 만 `zh`, 나머지는 언어 태그 그대로. */
+const COLLATION = { ko: "ko", en: "en", "zh-CN": "zh", ja: "ja", es: "es" };
 
 /** 열림을 알 수 없는 세션을 "작업 중"으로 보는 시간. 마지막 출력이 이 안이어야 한다. */
 export const WORKING_MS = 2 * 60 * 1000;

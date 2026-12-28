@@ -45,13 +45,16 @@ export function blockTitle(text) {
 	return line.length > 100 ? `${line.slice(0, 100)}…` : line;
 }
 
+/** 문장 사이. 전각 마침표, 느낌표, 물음표 뒤는 빈칸이 없어도 나눈다(중국어, 일본어). 닫는 따옴표나 괄호 앞은 나누지 않는다. */
+export const SENTENCE_GAP = /(?<=[.!?。！？])\s+|(?<=[。！？])(?![\s。！？」』）】》〉〕］”’"')\]]|$)/;
+
 /** 카드에는 설명의 앞부분만 평문 3문장 이내로 둔다. 전문은 대화에서 본다 (ADR 0018). */
 export function summarySentences(text, max = 3) {
 	const lines = String(text ?? "").replace(/```[\s\S]*?```/g, "").split("\n")
 		.filter((line) => !/^\s*\|/.test(line))
 		.map((line) => line.replace(/^\s*(?:[#>*+-]+\s*|\d+[.)]\s+)*/, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*|__|`/g, "").trim())
 		.filter(Boolean);
-	return lines.flatMap((line) => line.split(/(?<=[.!?。])\s+/)).filter(Boolean).slice(0, max).join(" ");
+	return lines.flatMap((line) => line.split(SENTENCE_GAP)).filter(Boolean).slice(0, max).join(" ").replace(/(?<=[。！？]) /g, "");
 }
 
 /**
@@ -179,11 +182,14 @@ export const actionOf = (question) => ACTION_OF.get(String(question ?? "").trim(
 const SOURCE_ROLE = { user: "source.role.user", assistant: "source.role.assistant", tool: "source.role.tool", system: "source.role.system" };
 const SOURCE_TIME = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-/** 짧은 시각. ko 는 Intl 그대로 "9월 26일 오전 11:30", en "Sep 26, 11:30 AM", zh-CN "9月26日 上午11:30"(Rust `i18n::short_time` 과 같은 손 표). */
+/** 짧은 시각. ko 는 Intl 그대로 "9월 26일 오전 11:30", en "Sep 26, 11:30 AM", zh-CN "9月26日 上午11:30", ja "9月26日 11:30", es "26 sep, 11:30"(Rust `i18n::short_time` 과 같은 손 표). */
 function shortTime(time, lang) {
-	if (lang !== "en" && lang !== "zh-CN") return SOURCE_TIME.format(time);
+	if (!["en", "zh-CN", "ja", "es"].includes(lang)) return SOURCE_TIME.format(time);
 	const hour = time.getHours(), h12 = hour % 12 || 12, minute = String(time.getMinutes()).padStart(2, "0");
+	if (lang === "ja") return `${time.getMonth() + 1}月${time.getDate()}日 ${hour}:${minute}`;
+	if (lang === "es") return `${time.getDate()} ${MONTHS_ES[time.getMonth()]}, ${hour}:${minute}`;
 	return lang === "en"
 		? `${MONTHS[time.getMonth()]} ${time.getDate()}, ${h12}:${minute} ${hour < 12 ? "AM" : "PM"}`
 		: `${time.getMonth() + 1}月${time.getDate()}日 ${hour < 12 ? "上午" : "下午"}${h12}:${minute}`;

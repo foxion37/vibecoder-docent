@@ -28,7 +28,7 @@
         "text": "## 흐름\n- 첫째예요. 둘째예요.\n> 인용이에요!\n1. 번호예요?"
       },
       {
-        "id": "cjk-full-stop-needs-space",
+        "id": "cjk-full-stop-without-space",
         "text": "끝났어요。다음 문장이에요。 또 다음이에요."
       },
       {
@@ -108,8 +108,8 @@
         "result": "흐름 첫째예요. 둘째예요."
       },
       {
-        "id": "cjk-full-stop-needs-space",
-        "result": "끝났어요。다음 문장이에요。 또 다음이에요."
+        "id": "cjk-full-stop-without-space",
+        "result": "끝났어요。다음 문장이에요。또 다음이에요."
       },
       {
         "id": "question-and-bang",

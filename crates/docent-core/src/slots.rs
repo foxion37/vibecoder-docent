@@ -5,12 +5,12 @@ use fancy_regex::Regex;
 
 use crate::js::{JS_WS_CLASS, JsValue, trim};
 
-/// 답 표식(ADR 0095 2절). 설정 언어와 상관없이 세 언어 표식을 모두 받는다. 번역 대상이 아니다.
-/// ko 표식은 0.x 골든대로 반각 콜론만 받고(`더 자세히：` 는 글이다), en, zh-CN 표식은 반각과 전각 콜론을 받는다. 라틴 표식은 대소문자를 가리지 않는다.
+/// 답 표식(ADR 0095 2절). 설정 언어와 상관없이 모든 언어 표식을 받는다. 번역 대상이 아니다.
+/// ko 표식은 0.x 골든대로 반각 콜론만 받고(`더 자세히：` 는 글이다), 나머지 언어 표식은 반각과 전각 콜론을 받는다. 라틴 표식은 대소문자를 가리지 않는다.
 fn marker(ko: &str, others: &str) -> String {
     format!("(?:{ko}[{JS_WS_CLASS}]*:|(?:{others})[{JS_WS_CLASS}]*[:：])")
 }
-const EVIDENCE_NONE: &str = "없음|(?i:none)|无";
+const EVIDENCE_NONE: &str = "없음|(?i:none)|无|なし|(?i:ninguna)";
 
 fn status_of(c: &str) -> Option<&'static str> {
     match c {
@@ -34,11 +34,11 @@ static METADATA: LazyLock<Regex> = LazyLock::new(|| {
 static EVIDENCE: LazyLock<Regex> = LazyLock::new(|| {
     regex(&format!(
         r"^[{JS_WS_CLASS}]*{}[{JS_WS_CLASS}]*(?:\[ref:|(?:{EVIDENCE_NONE})[{JS_WS_CLASS}]*$)",
-        marker("근거", "(?i:Evidence)|依据")
+        marker("근거", "(?i:Evidence)|依据|根拠|(?i:Evidencia)")
     ))
 });
 static DETAIL: LazyLock<Regex> =
-    LazyLock::new(|| regex(&format!("^{}[{JS_WS_CLASS}]*$", marker("더 자세히", "(?i:More details)|更多细节"))));
+    LazyLock::new(|| regex(&format!("^{}[{JS_WS_CLASS}]*$", marker("더 자세히", "(?i:More details)|更多细节|詳しく|(?i:Más detalles)"))));
 static CODE_SPAN: LazyLock<Regex> = LazyLock::new(|| regex(r"`+[^`]*`+"));
 static REF: LazyLock<Regex> = LazyLock::new(|| regex(r"\[ref:[^\]\r\n]+\]"));
 

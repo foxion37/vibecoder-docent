@@ -378,7 +378,7 @@
   "server.http.json_only": "Only application/json requests are accepted.",
   "server.http.object_required": "A JSON object is required.",
   "server.http.too_large": "The request body is too large.",
-  "server.language.invalid": "Language must be one of ko, en, or zh-CN.",
+  "server.language.invalid": "Language must be one of ko, en, zh-CN, ja, or es.",
   "server.learning.auto_bool": "The auto explain switch must be true or false.",
   "server.learning.depth": "Explanation depth must be EASY, NORMAL, or HARD.",
   "server.learning.domain_depth": "The per-area explanation depth setting is not valid.",

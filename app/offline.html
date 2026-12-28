@@ -3,14 +3,16 @@
 <main lang="ko" data-title="바이브코더 도슨트" hidden><h1>컴퓨터에 연결할 수 없어요</h1><p>도슨트가 실행 중인지, 컴퓨터가 잠들지 않았는지 확인하세요. 다른 기기에서 접속했다면 Tailscale 연결도 확인하세요.</p><p>작업 기록과 문답은 컴퓨터에 남아 있어요. 이 오프라인 화면에는 개인 기록을 저장하지 않아요.</p><a href="/">다시 연결하기</a></main>
 <main lang="en" data-title="Vibecoder Docent"><h1>Can't reach your computer</h1><p>Check that Docent is running and the computer isn't asleep. If you're connecting from another device, also check Tailscale.</p><p>Your work records and Q&amp;A stay on the computer. This offline page saves no personal records.</p><a href="/">Reconnect</a></main>
 <main lang="zh-CN" data-title="Vibecoder Docent" hidden><h1>无法连接到电脑</h1><p>请确认讲解员正在运行，电脑没有休眠。如果是从其他设备访问，也请检查 Tailscale 连接。</p><p>工作记录和问答保存在电脑上。此离线页面不保存任何个人记录。</p><a href="/">重新连接</a></main>
+<main lang="ja" data-title="Vibecoder Docent" hidden><h1>パソコンに接続できません</h1><p>ドーセントが起動しているか、パソコンがスリープしていないか確認してください。ほかのデバイスから開いている場合は、Tailscaleの接続も確認してください。</p><p>作業の記録と質問と回答はパソコンに残っています。このオフライン画面には個人の記録を保存しません。</p><a href="/">もう一度接続する</a></main>
+<main lang="es" data-title="Vibecoder Docent" hidden><h1>No se puede conectar con tu computadora</h1><p>Comprueba que Docent esté abierto y que la computadora no esté en reposo. Si te conectas desde otro dispositivo, revisa también Tailscale.</p><p>Tus registros de trabajo y tus preguntas siguen en la computadora. Esta página sin conexión no guarda datos personales.</p><a href="/">Volver a conectar</a></main>
 <script>
 // 언어(ADR 0095 4절): 웹이 그릴 때마다 써 두는 사본(localStorage, 정본 아님), 없으면 브라우저 언어를 처음 정하기 규칙으로, 그래도 없으면 en.
 (() => {
   let lang = null;
   try { lang = localStorage.getItem("docent.lang"); } catch {}
-  if (!["ko", "en", "zh-CN"].includes(lang)) {
+  if (!["ko", "en", "zh-CN", "ja", "es"].includes(lang)) {
     const tag = (navigator.language || "").toLowerCase();
-    lang = tag.startsWith("ko") ? "ko" : /^zh(-hans.*|-cn|-sg)?$/.test(tag) ? "zh-CN" : "en";
+    lang = /^(ko|ja|es)(-|$)/.exec(tag)?.[1] ?? (/^zh(-hans.*|-cn|-sg)?$/.test(tag) ? "zh-CN" : "en");
   }
   for (const main of document.querySelectorAll("main")) main.hidden = main.lang !== lang;
   document.documentElement.lang = lang;

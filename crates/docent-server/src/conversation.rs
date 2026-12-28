@@ -171,7 +171,7 @@ struct PoolState<D> {
 pub struct Pool<E: Explainer> {
     explainer: Arc<E>,
     /// 언어별 시스템 프롬프트 파일(`Lang as usize` 차례). 스레드는 연 때의 언어 프롬프트로 끝까지 간다.
-    systems: [String; 3],
+    systems: [String; Lang::COUNT],
     st: Mutex<PoolState<E::Dialog>>,
 }
 
@@ -235,7 +235,7 @@ pub struct Question<'a> {
 }
 
 impl<E: Explainer> Pool<E> {
-    pub fn new(explainer: Arc<E>, systems: [String; 3]) -> Arc<Self> {
+    pub fn new(explainer: Arc<E>, systems: [String; Lang::COUNT]) -> Arc<Self> {
         let pool = Arc::new(Self { explainer, systems, st: Mutex::new(PoolState { threads: HashMap::new(), waiting: VecDeque::new() }) });
         let weak: Weak<Self> = Arc::downgrade(&pool);
         tokio::spawn(async move {
@@ -686,7 +686,7 @@ mod tests {
     #[tokio::test]
     async fn switching_language_opens_a_new_thread_with_that_language_prompt() {
         let fake = Fake::default();
-        let pool = Pool::new(Arc::new(fake.clone()), ["ko.md".into(), "en.md".into(), "zh.md".into()]);
+        let pool = Pool::new(Arc::new(fake.clone()), Lang::ALL.map(|lang| format!("{}.md", lang.tag())));
         let md = format!("# 세션\n\n{}", turns(0, 1, 10));
         ask_in(&pool, &md, &WorkMap::default(), "p\ns1\nt\n\nko", Lang::Ko).await;
         assert!(fake.last().ends_with("질문(데이터): q"), "{}", fake.last());
@@ -696,7 +696,7 @@ mod tests {
         assert!(fake.last().ends_with("\n\n请用简体中文回答。"));
         // 같은 언어로 다시 물으면 열린 대화를 그대로 쓴다.
         ask_in(&pool, &md, &WorkMap::default(), "p\ns1\nt\n\nen", Lang::En).await;
-        assert_eq!(*fake.systems.lock().unwrap(), ["ko.md", "en.md", "zh.md"]);
+        assert_eq!(*fake.systems.lock().unwrap(), ["ko.md", "en.md", "zh-CN.md"]);
     }
 
     /// `from..to` 턴. 답은 `size` 자로 늘린다. 표식 `Q007`, `A007` 로 턴을 가려낸다.

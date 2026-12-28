@@ -1,6 +1,6 @@
 //! 답 속 용어(풀이) 규칙과 용어집(`app/review.mjs` 의 `extractTerms`, `glossary`).
 //! 규칙은 답의 언어(ADR 0095 2절)로 고른다. ko 는 0.x 와 같고(용어는 `(` 바로 앞 토큰, 풀이는 괄호 안, 중첩 없음),
-//! en, zh-CN 은 언어 파일이 지시한 표시 꼴 `**용어** (풀이)` 만 받는다(코드 울타리와 인라인 코드 밖).
+//! 나머지 언어는 언어 파일이 지시한 표시 꼴 `**용어** (풀이)` 만 받는다(코드 울타리와 인라인 코드 밖).
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
@@ -14,7 +14,7 @@ use crate::slots::mask_code;
 static TERM: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(r#"(?:^|[{JS_WS_CLASS}"“'(,·])([가-힣A-Za-z][가-힣A-Za-z0-9._/\-]{{0,23}})\(([^()\n]{{2,80}})\)"#)).expect("term regex")
 });
-// en, zh-CN: 굵게 쓴 용어 바로 뒤(빈칸 0~1개)의 반각이나 전각 괄호. 표본 1차에서 맨 괄호 규칙은 `it (recommended)` 같은 쓰레기만 뽑았다.
+// ko 밖의 언어: 굵게 쓴 용어 바로 뒤(빈칸 0~1개)의 반각이나 전각 괄호. 표본 1차에서 맨 괄호 규칙은 `it (recommended)` 같은 쓰레기만 뽑았다.
 static TERM_MARKED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\*\*([^*\n]{1,40})\*\* ?[(（]([^()（）\n]{2,80})[)）]").expect("term regex"));
 
 /// 표시한 용어의 상식적 상한: 앞뒤 빈칸 없이 두 낱말 이하, 한자 8자 이하, 코드 아님.
@@ -36,23 +36,29 @@ fn han(c: char) -> bool {
     ('\u{4E00}'..='\u{9FFF}').contains(&c)
 }
 
+/// 히라가나와 가타카나. 가운뎃점(U+30FB)은 뺀다.
+fn kana(c: char) -> bool {
+    ('\u{3041}'..='\u{30FA}').contains(&c)
+}
+
 /// 풀이가 답 언어의 글자를 담는가.
 fn gloss_in(gloss: &str, lang: Lang) -> bool {
     match lang {
         Lang::Ko => hangul(gloss),
-        Lang::En => gloss.chars().any(|c| c.is_ascii_alphabetic()),
+        Lang::En | Lang::Es => gloss.chars().any(|c| c.is_ascii_alphabetic()),
         Lang::ZhCn => gloss.chars().any(han),
+        Lang::Ja => gloss.chars().any(|c| han(c) || kana(c)),
     }
 }
 
-/// 숫자로 시작하거나(100명 데이터…), 화살표, 쉼표 둘 이상, 가운뎃점 셋 이상이면 나열이지 풀이가 아니다. zh-CN 은 `，` `、` 도 쉼표로 센다.
+/// 숫자로 시작하거나(100명 데이터…), 화살표, 쉼표 둘 이상, 가운뎃점 셋 이상이면 나열이지 풀이가 아니다. zh-CN, ja 는 `，` `、` 도 쉼표로 센다.
 fn is_list(gloss: &str, lang: Lang) -> bool {
-    let commas = if lang == Lang::ZhCn { gloss.matches([',', '，', '、']).count() } else { gloss.matches(',').count() };
+    let commas = if matches!(lang, Lang::ZhCn | Lang::Ja) { gloss.matches([',', '，', '、']).count() } else { gloss.matches(',').count() };
     gloss.starts_with(|c: char| c.is_ascii_digit()) || gloss.contains('→') || commas >= 2 || gloss.matches('·').count() >= 3
 }
 
 /// 답에서 뽑은 용어 하나. `surface` 는 답에 적힌 겉모양 그대로라 답에서 늘 찾을 수 있다.
-/// ko 는 용어부터 닫는 괄호까지, en, zh-CN 은 굵게 표시 `**` 부터 닫는 괄호까지(괄호 앞 공백과 전각 괄호 포함).
+/// ko 는 용어부터 닫는 괄호까지, 나머지 언어는 굵게 표시 `**` 부터 닫는 괄호까지(괄호 앞 공백과 전각 괄호 포함).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Term {
     pub term: String,

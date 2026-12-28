@@ -13,7 +13,7 @@ npx wrangler deploy
 
 ## 2. 휴대폰 화면 배포 (Cloudflare Pages)
 
-저장소 루트에서 실행합니다. 현재 1차 호스팅 빌드는 한국어(ko) 단일 정적 판이며, 빌드된 `dist-pages/`만 Cloudflare Pages(`vibecoder-docent.pages.dev`)에 올립니다(루트 `app/`의 서버 파일은 올리지 않습니다).
+저장소 루트에서 실행합니다. 언어마다 한 벌(영어는 `/`, 나머지는 `/ko/`, `/zh-CN/`, `/ja/`, `/es/`, ADR 0168)을 만들며, 빌드된 `dist-pages/`만 Cloudflare Pages(`vibecoder-docent.pages.dev`)에 올립니다(루트 `app/`의 서버 파일은 올리지 않습니다).
 
 ```sh
 npm run build:pages

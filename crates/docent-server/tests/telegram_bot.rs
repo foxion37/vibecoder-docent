@@ -868,7 +868,7 @@ async fn the_language_button_switches_bot_text_and_registers_commands_again() {
     rig.send(id).await;
     let (_, choices) = rig.fake.shown().unwrap();
     let labels: Vec<String> = buttons_of(choices.get("reply_markup")).into_iter().map(|(t, _)| t).collect();
-    assert_eq!(labels, ["✓ 한국어", "English", "简体中文"]);
+    assert_eq!(labels, ["✓ 한국어", "English", "简体中文", "日本語", "Español"]);
     let id = rig.tap("English");
     rig.send(id).await;
     assert_eq!(rig.config().get("language"), &JsValue::str("en"));

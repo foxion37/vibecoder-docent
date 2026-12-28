@@ -77,7 +77,7 @@ function buildSpecs() {
 		["table-lines-skipped", "문장이에요.\n| a | b |\n| - | - |\n끝 문장이에요."],
 		["links-flattened", "[문서](https://example.com/a) 를 보세요. **굵게** 와 __또__ 와 `코드` 예요."],
 		["heading-bullets-markers", "## 흐름\n- 첫째예요. 둘째예요.\n> 인용이에요!\n1. 번호예요?"],
-		["cjk-full-stop-needs-space", "끝났어요。다음 문장이에요。 또 다음이에요."],
+		["cjk-full-stop-without-space", "끝났어요。다음 문장이에요。 또 다음이에요."],
 		["question-and-bang", "맞나요? 네! 그래요. 끝"],
 		["no-terminal-punct", "구두점 없는 한 줄"],
 		["empty", ""],
