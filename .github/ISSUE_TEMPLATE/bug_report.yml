@@ -1,83 +1,83 @@
-name: 버그 제보
-description: 도슨트가 이상하게 동작할 때
-title: "[버그] "
+name: Bug report
+description: When Docent doesn't work the way it should
+title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        아는 만큼만 적어도 됩니다. 별표(*)가 있는 칸만 꼭 채워 주세요.
+        Just write what you know. Only the fields marked with an asterisk (*) are required. You can write in any language.
 
-        이 글은 누구나 볼 수 있습니다. 비밀번호, API 키, AI와 나눈 대화, 내 이름이 들어간 폴더 경로는 지우고 올려 주세요.
-        보안 문제는 여기에 쓰지 말고 Security 탭의 **Report a vulnerability**로 알려 주세요.
+        Anyone can see this post. Before you submit it, remove passwords, API keys, conversations with AI, and folder paths that contain your name.
+        Don't report security issues here. Use **Report a vulnerability** in the Security tab instead.
   - type: textarea
     id: what
     attributes:
-      label: 무슨 일이 있었나요
-      description: 무엇을 했을 때, 어떻게 되길 바랐는데, 실제로는 어떻게 됐는지 적어 주세요. 화면 사진을 끌어다 놓아도 됩니다.
+      label: What happened?
+      description: Tell us what you did, what you expected to happen, and what actually happened. You can also drag and drop screenshots here.
       placeholder: |
-        세션을 골랐는데 작업 칸이 비어 있어요.
-        어제는 카드가 보였고, 새로 고쳐도 똑같아요.
+        I picked a session, but the Work column is empty.
+        I could see cards yesterday, and refreshing doesn't help.
     validations:
       required: true
   - type: dropdown
     id: where
     attributes:
-      label: 어디에서 생겼나요
+      label: Where did it happen?
       options:
-        - 컴퓨터 화면 (브라우저)
-        - macOS 앱
-        - 휴대폰 화면
-        - 터미널
-        - 텔레그램
-        - 설치하거나 업데이트하는 중
-        - 잘 모르겠어요
+        - Computer screen (browser)
+        - macOS app
+        - Phone screen
+        - Terminal
+        - Telegram
+        - While installing or updating
+        - Not sure
     validations:
       required: true
   - type: dropdown
     id: os
     attributes:
-      label: 도슨트를 설치한 컴퓨터
+      label: Computer where Docent is installed
       options:
         - Mac
         - Windows
         - Linux
-        - 잘 모르겠어요
+        - Not sure
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: 도슨트 버전
-      description: 설정 > 일반 맨 아래 도슨트 정보에 있습니다. 화면이 안 열리면 터미널에서 `docent --version`을 실행하거나 비워 두세요.
+      label: Docent version
+      description: Find it in About Docent, at the very bottom of Settings > General. If the screen doesn't open, run `docent --version` in a terminal or leave this blank.
       placeholder: "1.18.0"
     validations:
       required: false
   - type: dropdown
     id: install
     attributes:
-      label: 설치한 방법
+      label: How you installed it
       options:
-        - AI에게 링크를 주고 맡겼어요
-        - 터미널에 설치 명령을 넣었어요 (install.sh)
-        - PowerShell에 설치 명령을 넣었어요 (install.ps1)
-        - macOS 앱 파일을 받았어요 (DMG)
-        - 소스 코드를 직접 빌드했어요
-        - 잘 모르겠어요
+        - I gave an AI the link and had it do the install
+        - I ran the install command in a terminal (install.sh)
+        - I ran the install command in PowerShell (install.ps1)
+        - I downloaded the macOS app file (DMG)
+        - I built it from source myself
+        - Not sure
     validations:
       required: false
   - type: textarea
     id: logs
     attributes:
-      label: 오류 문구나 점검 결과
-      description: 화면에 뜬 오류나 터미널에서 `docent doctor`를 실행한 결과를 붙여 주세요. 없으면 비워 두세요. 비밀값과 개인 경로는 지워 주세요.
+      label: Error message or check results
+      description: Paste any error shown on the screen, or the output of running `docent doctor` in a terminal. Leave this blank if you have neither. Remove secrets and personal paths.
       render: text
     validations:
       required: false
   - type: checkboxes
     id: checks
     attributes:
-      label: 확인
+      label: Confirmation
       options:
-        - label: 비밀값, 개인 경로, AI와 나눈 대화를 지웠고, 보안 문제가 아닙니다.
+        - label: I removed secrets, personal paths, and conversations with AI, and this is not a security issue.
           required: true
