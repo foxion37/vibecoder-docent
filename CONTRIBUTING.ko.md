@@ -66,6 +66,7 @@ CI(`.github/workflows/ci.yml`)가 돌리는 것과 같은 명령이다.
 cargo test --workspace --no-fail-fast               # macOS, Windows, Linux
 npm run build && git diff --exit-code -- app/assets # 화면 묶음이 커밋된 것과 같은지
 npm run build:pages
+npm run build:demo
 node --test tests/*.test.mjs app/*.test.mjs
 cd relay && bun test core.test.ts
 ```

@@ -1,0 +1,1904 @@
+{
+ "recordedAt": "2026-12-29T15:23:50.101Z",
+ "api": {
+  "/api/sessions": [
+   {
+    "id": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+    "provider": "codex",
+    "title": "블로그 새 버전을 올려 줘",
+    "project": "blog",
+    "cwd": "/srv/sites/blog",
+    "started": "2026-12-29T15:16:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 689,
+    "first": "블로그 새 버전을 올려 줘",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "blog",
+    "recent": "빌드를 마치고 서버에 올리는 중입니다.",
+    "said": "fb6d2acb86dc54e6",
+    "branch": "release/2.0",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "provider": "codex",
+    "title": "장바구니에서 수량을 바꿀 수 있게 해 줘",
+    "project": "shop",
+    "cwd": "~/work/shop/.worktrees/cart",
+    "started": "2026-12-29T15:03:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 1489,
+    "first": "장바구니에서 수량을 바꿀 수 있게 해 줘",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "재고 확인 API를 장바구니에 연결하는 중입니다.",
+    "said": "e461b18ade1176c3",
+    "branch": "feat/cart",
+    "worktree": "cart",
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+    "provider": "cursor",
+    "title": "상품 검색이 너무 느려",
+    "project": "shop",
+    "cwd": "~/work/shop/.worktrees/search",
+    "started": "2026-12-29T15:16:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 702,
+    "first": "상품 검색이 너무 느려",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "상품 이름에 색인을 추가하고 속도를 재는 중입니다.",
+    "said": "5d051ef7895a63cd",
+    "branch": "feat/search",
+    "worktree": "search",
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+    "provider": "claude",
+    "title": "관리자 화면에 매출 표를 넣어 줘",
+    "project": "shop-admin",
+    "cwd": "~/work/shop/apps/admin",
+    "started": "2026-12-29T15:16:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 701,
+    "first": "관리자 화면에 매출 표를 넣어 줘",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop-admin",
+    "recent": "일별 매출 집계 쿼리를 작성하는 중입니다.",
+    "said": "63fbbb9609251db6",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+    "provider": "omp",
+    "title": "밤새 주문 데이터를 새 서버로 옮겨 줘",
+    "project": "shop",
+    "cwd": "/srv/shop",
+    "started": "2026-12-29T15:15:50.101Z",
+    "updated": "2026-12-29T15:21:50.101Z",
+    "bytes": 713,
+    "first": "밤새 주문 데이터를 새 서버로 옮겨 줘",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "shop",
+    "recent": "주문 48,000건 중 31,200건을 옮겼어요.",
+    "said": "0b78c85e3d495006",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "provider": "claude",
+    "title": "쇼핑몰에 로그인 기능을 만들어 줘",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:33:50.101Z",
+    "updated": "2026-12-29T15:20:50.101Z",
+    "bytes": 3071,
+    "first": "쇼핑몰에 로그인 기능을 만들어 줘",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "구글 로그인을 연결했어요.",
+    "said": "76cae1dd583b5cb0",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+    "provider": "omp",
+    "title": "결제가 가끔 실패해. 원인을 찾아 줘",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:59:50.101Z",
+    "updated": "2026-12-29T15:17:50.101Z",
+    "bytes": 1599,
+    "first": "결제가 가끔 실패해. 원인을 찾아 줘",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "원인을 찾았어요.",
+    "waiting": "결제가 실패하면 어떻게 할까요?",
+    "choice": true,
+    "said": "514a13865c933dba",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl",
+    "provider": "antigravity",
+    "title": "메뉴판을 휴대폰에서도 잘 보이게 해 줘",
+    "project": "cafe-menu",
+    "cwd": "~/work/cafe-menu",
+    "started": "2026-12-29T15:06:50.101Z",
+    "updated": "2026-12-29T15:12:50.101Z",
+    "bytes": 813,
+    "first": "메뉴판을 휴대폰에서도 잘 보이게 해 줘",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "cafe-menu",
+    "recent": "반응형 레이아웃을 적용했어요.",
+    "said": "34b5a03d91c27536",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl",
+    "provider": "omp",
+    "title": "결제 실패를 재현해 줘",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:58:50.101Z",
+    "updated": "2026-12-29T15:04:50.101Z",
+    "bytes": 673,
+    "first": "결제 실패를 재현해 줘",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "응답을 6초로 늦추면 같은 오류가 납니다.",
+    "said": "4bd0358be13e460b",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl",
+    "provider": "omp",
+    "title": "결제 로그를 분석해 줘",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:57:50.101Z",
+    "updated": "2026-12-29T15:03:50.101Z",
+    "bytes": 707,
+    "first": "결제 로그를 분석해 줘",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "결제 로그 1,204건을 확인했어요.",
+    "said": "b8c77dfc9efe71e2",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+    "provider": "omp",
+    "title": "결제 코드를 읽어 줘",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:56:50.101Z",
+    "updated": "2026-12-29T15:02:50.101Z",
+    "bytes": 690,
+    "first": "결제 코드를 읽어 줘",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "payment.ts 의 타임아웃 처리에서 주문 취소가 빠져 있어요.",
+    "said": "a1696114f94df33e",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl",
+    "provider": "claude",
+    "title": "영업시간을 보여 줘",
+    "project": "cafe-menu",
+    "cwd": "~/work/cafe-menu/.worktrees/hours",
+    "started": "2026-12-29T13:42:50.101Z",
+    "updated": "2026-12-29T13:48:50.101Z",
+    "bytes": 720,
+    "first": "영업시간을 보여 줘",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "cafe-menu",
+    "recent": "영업시간을 맨 위에 넣고 쉬는 날에는 휴무라고 보이게 했어요.",
+    "said": "e99a4ebdeaff7cb2",
+    "branch": "feat/hours",
+    "worktree": "hours",
+    "open": false
+   },
+   {
+    "id": "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl",
+    "provider": "opencode",
+    "title": "여행 기록에 사진을 올리고 싶어",
+    "project": "travel-notes",
+    "cwd": "~/personal/2026/travel-notes",
+    "started": "2026-12-29T12:27:50.101Z",
+    "updated": "2026-12-29T12:33:50.101Z",
+    "bytes": 727,
+    "first": "여행 기록에 사진을 올리고 싶어",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "travel-notes",
+    "recent": "사진 올리기를 만들고 5MB보다 크면 자동으로 줄이게 했어요.",
+    "said": "cde75082fae6dbae",
+    "branch": "main",
+    "worktree": null,
+    "open": false
+   },
+   {
+    "id": "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl",
+    "provider": "gemini",
+    "title": "블로그 글을 영어로 번역해 줘",
+    "project": "blog",
+    "cwd": "/srv/sites/blog/.worktrees/en",
+    "started": "2026-12-29T11:17:50.101Z",
+    "updated": "2026-12-29T11:23:50.101Z",
+    "bytes": 673,
+    "first": "블로그 글을 영어로 번역해 줘",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "blog",
+    "recent": "글 18편을 영어로 번역했어요.",
+    "said": "1981ce11074e55ad",
+    "branch": "feat/en",
+    "worktree": "en",
+    "open": false
+   }
+  ],
+  "/api/profiles": [
+   {
+    "id": "default",
+    "name": "기본",
+    "defaultDifficulty": "NORMAL",
+    "domainDifficulties": {},
+    "model": null,
+    "modelScope": null,
+    "autoExplain": false,
+    "codeContext": true,
+    "lightModel": null,
+    "autoBrief": true,
+    "judge": null
+   }
+  ],
+  "/api/glossary?profileId=default": [
+   {
+    "term": "배포",
+    "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요.",
+    "count": 4,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "API",
+    "gloss": "프로그램끼리 부탁을 주고받는 정해진 창구예요.",
+    "count": 3,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "색인",
+    "gloss": "책의 찾아보기처럼 데이터를 빨리 찾게 해 주는 표예요.",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "롤백",
+    "gloss": "바꾸기 전 버전으로 되돌리는 일이에요.",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "콜백 URL",
+    "gloss": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요.",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:21:14.101Z"
+   },
+   {
+    "term": "세션 쿠키",
+    "gloss": "로그인했다는 표시를 브라우저에 잠깐 맡겨 두는 방법이에요.",
+    "count": 1,
+    "lastSeen": "2026-12-29T14:54:14.101Z"
+   }
+  ],
+  "/api/prefetch?profileId=default": {
+   "enabled": false,
+   "used": 0,
+   "queued": 0,
+   "limit": 5
+  },
+  "/api/session-prefs?profileId=default": [],
+  "/api/favorites?profileId=default": [],
+  "/api/folders?profileId=default": {
+   "folders": []
+  },
+  "/api/review/terms?profileId=default": {
+   "terms": [
+    {
+     "key": "배포",
+     "term": "배포",
+     "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요.",
+     "count": 4,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": [
+      {
+       "key": "롤백",
+       "term": "롤백"
+      },
+      {
+       "key": "콜백 url",
+       "term": "콜백 URL"
+      }
+     ]
+    },
+    {
+     "key": "api",
+     "term": "API",
+     "gloss": "프로그램끼리 부탁을 주고받는 정해진 창구예요.",
+     "count": 3,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": []
+    },
+    {
+     "key": "롤백",
+     "term": "롤백",
+     "gloss": "바꾸기 전 버전으로 되돌리는 일이에요.",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": [
+      {
+       "key": "배포",
+       "term": "배포"
+      }
+     ]
+    },
+    {
+     "key": "색인",
+     "term": "색인",
+     "gloss": "책의 찾아보기처럼 데이터를 빨리 찾게 해 주는 표예요.",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": []
+    },
+    {
+     "key": "콜백 url",
+     "term": "콜백 URL",
+     "gloss": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요.",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:21:14.101Z",
+     "related": [
+      {
+       "key": "배포",
+       "term": "배포"
+      },
+      {
+       "key": "세션 쿠키",
+       "term": "세션 쿠키"
+      }
+     ]
+    },
+    {
+     "key": "세션 쿠키",
+     "term": "세션 쿠키",
+     "gloss": "로그인했다는 표시를 브라우저에 잠깐 맡겨 두는 방법이에요.",
+     "count": 1,
+     "lastSeen": "2026-12-29T14:54:14.101Z",
+     "related": [
+      {
+       "key": "콜백 url",
+       "term": "콜백 URL"
+      }
+     ]
+    }
+   ],
+   "pending": 0
+  },
+  "/api/review/topics?profileId=default": {
+   "topics": []
+  },
+  "/api/review/term?key=%EB%B0%B0%ED%8F%AC&profileId=default": {
+   "key": "배포",
+   "term": "배포",
+   "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요.",
+   "count": 4,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [
+    {
+     "key": "롤백",
+     "term": "롤백"
+    },
+    {
+     "key": "콜백 url",
+     "term": "콜백 URL"
+    }
+   ],
+   "senses": [
+    {
+     "name": "배포",
+     "easy": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요.",
+     "heard": "빌드가 통과하면 배포하겠습니다.",
+     "means": "배포하기 전까지 손님은 옛 화면을 봐요.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "블로그 새 버전을 서버에 올리고 있어요.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "ts": "2026-12-29T15:22:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "주문 데이터를 3분의 2쯤 옮겼어요.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:21:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "구글에 우리 쇼핑몰 주소를 알려 주세요.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:10:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "ts": "2026-12-29T15:10:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "장바구니에 더하기, 빼기 버튼이 생겼어요.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+     "headline": "블로그 새 버전을 서버에 올리고 있어요.",
+     "explain": "글과 사진은 그대로 있어요.\n\n문제가 생기면 이전 버전으로 돌아갈 수 있어요.",
+     "raw": "글과 사진은 그대로 있어요.",
+     "keywords": [
+      {
+       "term": "배포",
+       "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+      },
+      {
+       "term": "롤백",
+       "gloss": "바꾸기 전 버전으로 되돌리는 일이에요."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+     "headline": "주문 데이터를 3분의 2쯤 옮겼어요.",
+     "explain": "4만 8천 건 가운데 3만 1천 건을 옮겼고, 40분쯤 남았어요.\n\n원본은 지우지 않고 복사하고 있어요.",
+     "raw": "4만 8천 건 가운데 3만 1천 건을 옮겼고, 40분쯤 남았어요.",
+     "keywords": [
+      {
+       "term": "롤백",
+       "gloss": "바꾸기 전 버전으로 되돌리는 일이에요."
+      },
+      {
+       "term": "배포",
+       "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "구글에 우리 쇼핑몰 주소를 알려 주세요.",
+     "explain": "구글 로그인은 만들어졌어요. 이 주소를 등록해야 실제 사이트에서도 돼요.\n\n1. 구글 콘솔(console.cloud.google.com)을 열어요.\n2. API 및 서비스 > 사용자 인증 정보로 들어가요.\n3. 만들어 둔 로그인 항목을 누르고, 위 주소를 **콜백 URL** 칸에 붙여 넣어요.",
+     "raw": "구글 로그인은 만들어졌어요. 이 주소를 등록해야 실제 사이트에서도 돼요.",
+     "keywords": [
+      {
+       "term": "콜백 URL",
+       "gloss": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요."
+      },
+      {
+       "term": "배포",
+       "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:10:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+     "headline": "장바구니에 더하기, 빼기 버튼이 생겼어요.",
+     "explain": "누르면 합계도 바로 바뀌어요.\n\n아직 실제 사이트에는 올라가지 않았어요.",
+     "raw": "누르면 합계도 바로 바뀌어요.",
+     "keywords": [
+      {
+       "term": "배포",
+       "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=api&profileId=default": {
+   "key": "api",
+   "term": "API",
+   "gloss": "프로그램끼리 부탁을 주고받는 정해진 창구예요.",
+   "count": 3,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [],
+   "senses": [
+    {
+     "name": "API",
+     "easy": "프로그램끼리 부탁을 주고받는 정해진 창구예요.",
+     "heard": "재고 확인 API를 장바구니에 연결했습니다.",
+     "means": "장바구니가 남은 수량을 물어볼 수 있어요.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "수량 버튼은 됐고, 재고를 확인하게 만드는 중이에요.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:06:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+     "ts": "2026-12-29T15:06:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "결제 회사 답이 늦을 때 오류가 났어요.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:03:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+     "ts": "2026-12-29T15:03:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "늦을 때 주문을 취소하지 않는 곳을 찾았어요.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+     "headline": "수량 버튼은 됐고, 재고를 확인하게 만드는 중이에요.",
+     "explain": "두 사람이 마지막 하나를 함께 담는 경우를 처리하고 있어요.\n\n남은 재고보다 많이 담으면 버튼이 눌리지 않게 돼요.",
+     "raw": "두 사람이 마지막 하나를 함께 담는 경우를 처리하고 있어요.",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "프로그램끼리 부탁을 주고받는 정해진 창구예요."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:06:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+     "headline": "결제 회사 답이 늦을 때 오류가 났어요.",
+     "explain": "5초가 넘으면 주문만 남고 결제는 취소됐어요.\n\n도우미 셋이 기록, 코드, 시험을 나눠서 살펴봤어요.",
+     "raw": "5초가 넘으면 주문만 남고 결제는 취소됐어요.",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "프로그램끼리 부탁을 주고받는 정해진 창구예요."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:03:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+     "headline": "늦을 때 주문을 취소하지 않는 곳을 찾았어요.",
+     "explain": "고칠 곳은 한 군데예요.\n\npayment.ts 파일이에요.",
+     "raw": "고칠 곳은 한 군데예요.",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "프로그램끼리 부탁을 주고받는 정해진 창구예요."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=%EB%A1%A4%EB%B0%B1&profileId=default": {
+   "key": "롤백",
+   "term": "롤백",
+   "gloss": "바꾸기 전 버전으로 되돌리는 일이에요.",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [
+    {
+     "key": "배포",
+     "term": "배포"
+    }
+   ],
+   "senses": [
+    {
+     "name": "롤백",
+     "easy": "바꾸기 전 버전으로 되돌리는 일이에요.",
+     "heard": "문제가 생기면 롤백하겠습니다.",
+     "means": "잘못 올려도 되돌릴 수 있어요.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "블로그 새 버전을 서버에 올리고 있어요.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "ts": "2026-12-29T15:22:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "주문 데이터를 3분의 2쯤 옮겼어요.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+     "headline": "블로그 새 버전을 서버에 올리고 있어요.",
+     "explain": "글과 사진은 그대로 있어요.\n\n문제가 생기면 이전 버전으로 돌아갈 수 있어요.",
+     "raw": "글과 사진은 그대로 있어요.",
+     "keywords": [
+      {
+       "term": "배포",
+       "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+      },
+      {
+       "term": "롤백",
+       "gloss": "바꾸기 전 버전으로 되돌리는 일이에요."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+     "headline": "주문 데이터를 3분의 2쯤 옮겼어요.",
+     "explain": "4만 8천 건 가운데 3만 1천 건을 옮겼고, 40분쯤 남았어요.\n\n원본은 지우지 않고 복사하고 있어요.",
+     "raw": "4만 8천 건 가운데 3만 1천 건을 옮겼고, 40분쯤 남았어요.",
+     "keywords": [
+      {
+       "term": "롤백",
+       "gloss": "바꾸기 전 버전으로 되돌리는 일이에요."
+      },
+      {
+       "term": "배포",
+       "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=%EC%83%89%EC%9D%B8&profileId=default": {
+   "key": "색인",
+   "term": "색인",
+   "gloss": "책의 찾아보기처럼 데이터를 빨리 찾게 해 주는 표예요.",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [],
+   "senses": [
+    {
+     "name": "색인",
+     "easy": "책의 찾아보기처럼 데이터를 빨리 찾게 해 주는 표예요.",
+     "heard": "상품 이름 열에 색인을 추가했습니다.",
+     "means": "상품이 많아져도 검색이 느려지지 않아요.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "검색을 빠르게 만들고 속도를 재고 있어요.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+     "sessionId": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "날짜별 매출을 더하는 부분을 만들고 있어요.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+     "headline": "검색을 빠르게 만들고 속도를 재고 있어요.",
+     "explain": "상품이 많아도 빨리 찾게 바꿨어요.\n\n상품 이름에 **색인**을 붙여서 바로 찾아요.",
+     "raw": "상품이 많아도 빨리 찾게 바꿨어요.",
+     "keywords": [
+      {
+       "term": "색인",
+       "gloss": "책의 찾아보기처럼 데이터를 빨리 찾게 해 주는 표예요."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+     "headline": "날짜별 매출을 더하는 부분을 만들고 있어요.",
+     "explain": "표에 들어갈 숫자를 준비하는 단계예요.\n\n환불한 금액은 빼고 계산해요.",
+     "raw": "표에 들어갈 숫자를 준비하는 단계예요.",
+     "keywords": [
+      {
+       "term": "색인",
+       "gloss": "책의 찾아보기처럼 데이터를 빨리 찾게 해 주는 표예요."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=%EC%BD%9C%EB%B0%B1+url&profileId=default": {
+   "key": "콜백 url",
+   "term": "콜백 URL",
+   "gloss": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요.",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:21:14.101Z",
+   "related": [
+    {
+     "key": "배포",
+     "term": "배포"
+    },
+    {
+     "key": "세션 쿠키",
+     "term": "세션 쿠키"
+    }
+   ],
+   "senses": [
+    {
+     "name": "콜백 URL",
+     "easy": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요.",
+     "heard": "구글 콘솔에 콜백 URL을 등록해야 합니다.",
+     "means": "틀리면 구글 로그인을 마친 뒤 우리 사이트로 돌아오지 못해요.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:21:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "구글에 우리 쇼핑몰 주소를 알려 주세요.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T14:54:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "로그인 화면이 생겼어요.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "구글에 우리 쇼핑몰 주소를 알려 주세요.",
+     "explain": "구글 로그인은 만들어졌어요. 이 주소를 등록해야 실제 사이트에서도 돼요.\n\n1. 구글 콘솔(console.cloud.google.com)을 열어요.\n2. API 및 서비스 > 사용자 인증 정보로 들어가요.\n3. 만들어 둔 로그인 항목을 누르고, 위 주소를 **콜백 URL** 칸에 붙여 넣어요.",
+     "raw": "구글 로그인은 만들어졌어요. 이 주소를 등록해야 실제 사이트에서도 돼요.",
+     "keywords": [
+      {
+       "term": "콜백 URL",
+       "gloss": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요."
+      },
+      {
+       "term": "배포",
+       "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+      }
+     ]
+    },
+    "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "로그인 화면이 생겼어요.",
+     "explain": "한 번 로그인하면 브라우저를 닫아도 유지돼요.\n\n로그인하면 서버가 브라우저에 **세션 쿠키**를 맡겨 둬요. 다음에 올 때 그 표시를 보고 누구인지 알아봐요.",
+     "raw": "한 번 로그인하면 브라우저를 닫아도 유지돼요.",
+     "keywords": [
+      {
+       "term": "세션 쿠키",
+       "gloss": "로그인했다는 표시를 브라우저에 잠깐 맡겨 두는 방법이에요."
+      },
+      {
+       "term": "콜백 URL",
+       "gloss": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=%EC%84%B8%EC%85%98+%EC%BF%A0%ED%82%A4&profileId=default": {
+   "key": "세션 쿠키",
+   "term": "세션 쿠키",
+   "gloss": "로그인했다는 표시를 브라우저에 잠깐 맡겨 두는 방법이에요.",
+   "count": 1,
+   "lastSeen": "2026-12-29T14:54:14.101Z",
+   "related": [
+    {
+     "key": "콜백 url",
+     "term": "콜백 URL"
+    }
+   ],
+   "senses": [
+    {
+     "name": "세션 쿠키",
+     "easy": "로그인했다는 표시를 브라우저에 잠깐 맡겨 두는 방법이에요.",
+     "heard": "세션 쿠키로 로그인 상태를 유지합니다.",
+     "means": "손님이 올 때마다 다시 로그인하지 않아도 돼요.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T14:54:14.101Z",
+     "auto": false,
+     "question": "이게 무슨 말이야?",
+     "headline": "로그인 화면이 생겼어요.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "로그인 화면이 생겼어요.",
+     "explain": "한 번 로그인하면 브라우저를 닫아도 유지돼요.\n\n로그인하면 서버가 브라우저에 **세션 쿠키**를 맡겨 둬요. 다음에 올 때 그 표시를 보고 누구인지 알아봐요.",
+     "raw": "한 번 로그인하면 브라우저를 닫아도 유지돼요.",
+     "keywords": [
+      {
+       "term": "세션 쿠키",
+       "gloss": "로그인했다는 표시를 브라우저에 잠깐 맡겨 두는 방법이에요."
+      },
+      {
+       "term": "콜백 URL",
+       "gloss": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요."
+      }
+     ]
+    }
+   }
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000001.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "ts": "2026-12-29T14:54:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "로그인 화면을 만들고 세션 쿠키로 로그인 상태를 유지하도록 바꿨어요.",
+     "text": "로그인 화면을 만들고 세션 쿠키로 로그인 상태를 유지하도록 바꿨어요. 비밀번호는 bcrypt 로 해시해서 저장합니다. 테스트 12개가 모두 통과했습니다."
+    },
+    "answer": {
+     "headline": "로그인 화면이 생겼어요.",
+     "explain": "한 번 로그인하면 브라우저를 닫아도 유지돼요.\n\n로그인하면 서버가 브라우저에 **세션 쿠키**를 맡겨 둬요. 다음에 올 때 그 표시를 보고 누구인지 알아봐요.",
+     "raw": "한 번 로그인하면 브라우저를 닫아도 유지돼요."
+    },
+    "keywords": [
+     {
+      "term": "세션 쿠키",
+      "gloss": "로그인했다는 표시를 브라우저에 잠깐 맡겨 두는 방법이에요."
+     },
+     {
+      "term": "콜백 URL",
+      "gloss": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "934c7a81264b5fab"
+   },
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "ts": "2026-12-29T15:21:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "구글 로그인을 연결했어요.",
+     "text": "구글 로그인을 연결했어요. 로컬에서는 되지만 배포 주소는 구글 콘솔에 콜백 URL을 등록해야 동작합니다.\n\n등록할 주소: https://shop.example.com/api/auth/callback"
+    },
+    "answer": {
+     "headline": "구글에 우리 쇼핑몰 주소를 알려 주세요.",
+     "explain": "구글 로그인은 만들어졌어요. 이 주소를 등록해야 실제 사이트에서도 돼요.\n\n1. 구글 콘솔(console.cloud.google.com)을 열어요.\n2. API 및 서비스 > 사용자 인증 정보로 들어가요.\n3. 만들어 둔 로그인 항목을 누르고, 위 주소를 **콜백 URL** 칸에 붙여 넣어요.",
+     "raw": "구글 로그인은 만들어졌어요. 이 주소를 등록해야 실제 사이트에서도 돼요."
+    },
+    "keywords": [
+     {
+      "term": "콜백 URL",
+      "gloss": "로그인을 마친 사람을 다시 우리 사이트로 데려다 놓는 주소예요."
+     },
+     {
+      "term": "배포",
+      "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "b8a1886be3f7894a"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000001.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000002.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "ts": "2026-12-29T15:10:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "수량 변경 버튼을 추가했어요.",
+     "text": "수량 변경 버튼을 추가했어요. 더하기와 빼기로 바꿀 수 있습니다."
+    },
+    "answer": {
+     "headline": "장바구니에 더하기, 빼기 버튼이 생겼어요.",
+     "explain": "누르면 합계도 바로 바뀌어요.\n\n아직 실제 사이트에는 올라가지 않았어요.",
+     "raw": "누르면 합계도 바로 바뀌어요."
+    },
+    "keywords": [
+     {
+      "term": "배포",
+      "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "9495f6486e7cd19a"
+   },
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "재고 확인 API를 장바구니에 연결하는 중입니다.",
+     "text": "재고 확인 API를 장바구니에 연결하는 중입니다. 수량 버튼은 끝났고 동시 주문 처리가 남았습니다."
+    },
+    "answer": {
+     "headline": "수량 버튼은 됐고, 재고를 확인하게 만드는 중이에요.",
+     "explain": "두 사람이 마지막 하나를 함께 담는 경우를 처리하고 있어요.\n\n남은 재고보다 많이 담으면 버튼이 눌리지 않게 돼요.",
+     "raw": "두 사람이 마지막 하나를 함께 담는 경우를 처리하고 있어요."
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "프로그램끼리 부탁을 주고받는 정해진 창구예요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "e28cddbe4b44dee8"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000002.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000003.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "상품 이름에 색인을 추가하고 속도를 재는 중입니다.",
+     "text": "상품 이름에 색인을 추가하고 속도를 재는 중입니다."
+    },
+    "answer": {
+     "headline": "검색을 빠르게 만들고 속도를 재고 있어요.",
+     "explain": "상품이 많아도 빨리 찾게 바꿨어요.\n\n상품 이름에 **색인**을 붙여서 바로 찾아요.",
+     "raw": "상품이 많아도 빨리 찾게 바꿨어요."
+    },
+    "keywords": [
+     {
+      "term": "색인",
+      "gloss": "책의 찾아보기처럼 데이터를 빨리 찾게 해 주는 표예요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "b08bc15459cde078"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000003.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000004.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+    "ts": "2026-12-29T15:06:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "원인을 찾았어요.",
+     "text": "원인을 찾았어요. 결제사 응답이 5초를 넘으면 주문만 남고 결제가 취소됩니다."
+    },
+    "answer": {
+     "headline": "결제 회사 답이 늦을 때 오류가 났어요.",
+     "explain": "5초가 넘으면 주문만 남고 결제는 취소됐어요.\n\n도우미 셋이 기록, 코드, 시험을 나눠서 살펴봤어요.",
+     "raw": "5초가 넘으면 주문만 남고 결제는 취소됐어요."
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "프로그램끼리 부탁을 주고받는 정해진 창구예요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "5b4dbadc897c7443"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000004.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000005.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl",
+    "ts": "2026-12-29T15:04:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "결제 로그 1,204건을 확인했어요.",
+     "text": "결제 로그 1,204건을 확인했어요. 실패 37건이 모두 응답 지연입니다."
+    },
+    "answer": {
+     "headline": "결제 기록 1,204건을 봤어요.",
+     "explain": "실패한 37건이 모두 답이 늦은 경우였어요.\n\n다른 원인은 보이지 않았어요.",
+     "raw": "실패한 37건이 모두 답이 늦은 경우였어요."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "0a4da4292193e5bd"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000005.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000006.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+    "ts": "2026-12-29T15:03:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "payment.",
+     "text": "payment.ts 의 타임아웃 처리에서 주문 취소가 빠져 있어요."
+    },
+    "answer": {
+     "headline": "늦을 때 주문을 취소하지 않는 곳을 찾았어요.",
+     "explain": "고칠 곳은 한 군데예요.\n\npayment.ts 파일이에요.",
+     "raw": "고칠 곳은 한 군데예요."
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "프로그램끼리 부탁을 주고받는 정해진 창구예요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "9beafaf742464420"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000006.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000007.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl",
+    "ts": "2026-12-29T15:05:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "응답을 6초로 늦추면 같은 오류가 납니다.",
+     "text": "응답을 6초로 늦추면 같은 오류가 납니다."
+    },
+    "answer": {
+     "headline": "같은 오류를 다시 만들었어요.",
+     "explain": "답을 일부러 늦추면 똑같이 실패해요.\n\n고친 뒤 이 방법으로 다시 확인할 수 있어요.",
+     "raw": "답을 일부러 늦추면 똑같이 실패해요."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "fd6d59d181e50639"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000007.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000008.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+    "ts": "2026-12-29T15:22:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "주문 48,000건 중 31,200건을 옮겼어요.",
+     "text": "주문 48,000건 중 31,200건을 옮겼어요. 약 40분 남았습니다."
+    },
+    "answer": {
+     "headline": "주문 데이터를 3분의 2쯤 옮겼어요.",
+     "explain": "4만 8천 건 가운데 3만 1천 건을 옮겼고, 40분쯤 남았어요.\n\n원본은 지우지 않고 복사하고 있어요.",
+     "raw": "4만 8천 건 가운데 3만 1천 건을 옮겼고, 40분쯤 남았어요."
+    },
+    "keywords": [
+     {
+      "term": "롤백",
+      "gloss": "바꾸기 전 버전으로 되돌리는 일이에요."
+     },
+     {
+      "term": "배포",
+      "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "4c6910972a05d787"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000008.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop-admin%2Fa1111111-0000-4000-8000-000000000009.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "일별 매출 집계 쿼리를 작성하는 중입니다.",
+     "text": "일별 매출 집계 쿼리를 작성하는 중입니다."
+    },
+    "answer": {
+     "headline": "날짜별 매출을 더하는 부분을 만들고 있어요.",
+     "explain": "표에 들어갈 숫자를 준비하는 단계예요.\n\n환불한 금액은 빼고 계산해요.",
+     "raw": "표에 들어갈 숫자를 준비하는 단계예요."
+    },
+    "keywords": [
+     {
+      "term": "색인",
+      "gloss": "책의 찾아보기처럼 데이터를 빨리 찾게 해 주는 표예요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "d8b0407fd10808d3"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop-admin%2Fa1111111-0000-4000-8000-000000000009.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000010.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl",
+    "ts": "2026-12-29T15:13:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "반응형 레이아웃을 적용했어요.",
+     "text": "반응형 레이아웃을 적용했어요. 메뉴 사진 3장의 원본이 없어 임시 이미지로 넣었습니다. public/menu 에 원본을 넣어 주세요."
+    },
+    "answer": {
+     "headline": "메뉴 사진 3장을 넣어 주세요.",
+     "explain": "휴대폰 화면은 됐는데, 사진 원본이 없어서 임시 그림이 들어가 있어요.\n\n1. 메뉴 사진 3장을 준비해요.\n2. 프로젝트의 위 폴더에 넣어요.\n3. AI에게 \"사진 넣었어\"라고 말해요.",
+     "raw": "휴대폰 화면은 됐는데, 사진 원본이 없어서 임시 그림이 들어가 있어요."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "4b109be5ed61615b"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000010.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000011.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl",
+    "ts": "2026-12-29T13:49:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "영업시간을 맨 위에 넣고 쉬는 날에는 휴무라고 보이게 했어요.",
+     "text": "영업시간을 맨 위에 넣고 쉬는 날에는 휴무라고 보이게 했어요."
+    },
+    "answer": {
+     "headline": "영업시간이 맨 위에 보여요.",
+     "explain": "쉬는 날에는 휴무라고 나와요.\n\n요일마다 시간을 따로 정할 수 있어요.",
+     "raw": "쉬는 날에는 휴무라고 나와요."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "6986f2b69a895011"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000011.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-travel-notes%2Fa1111111-0000-4000-8000-000000000012.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl",
+    "ts": "2026-12-29T12:34:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "사진 올리기를 만들고 5MB보다 크면 자동으로 줄이게 했어요.",
+     "text": "사진 올리기를 만들고 5MB보다 크면 자동으로 줄이게 했어요."
+    },
+    "answer": {
+     "headline": "여행 기록에 사진을 올릴 수 있어요.",
+     "explain": "너무 큰 사진은 자동으로 줄여 줘요.\n\n5MB가 넘으면 크기만 줄여요.",
+     "raw": "너무 큰 사진은 자동으로 줄여 줘요."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "46596d4110235b06"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-travel-notes%2Fa1111111-0000-4000-8000-000000000012.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000013.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "빌드를 마치고 서버에 올리는 중입니다.",
+     "text": "빌드를 마치고 서버에 올리는 중입니다."
+    },
+    "answer": {
+     "headline": "블로그 새 버전을 서버에 올리고 있어요.",
+     "explain": "글과 사진은 그대로 있어요.\n\n문제가 생기면 이전 버전으로 돌아갈 수 있어요.",
+     "raw": "글과 사진은 그대로 있어요."
+    },
+    "keywords": [
+     {
+      "term": "배포",
+      "gloss": "만든 것을 다른 사람도 볼 수 있게 진짜 사이트에 올리는 일이에요."
+     },
+     {
+      "term": "롤백",
+      "gloss": "바꾸기 전 버전으로 되돌리는 일이에요."
+     }
+    ],
+    "profileId": "default",
+    "thread": "02d3d14e9a5b3003"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000013.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000014.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl",
+    "ts": "2026-12-29T11:24:14.101Z",
+    "question": "이게 무슨 말이야?",
+    "focus": {
+     "label": "글 18편을 영어로 번역했어요.",
+     "text": "글 18편을 영어로 번역했어요."
+    },
+    "answer": {
+     "headline": "블로그 글 18편을 영어로 옮겼어요.",
+     "explain": "제목과 사진 설명도 함께 바꿨어요.\n\n아직 공개하지는 않았어요.",
+     "raw": "제목과 사진 설명도 함께 바꿨어요."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "906acf4ded2c5f26"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000014.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  }
+ },
+ "live": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "진행 계획을 세웠어요. 회원 테이블을 만들고, 로그인 화면과 API를 붙이고, 구글 로그인을 연결합니다.",
+    "ts": "2026-12-29T14:39:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "진행 계획을 세웠어요. 회원 테이블을 만들고, 로그인 화면과 API를 붙이고, 구글 로그인을 연결합니다.",
+     "text": "진행 계획을 세웠어요. 회원 테이블을 만들고, 로그인 화면과 API를 붙이고, 구글 로그인을 연결합니다."
+    },
+    "thread": "6dd682fd9ba97483",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "alert",
+    "sub": "delete",
+    "text": "rm -rf src/legacy-auth",
+    "ts": "2026-12-29T14:47:50.101Z",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "rm -rf src/legacy-auth",
+     "text": "rm -rf src/legacy-auth\n2026-12-29T14:47:50.101Z"
+    },
+    "thread": "962015b83582870c",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "로그인 화면을 만들고 세션 쿠키로 로그인 상태를 유지하도록 바꿨어요. 비밀번호는 bcrypt 로 해시해서 저장합니다. 테스트 12개가 모두 통과했습니다.",
+    "ts": "2026-12-29T14:53:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "로그인 화면을 만들고 세션 쿠키로 로그인 상태를 유지하도록 바꿨어요. 비밀번호는 bcrypt 로 해시해서 저장합니다. 테스트 12개가 모두 통과했습니다.",
+     "text": "로그인 화면을 만들고 세션 쿠키로 로그인 상태를 유지하도록 바꿨어요. 비밀번호는 bcrypt 로 해시해서 저장합니다. 테스트 12개가 모두 통과했습니다."
+    },
+    "thread": "934c7a81264b5fab",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "구글 로그인을 연결했어요. 로컬에서는 되지만 배포 주소는 구글 콘솔에 콜백 URL을 등록해야 동작합니다.\n\n등록할 주소: https://shop.example.com/api/auth/callback",
+    "ts": "2026-12-29T15:20:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "구글 로그인을 연결했어요. 로컬에서는 되지만 배포 주소는 구글 콘솔에 콜백 URL을 등록해야 동작합니다.",
+     "text": "구글 로그인을 연결했어요. 로컬에서는 되지만 배포 주소는 구글 콘솔에 콜백 URL을 등록해야 동작합니다.\n\n등록할 주소: https://shop.example.com/api/auth/callback"
+    },
+    "thread": "b8a1886be3f7894a",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:23:50.397Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "수량 변경 버튼을 추가했어요. 더하기와 빼기로 바꿀 수 있습니다.",
+    "ts": "2026-12-29T15:09:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:51.920Z",
+    "focus": {
+     "label": "수량 변경 버튼을 추가했어요. 더하기와 빼기로 바꿀 수 있습니다.",
+     "text": "수량 변경 버튼을 추가했어요. 더하기와 빼기로 바꿀 수 있습니다."
+    },
+    "thread": "9495f6486e7cd19a",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "재고 확인 API를 장바구니에 연결하는 중입니다. 수량 버튼은 끝났고 동시 주문 처리가 남았습니다.",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:51.920Z",
+    "focus": {
+     "label": "재고 확인 API를 장바구니에 연결하는 중입니다. 수량 버튼은 끝났고 동시 주문 처리가 남았습니다.",
+     "text": "재고 확인 API를 장바구니에 연결하는 중입니다. 수량 버튼은 끝났고 동시 주문 처리가 남았습니다."
+    },
+    "thread": "e28cddbe4b44dee8",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:23:51.920Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "상품 이름에 색인을 추가하고 속도를 재는 중입니다.",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:53.427Z",
+    "focus": {
+     "label": "상품 이름에 색인을 추가하고 속도를 재는 중입니다.",
+     "text": "상품 이름에 색인을 추가하고 속도를 재는 중입니다."
+    },
+    "thread": "b08bc15459cde078",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:23:53.427Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "원인을 찾았어요. 결제사 응답이 5초를 넘으면 주문만 남고 결제가 취소됩니다.",
+    "ts": "2026-12-29T15:05:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:54.946Z",
+    "focus": {
+     "label": "원인을 찾았어요. 결제사 응답이 5초를 넘으면 주문만 남고 결제가 취소됩니다.",
+     "text": "원인을 찾았어요. 결제사 응답이 5초를 넘으면 주문만 남고 결제가 취소됩니다."
+    },
+    "thread": "5b4dbadc897c7443",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "question",
+    "text": "결제가 실패하면 어떻게 할까요?",
+    "options": [
+     {
+      "label": "세 번까지 다시 시도",
+      "description": ""
+     },
+     {
+      "label": "바로 실패로 알리기",
+      "description": ""
+     }
+    ],
+    "ts": "2026-12-29T15:17:50.101Z",
+    "sub": "question",
+    "past": true,
+    "at": "2026-12-29T15:23:54.946Z",
+    "focus": {
+     "label": "결제가 실패하면 어떻게 할까요?",
+     "text": "결제가 실패하면 어떻게 할까요?\n\n선택지:\n세 번까지 다시 시도\n바로 실패로 알리기"
+    },
+    "thread": "748c68fa6c8c1b6f",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:23:54.946Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "결제 로그 1,204건을 확인했어요. 실패 37건이 모두 응답 지연입니다.",
+    "ts": "2026-12-29T15:03:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:56.463Z",
+    "focus": {
+     "label": "결제 로그 1,204건을 확인했어요. 실패 37건이 모두 응답 지연입니다.",
+     "text": "결제 로그 1,204건을 확인했어요. 실패 37건이 모두 응답 지연입니다."
+    },
+    "thread": "0a4da4292193e5bd",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:23:56.463Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "payment.ts 의 타임아웃 처리에서 주문 취소가 빠져 있어요.",
+    "ts": "2026-12-29T15:02:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:57.973Z",
+    "focus": {
+     "label": "payment.ts 의 타임아웃 처리에서 주문 취소가 빠져 있어요.",
+     "text": "payment.ts 의 타임아웃 처리에서 주문 취소가 빠져 있어요."
+    },
+    "thread": "9beafaf742464420",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:23:57.973Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "응답을 6초로 늦추면 같은 오류가 납니다.",
+    "ts": "2026-12-29T15:04:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:59.499Z",
+    "focus": {
+     "label": "응답을 6초로 늦추면 같은 오류가 납니다.",
+     "text": "응답을 6초로 늦추면 같은 오류가 납니다."
+    },
+    "thread": "fd6d59d181e50639",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:23:59.499Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "주문 48,000건 중 31,200건을 옮겼어요. 약 40분 남았습니다.",
+    "ts": "2026-12-29T15:21:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:01.023Z",
+    "focus": {
+     "label": "주문 48,000건 중 31,200건을 옮겼어요. 약 40분 남았습니다.",
+     "text": "주문 48,000건 중 31,200건을 옮겼어요. 약 40분 남았습니다."
+    },
+    "thread": "4c6910972a05d787",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:24:01.023Z"
+   }
+  ],
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "일별 매출 집계 쿼리를 작성하는 중입니다.",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:02.543Z",
+    "focus": {
+     "label": "일별 매출 집계 쿼리를 작성하는 중입니다.",
+     "text": "일별 매출 집계 쿼리를 작성하는 중입니다."
+    },
+    "thread": "d8b0407fd10808d3",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:24:02.543Z"
+   }
+  ],
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "반응형 레이아웃을 적용했어요. 메뉴 사진 3장의 원본이 없어 임시 이미지로 넣었습니다. public/menu 에 원본을 넣어 주세요.",
+    "ts": "2026-12-29T15:12:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:04.074Z",
+    "focus": {
+     "label": "반응형 레이아웃을 적용했어요. 메뉴 사진 3장의 원본이 없어 임시 이미지로 넣었습니다. public/menu 에 원본을 넣어 주세요.",
+     "text": "반응형 레이아웃을 적용했어요. 메뉴 사진 3장의 원본이 없어 임시 이미지로 넣었습니다. public/menu 에 원본을 넣어 주세요."
+    },
+    "thread": "4b109be5ed61615b",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:24:04.074Z"
+   }
+  ],
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "영업시간을 맨 위에 넣고 쉬는 날에는 휴무라고 보이게 했어요.",
+    "ts": "2026-12-29T13:48:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:05.603Z",
+    "focus": {
+     "label": "영업시간을 맨 위에 넣고 쉬는 날에는 휴무라고 보이게 했어요.",
+     "text": "영업시간을 맨 위에 넣고 쉬는 날에는 휴무라고 보이게 했어요."
+    },
+    "thread": "6986f2b69a895011",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:24:05.603Z"
+   }
+  ],
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "사진 올리기를 만들고 5MB보다 크면 자동으로 줄이게 했어요.",
+    "ts": "2026-12-29T12:33:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:07.129Z",
+    "focus": {
+     "label": "사진 올리기를 만들고 5MB보다 크면 자동으로 줄이게 했어요.",
+     "text": "사진 올리기를 만들고 5MB보다 크면 자동으로 줄이게 했어요."
+    },
+    "thread": "46596d4110235b06",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:24:07.129Z"
+   }
+  ],
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "빌드를 마치고 서버에 올리는 중입니다.",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:08.660Z",
+    "focus": {
+     "label": "빌드를 마치고 서버에 올리는 중입니다.",
+     "text": "빌드를 마치고 서버에 올리는 중입니다."
+    },
+    "thread": "02d3d14e9a5b3003",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:24:08.660Z"
+   }
+  ],
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "글 18편을 영어로 번역했어요.",
+    "ts": "2026-12-29T11:23:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:10.187Z",
+    "focus": {
+     "label": "글 18편을 영어로 번역했어요.",
+     "text": "글 18편을 영어로 번역했어요."
+    },
+    "thread": "906acf4ded2c5f26",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "이 세션을 지켜보고 있어요",
+    "at": "2026-12-29T15:24:10.187Z"
+   }
+  ]
+ },
+ "briefs": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+   "headline": "구글 로그인은 만들어졌어요.",
+   "todo": "구글에 우리 쇼핑몰 주소를 알려 주세요.",
+   "kind": "check"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+   "headline": "수량 버튼은 됐고, 재고를 확인하게 만드는 중이에요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+   "headline": "검색을 빠르게 만들고 속도를 재고 있어요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+   "headline": "결제가 실패하면 어떻게 할지 정해 주세요.",
+   "todo": "",
+   "kind": "choose"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": {
+   "headline": "결제 기록 1,204건을 봤어요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+   "headline": "늦을 때 주문을 취소하지 않는 곳을 찾았어요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": {
+   "headline": "같은 오류를 다시 만들었어요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+   "headline": "주문 데이터를 3분의 2쯤 옮겼어요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+   "headline": "날짜별 매출을 더하는 부분을 만들고 있어요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": {
+   "headline": "휴대폰 화면은 됐는데, 사진 원본이 없어서 임시 그림이 들어가 있어요.",
+   "todo": "메뉴 사진 3장을 넣어 주세요.",
+   "kind": "type"
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": {
+   "headline": "영업시간이 맨 위에 보여요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": {
+   "headline": "여행 기록에 사진을 올릴 수 있어요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+   "headline": "블로그 새 버전을 서버에 올리고 있어요.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": {
+   "headline": "블로그 글 18편을 영어로 옮겼어요.",
+   "todo": "",
+   "kind": "none"
+  }
+ },
+ "replies": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+   "b8a1886be3f7894a": {
+    "headline": "구글에 우리 쇼핑몰 주소를 알려 주세요.",
+    "explain": "구글 로그인은 만들어졌어요. 이 주소를 등록해야 실제 사이트에서도 돼요.\n\n1. 구글 콘솔(console.cloud.google.com)을 열어요.\n2. API 및 서비스 > 사용자 인증 정보로 들어가요.\n3. 만들어 둔 로그인 항목을 누르고, 위 주소를 **콜백 URL** 칸에 붙여 넣어요."
+   },
+   "934c7a81264b5fab": {
+    "headline": "로그인 화면이 생겼어요.",
+    "explain": "한 번 로그인하면 브라우저를 닫아도 유지돼요.\n\n로그인하면 서버가 브라우저에 **세션 쿠키**를 맡겨 둬요. 다음에 올 때 그 표시를 보고 누구인지 알아봐요."
+   },
+   "962015b83582870c": {
+    "headline": "안 쓰는 옛 로그인 폴더를 지웠어요.",
+    "explain": "되돌리기 어려운 삭제예요. 필요한 파일이 있었다면 지금 물어보세요.\n\n새 로그인을 만들면서 필요 없어진 폴더예요."
+   },
+   "6dd682fd9ba97483": {
+    "headline": "로그인 기능을 네 단계로 만들 거예요.",
+    "explain": "회원 정보를 담을 표, 로그인 화면, 구글 로그인, 확인 순서예요.\n\n지금은 세 번째 단계까지 끝났어요."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+   "e28cddbe4b44dee8": {
+    "headline": "수량 버튼은 됐고, 재고를 확인하게 만드는 중이에요.",
+    "explain": "두 사람이 마지막 하나를 함께 담는 경우를 처리하고 있어요.\n\n남은 재고보다 많이 담으면 버튼이 눌리지 않게 돼요."
+   },
+   "9495f6486e7cd19a": {
+    "headline": "장바구니에 더하기, 빼기 버튼이 생겼어요.",
+    "explain": "누르면 합계도 바로 바뀌어요.\n\n아직 실제 사이트에는 올라가지 않았어요."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+   "b08bc15459cde078": {
+    "headline": "검색을 빠르게 만들고 속도를 재고 있어요.",
+    "explain": "상품이 많아도 빨리 찾게 바꿨어요.\n\n상품 이름에 **색인**을 붙여서 바로 찾아요."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+   "748c68fa6c8c1b6f": {
+    "headline": "결제가 실패하면 어떻게 할지 정해 주세요.",
+    "explain": "다시 시도할지, 바로 알릴지 고르면 이어서 고쳐요.\n\n다시 시도하면 손님이 편하지만, 기다리는 시간이 조금 늘어요."
+   },
+   "5b4dbadc897c7443": {
+    "headline": "결제 회사 답이 늦을 때 오류가 났어요.",
+    "explain": "5초가 넘으면 주문만 남고 결제는 취소됐어요.\n\n도우미 셋이 기록, 코드, 시험을 나눠서 살펴봤어요."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": {
+   "0a4da4292193e5bd": {
+    "headline": "결제 기록 1,204건을 봤어요.",
+    "explain": "실패한 37건이 모두 답이 늦은 경우였어요.\n\n다른 원인은 보이지 않았어요."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+   "9beafaf742464420": {
+    "headline": "늦을 때 주문을 취소하지 않는 곳을 찾았어요.",
+    "explain": "고칠 곳은 한 군데예요.\n\npayment.ts 파일이에요."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": {
+   "fd6d59d181e50639": {
+    "headline": "같은 오류를 다시 만들었어요.",
+    "explain": "답을 일부러 늦추면 똑같이 실패해요.\n\n고친 뒤 이 방법으로 다시 확인할 수 있어요."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+   "4c6910972a05d787": {
+    "headline": "주문 데이터를 3분의 2쯤 옮겼어요.",
+    "explain": "4만 8천 건 가운데 3만 1천 건을 옮겼고, 40분쯤 남았어요.\n\n원본은 지우지 않고 복사하고 있어요."
+   }
+  },
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+   "d8b0407fd10808d3": {
+    "headline": "날짜별 매출을 더하는 부분을 만들고 있어요.",
+    "explain": "표에 들어갈 숫자를 준비하는 단계예요.\n\n환불한 금액은 빼고 계산해요."
+   }
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": {
+   "4b109be5ed61615b": {
+    "headline": "메뉴 사진 3장을 넣어 주세요.",
+    "explain": "휴대폰 화면은 됐는데, 사진 원본이 없어서 임시 그림이 들어가 있어요.\n\n1. 메뉴 사진 3장을 준비해요.\n2. 프로젝트의 위 폴더에 넣어요.\n3. AI에게 \"사진 넣었어\"라고 말해요."
+   }
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": {
+   "6986f2b69a895011": {
+    "headline": "영업시간이 맨 위에 보여요.",
+    "explain": "쉬는 날에는 휴무라고 나와요.\n\n요일마다 시간을 따로 정할 수 있어요."
+   }
+  },
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": {
+   "46596d4110235b06": {
+    "headline": "여행 기록에 사진을 올릴 수 있어요.",
+    "explain": "너무 큰 사진은 자동으로 줄여 줘요.\n\n5MB가 넘으면 크기만 줄여요."
+   }
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+   "02d3d14e9a5b3003": {
+    "headline": "블로그 새 버전을 서버에 올리고 있어요.",
+    "explain": "글과 사진은 그대로 있어요.\n\n문제가 생기면 이전 버전으로 돌아갈 수 있어요."
+   }
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": {
+   "906acf4ded2c5f26": {
+    "headline": "블로그 글 18편을 영어로 옮겼어요.",
+    "explain": "제목과 사진 설명도 함께 바꿨어요.\n\n아직 공개하지는 않았어요."
+   }
+  }
+ }
+}

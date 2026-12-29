@@ -1,0 +1,21 @@
+/* 체험 페이지의 맨 위 띠와, 체험판에서 쓸 수 없는 설정 숨기기(ADR 0171). 색과 글꼴은 앱의 토큰을 쓴다. */
+:root { --demo-h:44px }
+html body { margin-top:var(--demo-h); height:calc(100vh - var(--demo-h)); height:calc(100dvh - var(--demo-h)) }
+#demoBar { position:fixed; z-index:30; inset:0 0 auto; box-sizing:border-box; height:var(--demo-h); padding:0 12px 0 16px; display:flex; align-items:center; gap:10px; background:var(--panel); color:var(--ink); border-bottom:1px solid var(--line); font-size:13px }
+#demoBar .demo-badge { flex:none; padding:2px 10px; border-radius:999px; background:var(--cat-question); color:var(--cq-ink); font-weight:600 }
+#demoBar .demo-note { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink-soft) }
+#demoBar .short { display:none }
+#demoBar select, #demoBar a { flex:none; box-sizing:border-box; height:28px; border:0; border-radius:999px; font:inherit; font-weight:600; cursor:pointer }
+#demoBar select { width:auto; min-width:0; padding:0 28px 0 12px; background-color:var(--btn-face); color:var(--ink) }
+#demoBar a { padding:0 14px; display:inline-flex; align-items:center; background:var(--accent); color:var(--on-accent); text-decoration:none }
+#demoBar :is(select, a):focus-visible { outline:2px solid var(--accent-ink); outline-offset:2px }
+/* 드로어도 띠 아래에서 시작한다. */
+@media (min-width:761px) { html body { --sheet-top:calc(var(--demo-h) + var(--step)) } }
+@media (max-width:760px) {
+  html body { height:calc(var(--mobile-height, 100dvh) - var(--demo-h)) }
+  #demoBar { padding:0 10px; gap:8px }
+}
+@media (max-width:480px) { #demoBar .demo-note { display:none } #demoBar .short { display:block } }
+@media (max-width:360px) { #demoBar .short { visibility:hidden } }
+/* 이 컴퓨터, 모델, 설치된 서버가 있어야 하는 설정과, 새 탭으로 여는 기록 원문 */
+[data-pc-only], #tabLink, #tabDocent, .set-sec:has(#updateBtn), .session-pop > a { display:none !important }

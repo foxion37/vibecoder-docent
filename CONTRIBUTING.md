@@ -66,6 +66,7 @@ These are the same commands that CI (`.github/workflows/ci.yml`) runs.
 cargo test --workspace --no-fail-fast               # macOS, Windows, Linux
 npm run build && git diff --exit-code -- app/assets # whether the UI bundle matches what was committed
 npm run build:pages
+npm run build:demo
 node --test tests/*.test.mjs app/*.test.mjs
 cd relay && bun test core.test.ts
 ```

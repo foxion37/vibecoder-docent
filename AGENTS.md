@@ -19,6 +19,7 @@
 
 - 코어 프롬프트는 `prompt/docent.md` 하나이고, 호스트, 도구, 경로 이름을 쓰지 않는다. 표식 자리표시(`{{DETAIL_HEAD}}` 등)를 언어 값으로 채운 뒤 `prompt/lang/<ko|en|zh-CN|ja|es>.md`(말투와 출력 언어만)를 잇는다. 코어를 고치면 `crates/docent-server/tests/data/docent-ko-baseline.md` 도 같이 고친다.
 - 어댑터(`adapters/<host>/`)는 프론트매터와 설치 방법만. 프롬프트 본문을 복사하지 않는다.
+- 체험 페이지(`demo/`, ADR 0171)는 앱 화면에 지어낸 기록을 끼운 정적 페이지다. 앱 코드에 체험판 분기를 넣지 않는다. 서버 응답 모양이 바뀌면 `node scripts/record-demo.mjs` 로 데이터를 다시 받는다.
 - 런타임 코드는 `bin/`(CLI), `app/`(서버·웹·터미널·데스크톱), `scripts/`뿐. 웹 기반 설명 표시에는 Streamdown·React와 로컬 빌드를 사용한다. 자산은 패키지에 포함하고 실행 중 CDN은 사용하지 않는다 (ADR 0015·0037).
 - 새 결정은 `docs/decisions/NNNN-*.md` 로 남긴다. 문서 안에서 결정을 번복하지 않는다.
 - 코어나 omp 확장을 고치면 `docent install-omp`(Rust, config 언어로 설치. 개발 중이면 `target/debug/docent install-omp`)를 다시 실행한다.
@@ -162,5 +163,6 @@
 - [0168 일본어와 스페인어 추가, 저장소 첫 화면은 영어](docs/decisions/0168-japanese-spanish-and-english-first-readme.md)
 - [0169 새 대화는 아래에 붙고, 세션 원문은 대화 위에 떠 있다](docs/decisions/0169-newest-at-bottom-and-floating-source.md)
 - [0170 저장소를 개인 계정으로 옮긴다](docs/decisions/0170-move-repository-to-personal-account.md)
+- [0171 설치 없이 눌러 보는 체험 페이지](docs/decisions/0171-demo-page.md)
 - [0146 기본 색 테마 Docent-Purple, Tokyo Night 와 Gruvbox, 배치를 다시 하지 않는 접기, 화면째 내려오는 모바일 헤더](docs/decisions/0146-docent-purple-default-and-transform-only-fold.md)
 - [0145 겹친 드로어, 넓은 겹침 간격, 화면 움직임 끄기, 세션 칸 아래 버튼](docs/decisions/0145-stacked-drawers-wider-steps-and-motion-switch.md)

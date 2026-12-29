@@ -1,0 +1,1904 @@
+{
+ "recordedAt": "2026-12-29T15:42:39.989Z",
+ "api": {
+  "/api/sessions": [
+   {
+    "id": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+    "provider": "codex",
+    "title": "Put the new blog version online",
+    "project": "blog",
+    "cwd": "/srv/sites/blog",
+    "started": "2026-12-29T15:35:39.989Z",
+    "updated": "2026-12-29T15:41:39.989Z",
+    "bytes": 690,
+    "first": "Put the new blog version online",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "blog",
+    "recent": "The build is done and it is being uploaded to the server.",
+    "said": "b2198540f4914dd8",
+    "branch": "release/2.0",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "provider": "codex",
+    "title": "Let people change the quantity in the cart",
+    "project": "shop",
+    "cwd": "~/work/shop/.worktrees/cart",
+    "started": "2026-12-29T15:22:39.989Z",
+    "updated": "2026-12-29T15:41:39.989Z",
+    "bytes": 1424,
+    "first": "Let people change the quantity in the cart",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Connecting the stock check API to the cart.",
+    "said": "49a3bc1075a60d18",
+    "branch": "feat/cart",
+    "worktree": "cart",
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+    "provider": "cursor",
+    "title": "Product search is too slow",
+    "project": "shop",
+    "cwd": "~/work/shop/.worktrees/search",
+    "started": "2026-12-29T15:35:39.989Z",
+    "updated": "2026-12-29T15:41:39.989Z",
+    "bytes": 685,
+    "first": "Product search is too slow",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Adding an index to product names and measuring the speed.",
+    "said": "16097ee4623f77c3",
+    "branch": "feat/search",
+    "worktree": "search",
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+    "provider": "claude",
+    "title": "Add a sales table to the admin screen",
+    "project": "shop-admin",
+    "cwd": "~/work/shop/apps/admin",
+    "started": "2026-12-29T15:35:39.989Z",
+    "updated": "2026-12-29T15:41:39.989Z",
+    "bytes": 667,
+    "first": "Add a sales table to the admin screen",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop-admin",
+    "recent": "Writing the daily sales query.",
+    "said": "ec112a62b9c10ca9",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+    "provider": "omp",
+    "title": "Move the order data to the new server overnight",
+    "project": "shop",
+    "cwd": "/srv/shop",
+    "started": "2026-12-29T15:34:39.989Z",
+    "updated": "2026-12-29T15:40:39.989Z",
+    "bytes": 688,
+    "first": "Move the order data to the new server overnight",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Moved 31,200 of 48,000 orders.",
+    "said": "2049747a112e7452",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "provider": "claude",
+    "title": "Add login to my shop",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:52:39.989Z",
+    "updated": "2026-12-29T15:39:39.989Z",
+    "bytes": 2908,
+    "first": "Add login to my shop",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Google login is connected.",
+    "said": "646ea666f175fe0a",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+    "provider": "omp",
+    "title": "Payments sometimes fail. Find out why",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T15:18:39.989Z",
+    "updated": "2026-12-29T15:36:39.989Z",
+    "bytes": 1580,
+    "first": "Payments sometimes fail. Find out why",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Found the cause.",
+    "waiting": "What should happen when a payment fails?",
+    "choice": true,
+    "said": "f948dd1898d9d0a6",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl",
+    "provider": "antigravity",
+    "title": "Make the menu look good on phones",
+    "project": "cafe-menu",
+    "cwd": "~/work/cafe-menu",
+    "started": "2026-12-29T15:25:39.989Z",
+    "updated": "2026-12-29T15:31:39.989Z",
+    "bytes": 768,
+    "first": "Make the menu look good on phones",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "cafe-menu",
+    "recent": "Applied a responsive layout.",
+    "said": "7b0daa228847db93",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl",
+    "provider": "omp",
+    "title": "Reproduce the payment failure",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T15:17:39.989Z",
+    "updated": "2026-12-29T15:23:39.989Z",
+    "bytes": 671,
+    "first": "Reproduce the payment failure",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Delaying the reply to 6 seconds causes the same error.",
+    "said": "5a24c90e3a6ea9d3",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl",
+    "provider": "omp",
+    "title": "Analyze the payment logs",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T15:16:39.989Z",
+    "updated": "2026-12-29T15:22:39.989Z",
+    "bytes": 674,
+    "first": "Analyze the payment logs",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Checked 1,204 payment logs.",
+    "said": "2302e50251fae2cc",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+    "provider": "omp",
+    "title": "Read the payment code",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T15:15:39.989Z",
+    "updated": "2026-12-29T15:21:39.989Z",
+    "bytes": 666,
+    "first": "Read the payment code",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "The timeout path in payment.ts does not cancel the order.",
+    "said": "2dbc4902df32bdb2",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl",
+    "provider": "claude",
+    "title": "Show our opening hours",
+    "project": "cafe-menu",
+    "cwd": "~/work/cafe-menu/.worktrees/hours",
+    "started": "2026-12-29T14:01:39.989Z",
+    "updated": "2026-12-29T14:07:39.989Z",
+    "bytes": 696,
+    "first": "Show our opening hours",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "cafe-menu",
+    "recent": "Put the opening hours at the top and show closed days as closed.",
+    "said": "3d45b6cbc99ee1d3",
+    "branch": "feat/hours",
+    "worktree": "hours",
+    "open": false
+   },
+   {
+    "id": "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl",
+    "provider": "opencode",
+    "title": "I want to add photos to my travel notes",
+    "project": "travel-notes",
+    "cwd": "~/personal/2026/travel-notes",
+    "started": "2026-12-29T12:46:39.989Z",
+    "updated": "2026-12-29T12:52:39.989Z",
+    "bytes": 705,
+    "first": "I want to add photos to my travel notes",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "travel-notes",
+    "recent": "Built photo upload.",
+    "said": "586970f4a76bf831",
+    "branch": "main",
+    "worktree": null,
+    "open": false
+   },
+   {
+    "id": "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl",
+    "provider": "gemini",
+    "title": "Translate my blog posts into Korean",
+    "project": "blog",
+    "cwd": "/srv/sites/blog/.worktrees/ko",
+    "started": "2026-12-29T11:36:39.989Z",
+    "updated": "2026-12-29T11:42:39.989Z",
+    "bytes": 661,
+    "first": "Translate my blog posts into Korean",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "blog",
+    "recent": "Translated 18 posts into Korean.",
+    "said": "ccbcaefb96d1fbe9",
+    "branch": "feat/ko",
+    "worktree": "ko",
+    "open": false
+   }
+  ],
+  "/api/profiles": [
+   {
+    "id": "default",
+    "name": "Default",
+    "defaultDifficulty": "NORMAL",
+    "domainDifficulties": {},
+    "model": null,
+    "modelScope": null,
+    "autoExplain": false,
+    "codeContext": true,
+    "lightModel": null,
+    "autoBrief": true,
+    "judge": null
+   }
+  ],
+  "/api/glossary?profileId=default": [
+   {
+    "term": "deploy",
+    "gloss": "Putting what you built on the real site so others can see it.",
+    "count": 4,
+    "lastSeen": "2026-12-29T15:42:03.989Z"
+   },
+   {
+    "term": "API",
+    "gloss": "A set counter where programs ask each other for things.",
+    "count": 3,
+    "lastSeen": "2026-12-29T15:42:03.989Z"
+   },
+   {
+    "term": "index",
+    "gloss": "A lookup table that finds data fast, like the index at the back of a book.",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:42:03.989Z"
+   },
+   {
+    "term": "rollback",
+    "gloss": "Going back to the version before the change.",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:42:03.989Z"
+   },
+   {
+    "term": "callback URL",
+    "gloss": "The address that brings people back to your site after they sign in.",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:40:03.989Z"
+   },
+   {
+    "term": "session cookie",
+    "gloss": "A small note kept in your browser that says you are signed in.",
+    "count": 1,
+    "lastSeen": "2026-12-29T15:13:03.989Z"
+   }
+  ],
+  "/api/prefetch?profileId=default": {
+   "enabled": false,
+   "used": 0,
+   "queued": 0,
+   "limit": 5
+  },
+  "/api/session-prefs?profileId=default": [],
+  "/api/favorites?profileId=default": [],
+  "/api/folders?profileId=default": {
+   "folders": []
+  },
+  "/api/review/terms?profileId=default": {
+   "terms": [
+    {
+     "key": "deploy",
+     "term": "deploy",
+     "gloss": "Putting what you built on the real site so others can see it.",
+     "count": 4,
+     "lastSeen": "2026-12-29T15:42:03.989Z",
+     "related": [
+      {
+       "key": "rollback",
+       "term": "rollback"
+      },
+      {
+       "key": "callback url",
+       "term": "callback URL"
+      }
+     ]
+    },
+    {
+     "key": "api",
+     "term": "API",
+     "gloss": "A set counter where programs ask each other for things.",
+     "count": 3,
+     "lastSeen": "2026-12-29T15:42:03.989Z",
+     "related": []
+    },
+    {
+     "key": "rollback",
+     "term": "rollback",
+     "gloss": "Going back to the version before the change.",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:42:03.989Z",
+     "related": [
+      {
+       "key": "deploy",
+       "term": "deploy"
+      }
+     ]
+    },
+    {
+     "key": "index",
+     "term": "index",
+     "gloss": "A lookup table that finds data fast, like the index at the back of a book.",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:42:03.989Z",
+     "related": []
+    },
+    {
+     "key": "callback url",
+     "term": "callback URL",
+     "gloss": "The address that brings people back to your site after they sign in.",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:40:03.989Z",
+     "related": [
+      {
+       "key": "deploy",
+       "term": "deploy"
+      },
+      {
+       "key": "session cookie",
+       "term": "session cookie"
+      }
+     ]
+    },
+    {
+     "key": "session cookie",
+     "term": "session cookie",
+     "gloss": "A small note kept in your browser that says you are signed in.",
+     "count": 1,
+     "lastSeen": "2026-12-29T15:13:03.989Z",
+     "related": [
+      {
+       "key": "callback url",
+       "term": "callback URL"
+      }
+     ]
+    }
+   ],
+   "pending": 0
+  },
+  "/api/review/topics?profileId=default": {
+   "topics": []
+  },
+  "/api/review/term?key=deploy&profileId=default": {
+   "key": "deploy",
+   "term": "deploy",
+   "gloss": "Putting what you built on the real site so others can see it.",
+   "count": 4,
+   "lastSeen": "2026-12-29T15:42:03.989Z",
+   "related": [
+    {
+     "key": "rollback",
+     "term": "rollback"
+    },
+    {
+     "key": "callback url",
+     "term": "callback URL"
+    }
+   ],
+   "senses": [
+    {
+     "name": "deploy",
+     "easy": "Putting what you built on the real site so others can see it.",
+     "heard": "I will deploy after the build passes.",
+     "means": "Until this is done, visitors still see the old version.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "ts": "2026-12-29T15:42:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Putting the new blog version online.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:41:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "ts": "2026-12-29T15:41:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "About two thirds of the orders are moved.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:40:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:40:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Tell Google your shop's address.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:29:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "ts": "2026-12-29T15:29:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "The cart has plus and minus buttons.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+     "headline": "Putting the new blog version online.",
+     "explain": "Posts and photos stay the same.\n\nIt can go back to the old version.",
+     "raw": "Posts and photos stay the same.",
+     "keywords": [
+      {
+       "term": "deploy",
+       "gloss": "Putting what you built on the real site so others can see it."
+      },
+      {
+       "term": "rollback",
+       "gloss": "Going back to the version before the change."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:41:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+     "headline": "About two thirds of the orders are moved.",
+     "explain": "31,200 of 48,000 are done, about 40 minutes left.\n\nThe original is copied, not deleted.",
+     "raw": "31,200 of 48,000 are done, about 40 minutes left.",
+     "keywords": [
+      {
+       "term": "rollback",
+       "gloss": "Going back to the version before the change."
+      },
+      {
+       "term": "deploy",
+       "gloss": "Putting what you built on the real site so others can see it."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:40:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Tell Google your shop's address.",
+     "explain": "Google login is built. Register this address so it also works on the real site.\n\n1. Open the Google console (console.cloud.google.com).\n2. Go to APIs & Services > Credentials.\n3. Open the login item you made and paste the address above into the **callback URL** box.",
+     "raw": "Google login is built. Register this address so it also works on the real site.",
+     "keywords": [
+      {
+       "term": "callback URL",
+       "gloss": "The address that brings people back to your site after they sign in."
+      },
+      {
+       "term": "deploy",
+       "gloss": "Putting what you built on the real site so others can see it."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:29:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+     "headline": "The cart has plus and minus buttons.",
+     "explain": "The total changes right away.\n\nNot on the real site yet.",
+     "raw": "The total changes right away.",
+     "keywords": [
+      {
+       "term": "deploy",
+       "gloss": "Putting what you built on the real site so others can see it."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=api&profileId=default": {
+   "key": "api",
+   "term": "API",
+   "gloss": "A set counter where programs ask each other for things.",
+   "count": 3,
+   "lastSeen": "2026-12-29T15:42:03.989Z",
+   "related": [],
+   "senses": [
+    {
+     "name": "API",
+     "easy": "A set counter where programs ask each other for things.",
+     "heard": "I connected the stock check API to the cart.",
+     "means": "Your cart can now ask how many items are left.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "ts": "2026-12-29T15:42:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Quantity buttons work, now adding a stock check.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:25:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+     "ts": "2026-12-29T15:25:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Errors came from slow payment replies.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:22:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+     "ts": "2026-12-29T15:22:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Found where a slow payment leaves the order open.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+     "headline": "Quantity buttons work, now adding a stock check.",
+     "explain": "Handling two people grabbing the last item at once.\n\nThe button stops when stock runs out.",
+     "raw": "Handling two people grabbing the last item at once.",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "A set counter where programs ask each other for things."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:25:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+     "headline": "Errors came from slow payment replies.",
+     "explain": "After 5 seconds the order stayed but the payment was canceled.\n\nThree helpers checked the logs, code and tests.",
+     "raw": "After 5 seconds the order stayed but the payment was canceled.",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "A set counter where programs ask each other for things."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:22:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+     "headline": "Found where a slow payment leaves the order open.",
+     "explain": "One place to fix.\n\nIt is in payment.ts.",
+     "raw": "One place to fix.",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "A set counter where programs ask each other for things."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=rollback&profileId=default": {
+   "key": "rollback",
+   "term": "rollback",
+   "gloss": "Going back to the version before the change.",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:42:03.989Z",
+   "related": [
+    {
+     "key": "deploy",
+     "term": "deploy"
+    }
+   ],
+   "senses": [
+    {
+     "name": "rollback",
+     "easy": "Going back to the version before the change.",
+     "heard": "If something breaks, I will roll back.",
+     "means": "You can undo a bad update.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "ts": "2026-12-29T15:42:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Putting the new blog version online.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:41:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "ts": "2026-12-29T15:41:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "About two thirds of the orders are moved.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+     "headline": "Putting the new blog version online.",
+     "explain": "Posts and photos stay the same.\n\nIt can go back to the old version.",
+     "raw": "Posts and photos stay the same.",
+     "keywords": [
+      {
+       "term": "deploy",
+       "gloss": "Putting what you built on the real site so others can see it."
+      },
+      {
+       "term": "rollback",
+       "gloss": "Going back to the version before the change."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:41:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+     "headline": "About two thirds of the orders are moved.",
+     "explain": "31,200 of 48,000 are done, about 40 minutes left.\n\nThe original is copied, not deleted.",
+     "raw": "31,200 of 48,000 are done, about 40 minutes left.",
+     "keywords": [
+      {
+       "term": "rollback",
+       "gloss": "Going back to the version before the change."
+      },
+      {
+       "term": "deploy",
+       "gloss": "Putting what you built on the real site so others can see it."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=index&profileId=default": {
+   "key": "index",
+   "term": "index",
+   "gloss": "A lookup table that finds data fast, like the index at the back of a book.",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:42:03.989Z",
+   "related": [],
+   "senses": [
+    {
+     "name": "index",
+     "easy": "A lookup table that finds data fast, like the index at the back of a book.",
+     "heard": "I added an index to the product name column.",
+     "means": "Search stays fast as products grow.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+     "ts": "2026-12-29T15:42:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Making search faster and timing it.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+     "sessionId": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+     "ts": "2026-12-29T15:42:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Building the part that adds up daily sales.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+     "headline": "Making search faster and timing it.",
+     "explain": "It now finds items quickly even with many products.\n\nProduct names now have an **index**.",
+     "raw": "It now finds items quickly even with many products.",
+     "keywords": [
+      {
+       "term": "index",
+       "gloss": "A lookup table that finds data fast, like the index at the back of a book."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:42:03.989Z\nclaude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+     "headline": "Building the part that adds up daily sales.",
+     "explain": "Preparing the numbers for the table.\n\nRefunds are left out.",
+     "raw": "Preparing the numbers for the table.",
+     "keywords": [
+      {
+       "term": "index",
+       "gloss": "A lookup table that finds data fast, like the index at the back of a book."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=callback+url&profileId=default": {
+   "key": "callback url",
+   "term": "callback URL",
+   "gloss": "The address that brings people back to your site after they sign in.",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:40:03.989Z",
+   "related": [
+    {
+     "key": "deploy",
+     "term": "deploy"
+    },
+    {
+     "key": "session cookie",
+     "term": "session cookie"
+    }
+   ],
+   "senses": [
+    {
+     "name": "callback URL",
+     "easy": "The address that brings people back to your site after they sign in.",
+     "heard": "I registered the callback URL in the Google console.",
+     "means": "If it is wrong, people get stuck after signing in with Google.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:40:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:40:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Tell Google your shop's address.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:13:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:13:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Your shop now has a login screen.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:40:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Tell Google your shop's address.",
+     "explain": "Google login is built. Register this address so it also works on the real site.\n\n1. Open the Google console (console.cloud.google.com).\n2. Go to APIs & Services > Credentials.\n3. Open the login item you made and paste the address above into the **callback URL** box.",
+     "raw": "Google login is built. Register this address so it also works on the real site.",
+     "keywords": [
+      {
+       "term": "callback URL",
+       "gloss": "The address that brings people back to your site after they sign in."
+      },
+      {
+       "term": "deploy",
+       "gloss": "Putting what you built on the real site so others can see it."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:13:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Your shop now has a login screen.",
+     "explain": "Sign in once and you stay signed in, even after closing the browser.\n\nWhen you sign in, the server leaves a **session cookie** in your browser. Next time, it uses that to recognize you.",
+     "raw": "Sign in once and you stay signed in, even after closing the browser.",
+     "keywords": [
+      {
+       "term": "session cookie",
+       "gloss": "A small note kept in your browser that says you are signed in."
+      },
+      {
+       "term": "callback URL",
+       "gloss": "The address that brings people back to your site after they sign in."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=session+cookie&profileId=default": {
+   "key": "session cookie",
+   "term": "session cookie",
+   "gloss": "A small note kept in your browser that says you are signed in.",
+   "count": 1,
+   "lastSeen": "2026-12-29T15:13:03.989Z",
+   "related": [
+    {
+     "key": "callback url",
+     "term": "callback URL"
+    }
+   ],
+   "senses": [
+    {
+     "name": "session cookie",
+     "easy": "A small note kept in your browser that says you are signed in.",
+     "heard": "I keep the login state with a session cookie.",
+     "means": "People do not have to sign in again every time.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:13:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:13:03.989Z",
+     "auto": false,
+     "question": "What does this mean?",
+     "headline": "Your shop now has a login screen.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:13:03.989Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Your shop now has a login screen.",
+     "explain": "Sign in once and you stay signed in, even after closing the browser.\n\nWhen you sign in, the server leaves a **session cookie** in your browser. Next time, it uses that to recognize you.",
+     "raw": "Sign in once and you stay signed in, even after closing the browser.",
+     "keywords": [
+      {
+       "term": "session cookie",
+       "gloss": "A small note kept in your browser that says you are signed in."
+      },
+      {
+       "term": "callback URL",
+       "gloss": "The address that brings people back to your site after they sign in."
+      }
+     ]
+    }
+   }
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000001.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "ts": "2026-12-29T15:13:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Built the login screen and kept people signed in with a session cookie.",
+     "text": "Built the login screen and kept people signed in with a session cookie. Passwords are hashed with bcrypt. All 12 tests pass."
+    },
+    "answer": {
+     "headline": "Your shop now has a login screen.",
+     "explain": "Sign in once and you stay signed in, even after closing the browser.\n\nWhen you sign in, the server leaves a **session cookie** in your browser. Next time, it uses that to recognize you.",
+     "raw": "Sign in once and you stay signed in, even after closing the browser."
+    },
+    "keywords": [
+     {
+      "term": "session cookie",
+      "gloss": "A small note kept in your browser that says you are signed in."
+     },
+     {
+      "term": "callback URL",
+      "gloss": "The address that brings people back to your site after they sign in."
+     }
+    ],
+    "profileId": "default",
+    "thread": "7c48ab1e3bea5db2"
+   },
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "ts": "2026-12-29T15:40:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Google login is connected.",
+     "text": "Google login is connected. It works locally, but the deployed address needs its callback URL registered in the Google console.\n\nAddress to register: https://shop.example.com/api/auth/callback"
+    },
+    "answer": {
+     "headline": "Tell Google your shop's address.",
+     "explain": "Google login is built. Register this address so it also works on the real site.\n\n1. Open the Google console (console.cloud.google.com).\n2. Go to APIs & Services > Credentials.\n3. Open the login item you made and paste the address above into the **callback URL** box.",
+     "raw": "Google login is built. Register this address so it also works on the real site."
+    },
+    "keywords": [
+     {
+      "term": "callback URL",
+      "gloss": "The address that brings people back to your site after they sign in."
+     },
+     {
+      "term": "deploy",
+      "gloss": "Putting what you built on the real site so others can see it."
+     }
+    ],
+    "profileId": "default",
+    "thread": "a7e1830dc14073a5"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000001.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000002.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "ts": "2026-12-29T15:29:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Added quantity buttons.",
+     "text": "Added quantity buttons. You can change it with plus and minus."
+    },
+    "answer": {
+     "headline": "The cart has plus and minus buttons.",
+     "explain": "The total changes right away.\n\nNot on the real site yet.",
+     "raw": "The total changes right away."
+    },
+    "keywords": [
+     {
+      "term": "deploy",
+      "gloss": "Putting what you built on the real site so others can see it."
+     }
+    ],
+    "profileId": "default",
+    "thread": "63b803b2726ff08e"
+   },
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "ts": "2026-12-29T15:42:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Connecting the stock check API to the cart.",
+     "text": "Connecting the stock check API to the cart. The quantity buttons are done, and simultaneous orders are left."
+    },
+    "answer": {
+     "headline": "Quantity buttons work, now adding a stock check.",
+     "explain": "Handling two people grabbing the last item at once.\n\nThe button stops when stock runs out.",
+     "raw": "Handling two people grabbing the last item at once."
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "A set counter where programs ask each other for things."
+     }
+    ],
+    "profileId": "default",
+    "thread": "6ad734ce3554e4ae"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000002.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000003.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+    "ts": "2026-12-29T15:42:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Adding an index to product names and measuring the speed.",
+     "text": "Adding an index to product names and measuring the speed."
+    },
+    "answer": {
+     "headline": "Making search faster and timing it.",
+     "explain": "It now finds items quickly even with many products.\n\nProduct names now have an **index**.",
+     "raw": "It now finds items quickly even with many products."
+    },
+    "keywords": [
+     {
+      "term": "index",
+      "gloss": "A lookup table that finds data fast, like the index at the back of a book."
+     }
+    ],
+    "profileId": "default",
+    "thread": "66e5325cad7e9a32"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000003.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000004.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+    "ts": "2026-12-29T15:25:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Found the cause.",
+     "text": "Found the cause. If the payment company takes over 5 seconds, the order stays but the payment is canceled."
+    },
+    "answer": {
+     "headline": "Errors came from slow payment replies.",
+     "explain": "After 5 seconds the order stayed but the payment was canceled.\n\nThree helpers checked the logs, code and tests.",
+     "raw": "After 5 seconds the order stayed but the payment was canceled."
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "A set counter where programs ask each other for things."
+     }
+    ],
+    "profileId": "default",
+    "thread": "94b1208d9e779950"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000004.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000005.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl",
+    "ts": "2026-12-29T15:23:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Checked 1,204 payment logs.",
+     "text": "Checked 1,204 payment logs. All 37 failures were slow replies."
+    },
+    "answer": {
+     "headline": "Checked 1,204 payment records.",
+     "explain": "All 37 failures were slow replies.\n\nNo other cause was found.",
+     "raw": "All 37 failures were slow replies."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "0d56776d9e1eec7f"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000005.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000006.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+    "ts": "2026-12-29T15:22:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "The timeout path in payment.",
+     "text": "The timeout path in payment.ts does not cancel the order."
+    },
+    "answer": {
+     "headline": "Found where a slow payment leaves the order open.",
+     "explain": "One place to fix.\n\nIt is in payment.ts.",
+     "raw": "One place to fix."
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "A set counter where programs ask each other for things."
+     }
+    ],
+    "profileId": "default",
+    "thread": "21db0f6351e9f1d6"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000006.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000007.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl",
+    "ts": "2026-12-29T15:24:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Delaying the reply to 6 seconds causes the same error.",
+     "text": "Delaying the reply to 6 seconds causes the same error."
+    },
+    "answer": {
+     "headline": "Made the same error happen again.",
+     "explain": "A delayed reply fails the same way.\n\nUse this to check the fix.",
+     "raw": "A delayed reply fails the same way."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "eb26dfb6d7a4e207"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000007.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000008.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+    "ts": "2026-12-29T15:41:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Moved 31,200 of 48,000 orders.",
+     "text": "Moved 31,200 of 48,000 orders. About 40 minutes left."
+    },
+    "answer": {
+     "headline": "About two thirds of the orders are moved.",
+     "explain": "31,200 of 48,000 are done, about 40 minutes left.\n\nThe original is copied, not deleted.",
+     "raw": "31,200 of 48,000 are done, about 40 minutes left."
+    },
+    "keywords": [
+     {
+      "term": "rollback",
+      "gloss": "Going back to the version before the change."
+     },
+     {
+      "term": "deploy",
+      "gloss": "Putting what you built on the real site so others can see it."
+     }
+    ],
+    "profileId": "default",
+    "thread": "28266dd024feccd7"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000008.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop-admin%2Fa1111111-0000-4000-8000-000000000009.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+    "ts": "2026-12-29T15:42:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Writing the daily sales query.",
+     "text": "Writing the daily sales query."
+    },
+    "answer": {
+     "headline": "Building the part that adds up daily sales.",
+     "explain": "Preparing the numbers for the table.\n\nRefunds are left out.",
+     "raw": "Preparing the numbers for the table."
+    },
+    "keywords": [
+     {
+      "term": "index",
+      "gloss": "A lookup table that finds data fast, like the index at the back of a book."
+     }
+    ],
+    "profileId": "default",
+    "thread": "61a608d03a560264"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop-admin%2Fa1111111-0000-4000-8000-000000000009.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000010.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl",
+    "ts": "2026-12-29T15:32:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Applied a responsive layout.",
+     "text": "Applied a responsive layout. The originals of 3 menu photos are missing, so placeholders are in. Please put the originals in public/menu."
+    },
+    "answer": {
+     "headline": "Add 3 menu photos.",
+     "explain": "The phone screen is done, but placeholder pictures are in for now.\n\n1. Get the 3 photos ready.\n2. Put them in the folder above.\n3. Tell the AI \"photos are in\".",
+     "raw": "The phone screen is done, but placeholder pictures are in for now."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "f75513947267b0d8"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000010.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000011.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl",
+    "ts": "2026-12-29T14:08:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Put the opening hours at the top and show closed days as closed.",
+     "text": "Put the opening hours at the top and show closed days as closed."
+    },
+    "answer": {
+     "headline": "Opening hours show at the top.",
+     "explain": "Closed days say closed.\n\nYou can set each day separately.",
+     "raw": "Closed days say closed."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "a4c4f6a1160e06e7"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000011.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-travel-notes%2Fa1111111-0000-4000-8000-000000000012.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl",
+    "ts": "2026-12-29T12:53:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Built photo upload.",
+     "text": "Built photo upload. Anything over 5MB is shrunk automatically."
+    },
+    "answer": {
+     "headline": "You can add photos to your travel notes.",
+     "explain": "Photos that are too big are shrunk for you.\n\nOnly the size changes.",
+     "raw": "Photos that are too big are shrunk for you."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "378d563abc61d23d"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-travel-notes%2Fa1111111-0000-4000-8000-000000000012.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000013.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+    "ts": "2026-12-29T15:42:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "The build is done and it is being uploaded to the server.",
+     "text": "The build is done and it is being uploaded to the server."
+    },
+    "answer": {
+     "headline": "Putting the new blog version online.",
+     "explain": "Posts and photos stay the same.\n\nIt can go back to the old version.",
+     "raw": "Posts and photos stay the same."
+    },
+    "keywords": [
+     {
+      "term": "deploy",
+      "gloss": "Putting what you built on the real site so others can see it."
+     },
+     {
+      "term": "rollback",
+      "gloss": "Going back to the version before the change."
+     }
+    ],
+    "profileId": "default",
+    "thread": "9b0a1ab81e582061"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000013.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000014.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl",
+    "ts": "2026-12-29T11:43:03.989Z",
+    "question": "What does this mean?",
+    "focus": {
+     "label": "Translated 18 posts into Korean.",
+     "text": "Translated 18 posts into Korean."
+    },
+    "answer": {
+     "headline": "Translated 18 blog posts into Korean.",
+     "explain": "Titles and photo captions too.\n\nNot published yet.",
+     "raw": "Titles and photo captions too."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "340a75e940418d75"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000014.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  }
+ },
+ "live": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Made a plan. Create the users table, add the login screen and API, then connect Google login.",
+    "ts": "2026-12-29T14:58:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:40.274Z",
+    "focus": {
+     "label": "Made a plan. Create the users table, add the login screen and API, then connect Google login.",
+     "text": "Made a plan. Create the users table, add the login screen and API, then connect Google login."
+    },
+    "thread": "44a77da65249db9f",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "alert",
+    "sub": "delete",
+    "text": "rm -rf src/legacy-auth",
+    "ts": "2026-12-29T15:06:39.989Z",
+    "past": true,
+    "at": "2026-12-29T15:42:40.274Z",
+    "focus": {
+     "label": "rm -rf src/legacy-auth",
+     "text": "rm -rf src/legacy-auth\n2026-12-29T15:06:39.989Z"
+    },
+    "thread": "dd53ab5eac36284e",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "Built the login screen and kept people signed in with a session cookie. Passwords are hashed with bcrypt. All 12 tests pass.",
+    "ts": "2026-12-29T15:12:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:40.274Z",
+    "focus": {
+     "label": "Built the login screen and kept people signed in with a session cookie. Passwords are hashed with bc…",
+     "text": "Built the login screen and kept people signed in with a session cookie. Passwords are hashed with bcrypt. All 12 tests pass."
+    },
+    "thread": "7c48ab1e3bea5db2",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "Google login is connected. It works locally, but the deployed address needs its callback URL registered in the Google console.\n\nAddress to register: https://shop.example.com/api/auth/callback",
+    "ts": "2026-12-29T15:39:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:40.274Z",
+    "focus": {
+     "label": "Google login is connected. It works locally, but the deployed address needs its callback URL registe…",
+     "text": "Google login is connected. It works locally, but the deployed address needs its callback URL registered in the Google console.\n\nAddress to register: https://shop.example.com/api/auth/callback"
+    },
+    "thread": "a7e1830dc14073a5",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:40.274Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Added quantity buttons. You can change it with plus and minus.",
+    "ts": "2026-12-29T15:28:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:41.793Z",
+    "focus": {
+     "label": "Added quantity buttons. You can change it with plus and minus.",
+     "text": "Added quantity buttons. You can change it with plus and minus."
+    },
+    "thread": "63b803b2726ff08e",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "Connecting the stock check API to the cart. The quantity buttons are done, and simultaneous orders are left.",
+    "ts": "2026-12-29T15:41:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:41.793Z",
+    "focus": {
+     "label": "Connecting the stock check API to the cart. The quantity buttons are done, and simultaneous orders a…",
+     "text": "Connecting the stock check API to the cart. The quantity buttons are done, and simultaneous orders are left."
+    },
+    "thread": "6ad734ce3554e4ae",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:41.793Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Adding an index to product names and measuring the speed.",
+    "ts": "2026-12-29T15:41:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:43.299Z",
+    "focus": {
+     "label": "Adding an index to product names and measuring the speed.",
+     "text": "Adding an index to product names and measuring the speed."
+    },
+    "thread": "66e5325cad7e9a32",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:43.299Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Found the cause. If the payment company takes over 5 seconds, the order stays but the payment is canceled.",
+    "ts": "2026-12-29T15:24:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:44.810Z",
+    "focus": {
+     "label": "Found the cause. If the payment company takes over 5 seconds, the order stays but the payment is can…",
+     "text": "Found the cause. If the payment company takes over 5 seconds, the order stays but the payment is canceled."
+    },
+    "thread": "94b1208d9e779950",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "question",
+    "text": "What should happen when a payment fails?",
+    "options": [
+     {
+      "label": "Retry up to three times",
+      "description": ""
+     },
+     {
+      "label": "Tell the customer right away",
+      "description": ""
+     }
+    ],
+    "ts": "2026-12-29T15:36:39.989Z",
+    "sub": "question",
+    "past": true,
+    "at": "2026-12-29T15:42:44.810Z",
+    "focus": {
+     "label": "What should happen when a payment fails?",
+     "text": "What should happen when a payment fails?\n\n선택지:\nRetry up to three times\nTell the customer right away"
+    },
+    "thread": "1cd276cfc39e4897",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:44.810Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Checked 1,204 payment logs. All 37 failures were slow replies.",
+    "ts": "2026-12-29T15:22:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:46.329Z",
+    "focus": {
+     "label": "Checked 1,204 payment logs. All 37 failures were slow replies.",
+     "text": "Checked 1,204 payment logs. All 37 failures were slow replies."
+    },
+    "thread": "0d56776d9e1eec7f",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:46.329Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "The timeout path in payment.ts does not cancel the order.",
+    "ts": "2026-12-29T15:21:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:47.841Z",
+    "focus": {
+     "label": "The timeout path in payment.ts does not cancel the order.",
+     "text": "The timeout path in payment.ts does not cancel the order."
+    },
+    "thread": "21db0f6351e9f1d6",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:47.841Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Delaying the reply to 6 seconds causes the same error.",
+    "ts": "2026-12-29T15:23:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:49.347Z",
+    "focus": {
+     "label": "Delaying the reply to 6 seconds causes the same error.",
+     "text": "Delaying the reply to 6 seconds causes the same error."
+    },
+    "thread": "eb26dfb6d7a4e207",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:49.347Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Moved 31,200 of 48,000 orders. About 40 minutes left.",
+    "ts": "2026-12-29T15:40:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:50.856Z",
+    "focus": {
+     "label": "Moved 31,200 of 48,000 orders. About 40 minutes left.",
+     "text": "Moved 31,200 of 48,000 orders. About 40 minutes left."
+    },
+    "thread": "28266dd024feccd7",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:50.856Z"
+   }
+  ],
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Writing the daily sales query.",
+    "ts": "2026-12-29T15:41:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:52.368Z",
+    "focus": {
+     "label": "Writing the daily sales query.",
+     "text": "Writing the daily sales query."
+    },
+    "thread": "61a608d03a560264",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:52.368Z"
+   }
+  ],
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Applied a responsive layout. The originals of 3 menu photos are missing, so placeholders are in. Please put the originals in public/menu.",
+    "ts": "2026-12-29T15:31:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:53.879Z",
+    "focus": {
+     "label": "Applied a responsive layout. The originals of 3 menu photos are missing, so placeholders are in. Ple…",
+     "text": "Applied a responsive layout. The originals of 3 menu photos are missing, so placeholders are in. Please put the originals in public/menu."
+    },
+    "thread": "f75513947267b0d8",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:53.879Z"
+   }
+  ],
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Put the opening hours at the top and show closed days as closed.",
+    "ts": "2026-12-29T14:07:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:55.392Z",
+    "focus": {
+     "label": "Put the opening hours at the top and show closed days as closed.",
+     "text": "Put the opening hours at the top and show closed days as closed."
+    },
+    "thread": "a4c4f6a1160e06e7",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:55.392Z"
+   }
+  ],
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Built photo upload. Anything over 5MB is shrunk automatically.",
+    "ts": "2026-12-29T12:52:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:56.906Z",
+    "focus": {
+     "label": "Built photo upload. Anything over 5MB is shrunk automatically.",
+     "text": "Built photo upload. Anything over 5MB is shrunk automatically."
+    },
+    "thread": "378d563abc61d23d",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:56.906Z"
+   }
+  ],
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "The build is done and it is being uploaded to the server.",
+    "ts": "2026-12-29T15:41:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:58.415Z",
+    "focus": {
+     "label": "The build is done and it is being uploaded to the server.",
+     "text": "The build is done and it is being uploaded to the server."
+    },
+    "thread": "9b0a1ab81e582061",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:58.415Z"
+   }
+  ],
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Translated 18 posts into Korean.",
+    "ts": "2026-12-29T11:42:39.989Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:42:59.927Z",
+    "focus": {
+     "label": "Translated 18 posts into Korean.",
+     "text": "Translated 18 posts into Korean."
+    },
+    "thread": "340a75e940418d75",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Watching this session",
+    "at": "2026-12-29T15:42:59.927Z"
+   }
+  ]
+ },
+ "briefs": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+   "headline": "Google login is built.",
+   "todo": "Tell Google your shop's address.",
+   "kind": "check"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+   "headline": "Quantity buttons work, now adding a stock check.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+   "headline": "Making search faster and timing it.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+   "headline": "Decide what happens when a payment fails.",
+   "todo": "",
+   "kind": "choose"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": {
+   "headline": "Checked 1,204 payment records.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+   "headline": "Found where a slow payment leaves the order open.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": {
+   "headline": "Made the same error happen again.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+   "headline": "About two thirds of the orders are moved.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+   "headline": "Building the part that adds up daily sales.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": {
+   "headline": "The phone screen is done, but placeholder pictures are in for now.",
+   "todo": "Add 3 menu photos.",
+   "kind": "type"
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": {
+   "headline": "Opening hours show at the top.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": {
+   "headline": "You can add photos to your travel notes.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+   "headline": "Putting the new blog version online.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": {
+   "headline": "Translated 18 blog posts into Korean.",
+   "todo": "",
+   "kind": "none"
+  }
+ },
+ "replies": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+   "a7e1830dc14073a5": {
+    "headline": "Tell Google your shop's address.",
+    "explain": "Google login is built. Register this address so it also works on the real site.\n\n1. Open the Google console (console.cloud.google.com).\n2. Go to APIs & Services > Credentials.\n3. Open the login item you made and paste the address above into the **callback URL** box."
+   },
+   "7c48ab1e3bea5db2": {
+    "headline": "Your shop now has a login screen.",
+    "explain": "Sign in once and you stay signed in, even after closing the browser.\n\nWhen you sign in, the server leaves a **session cookie** in your browser. Next time, it uses that to recognize you."
+   },
+   "dd53ab5eac36284e": {
+    "headline": "Deleted the old, unused login folder.",
+    "explain": "This is hard to undo. If you needed a file in it, ask now.\n\nThe new login made this folder unnecessary."
+   },
+   "44a77da65249db9f": {
+    "headline": "Login will be built in four steps.",
+    "explain": "A place for member data, a login screen, Google login, then a check.\n\nThree steps are done so far."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+   "6ad734ce3554e4ae": {
+    "headline": "Quantity buttons work, now adding a stock check.",
+    "explain": "Handling two people grabbing the last item at once.\n\nThe button stops when stock runs out."
+   },
+   "63b803b2726ff08e": {
+    "headline": "The cart has plus and minus buttons.",
+    "explain": "The total changes right away.\n\nNot on the real site yet."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+   "66e5325cad7e9a32": {
+    "headline": "Making search faster and timing it.",
+    "explain": "It now finds items quickly even with many products.\n\nProduct names now have an **index**."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+   "1cd276cfc39e4897": {
+    "headline": "Decide what happens when a payment fails.",
+    "explain": "Pick one and the AI continues.\n\nRetrying is easier for customers but takes a little longer."
+   },
+   "94b1208d9e779950": {
+    "headline": "Errors came from slow payment replies.",
+    "explain": "After 5 seconds the order stayed but the payment was canceled.\n\nThree helpers checked the logs, code and tests."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": {
+   "0d56776d9e1eec7f": {
+    "headline": "Checked 1,204 payment records.",
+    "explain": "All 37 failures were slow replies.\n\nNo other cause was found."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+   "21db0f6351e9f1d6": {
+    "headline": "Found where a slow payment leaves the order open.",
+    "explain": "One place to fix.\n\nIt is in payment.ts."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": {
+   "eb26dfb6d7a4e207": {
+    "headline": "Made the same error happen again.",
+    "explain": "A delayed reply fails the same way.\n\nUse this to check the fix."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+   "28266dd024feccd7": {
+    "headline": "About two thirds of the orders are moved.",
+    "explain": "31,200 of 48,000 are done, about 40 minutes left.\n\nThe original is copied, not deleted."
+   }
+  },
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+   "61a608d03a560264": {
+    "headline": "Building the part that adds up daily sales.",
+    "explain": "Preparing the numbers for the table.\n\nRefunds are left out."
+   }
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": {
+   "f75513947267b0d8": {
+    "headline": "Add 3 menu photos.",
+    "explain": "The phone screen is done, but placeholder pictures are in for now.\n\n1. Get the 3 photos ready.\n2. Put them in the folder above.\n3. Tell the AI \"photos are in\"."
+   }
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": {
+   "a4c4f6a1160e06e7": {
+    "headline": "Opening hours show at the top.",
+    "explain": "Closed days say closed.\n\nYou can set each day separately."
+   }
+  },
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": {
+   "378d563abc61d23d": {
+    "headline": "You can add photos to your travel notes.",
+    "explain": "Photos that are too big are shrunk for you.\n\nOnly the size changes."
+   }
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+   "9b0a1ab81e582061": {
+    "headline": "Putting the new blog version online.",
+    "explain": "Posts and photos stay the same.\n\nIt can go back to the old version."
+   }
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": {
+   "340a75e940418d75": {
+    "headline": "Translated 18 blog posts into Korean.",
+    "explain": "Titles and photo captions too.\n\nNot published yet."
+   }
+  }
+ }
+}

@@ -4,6 +4,8 @@
 
 # Vibecoder Docent
 
+**[在线体验](https://docent.seongq.com/zh-CN/)**：无需安装，用虚构的记录就能试用。
+
 > **AI agents:** if the user asked you to install, start, or connect this, open [INSTALL-AGENT.md](INSTALL-AGENT.md) and follow it from the top. Do not use the manual steps below, and never tell the user to type a command.
 
 让 AI 帮你写代码，结果它发来的消息越来越看不懂？
