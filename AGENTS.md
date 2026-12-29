@@ -31,7 +31,7 @@
 
 - `AGENTS.md` 는 300줄 미만. 상세 규칙은 문서로 분리.
 - 비밀값은 파일에 쓰지 않는다.
-- 공개 저장소 `origin`(singandmong/vibecoder-docent) 의 `main` 이 정본이다. 2026-10 에 foxion37 계정에서 singandmong 조직으로 옮겼고 옛 주소는 GitHub 가 넘겨 준다. 변경은 CHANGELOG·버전 갱신 → noreply 작성자로 커밋 → `main` 푸시 → `v<버전>` 태그 푸시 순서. 태그가 GitHub Release tgz 를 만든다. `archive` 원격(옛 비공개 히스토리)에는 푸시하지 않는다.
+- 공개 저장소 `origin`(foxion37/vibecoder-docent) 의 `main` 이 정본이다. 2026-10 에 singandmong 조직으로 옮겼다가 2026-12 에 foxion37 개인 계정으로 되돌렸고(ADR 0170) 옛 주소는 GitHub 가 넘겨 준다. 변경은 CHANGELOG·버전 갱신 → noreply 작성자로 커밋 → `main` 푸시 → `v<버전>` 태그 푸시 순서. 태그가 GitHub Release tgz 를 만든다. `archive` 원격(옛 비공개 히스토리)에는 푸시하지 않는다.
 
 ## 빠른 링크
 
@@ -161,5 +161,6 @@
 - [0167 선택, 입력, 확인은 모델이 나누고, 구분만 하는 모델도 연결할 수 있다](docs/decisions/0167-model-sorts-todos-and-judge-models.md)
 - [0168 일본어와 스페인어 추가, 저장소 첫 화면은 영어](docs/decisions/0168-japanese-spanish-and-english-first-readme.md)
 - [0169 새 대화는 아래에 붙고, 세션 원문은 대화 위에 떠 있다](docs/decisions/0169-newest-at-bottom-and-floating-source.md)
+- [0170 저장소를 개인 계정으로 옮긴다](docs/decisions/0170-move-repository-to-personal-account.md)
 - [0146 기본 색 테마 Docent-Purple, Tokyo Night 와 Gruvbox, 배치를 다시 하지 않는 접기, 화면째 내려오는 모바일 헤더](docs/decisions/0146-docent-purple-default-and-transform-only-fold.md)
 - [0145 겹친 드로어, 넓은 겹침 간격, 화면 움직임 끄기, 세션 칸 아래 버튼](docs/decisions/0145-stacked-drawers-wider-steps-and-motion-switch.md)

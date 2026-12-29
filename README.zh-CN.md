@@ -66,7 +66,7 @@ Docent 在你自己的电脑上运行，并使用你电脑上已有的 AI 工具
 把下面这一行发给在你电脑上运行的 AI（Claude Code、Claude 应用、Codex、Cursor、omp 等）。它会安装并启动 Docent，然后打开界面。它只会问你一件事：是否在开机时启动 Docent。你唯一需要亲自做的，就是登录你的 AI 工具（ADR 0159）。
 
 ```text
-请阅读 https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md，帮我安装 Vibecoder Docent，并连接我的 AI 工具。
+请阅读 https://github.com/foxion37/vibecoder-docent/blob/main/INSTALL-AGENT.md，帮我安装 Vibecoder Docent，并连接我的 AI 工具。
 ```
 
 完成后会打开**连接 AI 智能体**界面。如果列表里有你在用的 AI，选一项最近的工作，马上就能查看。
@@ -78,13 +78,13 @@ Docent 在你自己的电脑上运行，并使用你电脑上已有的 AI 工具
 在 macOS 和 Linux 上，在终端运行一行命令：
 
 ```sh
-curl -fsSL https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.sh | sh
 ```
 
 在 Windows 上，在 PowerShell 中运行：
 
 ```powershell
-irm https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.ps1 | iex
+irm https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.ps1 | iex
 ```
 
 在 macOS 上，也可以用 `Vibecoder-Docent-<version>-macos-universal.dmg` 安装应用。如果首次打开时被 macOS 拦截，请点击**系统设置 > 隐私与安全性 > 仍要打开**（见 [macOS 应用](#macos-app)）。

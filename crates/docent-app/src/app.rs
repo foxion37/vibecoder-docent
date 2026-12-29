@@ -20,7 +20,7 @@ use crate::policy::{self, Nav, Row, UpdateStep};
 const VERSION: &str = concat!(env!("CARGO_PKG_VERSION_MAJOR"), ".", env!("CARGO_PKG_VERSION_MINOR"), ".", env!("CARGO_PKG_VERSION_PATCH"));
 /// 사람에게 보이는 전체 버전(`1.0.0-rc.N` 포함). 업데이트 확인은 이것으로 비교한다. 서버와 맞대는 `version` 은 `VERSION`.
 const RELEASE: &str = env!("CARGO_PKG_VERSION");
-const RELEASE_PAGE: &str = "https://github.com/singandmong/vibecoder-docent/releases/latest";
+const RELEASE_PAGE: &str = "https://github.com/foxion37/vibecoder-docent/releases/latest";
 /// 0.x `main.cjs:21-22`, `fetchUpdateInfo` 15초.
 const HEALTH_TIMEOUT: Duration = Duration::from_secs(5);
 const STARTUP_TIMEOUT: Duration = Duration::from_secs(30);

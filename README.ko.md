@@ -64,7 +64,7 @@ AI에게 코딩을 맡겼는데, AI가 하는 말이 어렵나요?
 내 컴퓨터에서 쓰는 AI(Claude Code, Claude 앱, Codex, Cursor, omp 등)에게 아래 한 줄만 보낸다. AI가 설치하고 켜서 화면까지 열어 준다. 묻는 것은 "컴퓨터를 켤 때 도슨트도 켤까요?" 하나이고, 직접 할 일은 AI 도구 로그인뿐이다 (ADR 0159).
 
 ```text
-https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md 를 읽고 바이브코더 도슨트를 설치하고 내 AI 에이전트도 연결해줘
+https://github.com/foxion37/vibecoder-docent/blob/main/INSTALL-AGENT.md 를 읽고 바이브코더 도슨트를 설치하고 내 AI 에이전트도 연결해줘
 ```
 
 설치가 끝나면 **AI 에이전트 연결** 화면이 열린다. 쓰는 AI가 보이면 최근 작업 하나를 골라 바로 볼 수 있다.
@@ -76,13 +76,13 @@ https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md 를 �
 macOS와 Linux는 터미널에서 한 줄이면 된다.
 
 ```sh
-curl -fsSL https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.sh | sh
 ```
 
 Windows는 PowerShell에서 다음을 실행한다.
 
 ```powershell
-irm https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.ps1 | iex
+irm https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.ps1 | iex
 ```
 
 macOS는 `Vibecoder-Docent-<버전>-macos-universal.dmg`로 앱을 설치해도 된다. 처음 열 때 막히면 **시스템 설정 > 개인정보 보호 및 보안 > 그래도 열기**를 누른다([macOS 앱](#macos-앱)).

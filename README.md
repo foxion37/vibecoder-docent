@@ -64,7 +64,7 @@ All screenshots use a **made-up work record**, not a real user session.
 Send one line to an AI that runs on your computer (Claude Code, the Claude app, Codex, Cursor, omp, and so on). It installs the Docent, starts it, and opens the screen. It asks one thing, whether to start the Docent when the computer starts, and the only thing you do yourself is sign in to your AI tool (ADR 0159).
 
 ```text
-Read https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md, install Vibecoder Docent for me, and connect my AI tools
+Read https://github.com/foxion37/vibecoder-docent/blob/main/INSTALL-AGENT.md, install Vibecoder Docent for me, and connect my AI tools
 ```
 
 When it is done, the **Connect AI agents** screen opens. If the AI you use is listed, pick a recent piece of work and look at it right away.
@@ -76,13 +76,13 @@ The agent guide is [INSTALL-AGENT.md](INSTALL-AGENT.md), written for AI agents a
 On macOS and Linux, one line in a terminal:
 
 ```sh
-curl -fsSL https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.sh | sh
 ```
 
 On Windows, run this in PowerShell:
 
 ```powershell
-irm https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.ps1 | iex
+irm https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.ps1 | iex
 ```
 
 On macOS you can also install the app from `Vibecoder-Docent-<version>-macos-universal.dmg`. If macOS blocks it the first time, press **System Settings > Privacy & Security > Open Anyway** (see [macOS app](#macos-app)).

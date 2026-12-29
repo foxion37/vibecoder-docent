@@ -52,14 +52,14 @@
 macOS, Linux:
 
 ```sh
-curl -fsSL https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.sh | sh
 ~/.local/bin/docent setup --yes --service --open
 ```
 
 Windows PowerShell:
 
 ```powershell
-irm https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.ps1 | iex
+irm https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.ps1 | iex
 & "$env:LOCALAPPDATA\Programs\docent\docent.exe" setup --yes --service --open
 ```
 

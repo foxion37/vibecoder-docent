@@ -28,7 +28,7 @@ This works only if you turn on Phone connection in settings (ADR 0118). If you d
 - There is no path for editing files or running commands. The only exception is updating Docent itself (the screen and command in ADR 0072, and the Telegram owner button in ADR 0077).
 - **The model that writes explanations is given no tools at all** (ADR 0160). Even if malicious instructions are mixed into a session record, the model cannot read files, access the internet or call tools the user has connected (MCP). It can be made to write a wrong explanation. Codex has separate options for turning off each feature, so shell, web search and app connections are turned off one by one in a read-only sandbox.
 - Explanations are made with whichever of omp, Claude Code or Codex is available on this computer (ADR 0153). That tool's login is used as is. From the user settings of Claude Code and Codex, only the model address, authentication and default model are read. Hooks, plugins and permission settings are not read, and neither are settings inside the repository.
-- Each question calls the model twice (explanation → learning classification). The one-line summaries in the overview and the session names call it even when you ask nothing. The only things that go out to the network are: calls made by that tool; Jev decisions, if turned on (`https://api.typesafe.ai`, `TYPESAFE_API_KEY`); Gemini decisions, if selected (`https://generativelanguage.googleapis.com`, `GEMINI_API_KEY`); the Telegram Bot API, if turned on (`https://api.telegram.org`, see "Telegram bot" below); the relay server for Phone connection, if turned on (see "Phone connection" above); new version checks (the GitHub releases API `https://api.github.com/repos/singandmong/vibecoder-docent/releases/latest`, or `https://api.github.com/repos/singandmong/vibecoder-docent/releases?per_page=20` for preview builds; also used for update checks on the web and in the terminal, and called at startup and once a day if the bot is on); and peer queries.
+- Each question calls the model twice (explanation → learning classification). The one-line summaries in the overview and the session names call it even when you ask nothing. The only things that go out to the network are: calls made by that tool; Jev decisions, if turned on (`https://api.typesafe.ai`, `TYPESAFE_API_KEY`); Gemini decisions, if selected (`https://generativelanguage.googleapis.com`, `GEMINI_API_KEY`); the Telegram Bot API, if turned on (`https://api.telegram.org`, see "Telegram bot" below); the relay server for Phone connection, if turned on (see "Phone connection" above); new version checks (the GitHub releases API `https://api.github.com/repos/foxion37/vibecoder-docent/releases/latest`, or `https://api.github.com/repos/foxion37/vibecoder-docent/releases?per_page=20` for preview builds; also used for update checks on the web and in the terminal, and called at startup and once a day if the bot is on); and peer queries.
 
 ## What it reads and what it stores
 
@@ -72,7 +72,7 @@ Agent session records may contain API keys, tokens, personal paths and internal 
 
 Report them through **Report a vulnerability** (Private vulnerability reporting) in the GitHub Security tab.
 
-<https://github.com/singandmong/vibecoder-docent/security/advisories/new>
+<https://github.com/foxion37/vibecoder-docent/security/advisories/new>
 
 Do not post them in public issues. It helps to include:
 

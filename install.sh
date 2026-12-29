@@ -1,6 +1,6 @@
 #!/bin/sh
 # docent 설치 명령 (ADR 0089 4절).
-#   curl -fsSL https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.sh | sh
+#   curl -fsSL https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.sh | sh
 # 환경변수: DOCENT_VERSION (예: 1.0.0-rc.1), DOCENT_RELEASE_BASE (내려받기 주소, 시험용),
 #           DOCENT_INSTALL_DIR (기본 ~/.local/bin), DOCENT_SETUP=yes (끝에 docent setup --yes).
 # 옵션: sh -s -- --yes 는 DOCENT_SETUP=yes 와 같다.
@@ -8,7 +8,7 @@ set -eu
 
 # 릴리스 워크플로가 이 줄을 릴리스 버전으로 바꿔 올린다. 저장소의 원본은 비어 있다.
 DEFAULT_VERSION=""
-REPO="singandmong/vibecoder-docent"
+REPO="foxion37/vibecoder-docent"
 
 die() {
   printf 'install.sh: %s\n' "$*" >&2

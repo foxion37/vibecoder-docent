@@ -1468,7 +1468,7 @@
   "web.agent.load_failed": "エージェントの一覧を読み込めませんでした：{message}",
   "web.agent.need_name": "先にエージェントの名前を入力してください。",
   "web.agent.copied": "コピーしました。今使っているAIのチャットに貼り付けてください。",
-  "web.agent.ask": "このパソコンで下のコマンドを実行し、表示される案内に従って、私が使っている「{name}」エージェントをVibecoder Docentに接続してください。\n{command}\nコマンドがうまく動かない場合は、こちらを読んでください： https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md",
+  "web.agent.ask": "このパソコンで下のコマンドを実行し、表示される案内に従って、私が使っている「{name}」エージェントをVibecoder Docentに接続してください。\n{command}\nコマンドがうまく動かない場合は、こちらを読んでください： https://github.com/foxion37/vibecoder-docent/blob/main/INSTALL-AGENT.md",
   "web.explain.none": "作業は見られます。説明を作るには、Claude Code、Codex、OMPのいずれかが必要です。インストールしてログインしたあと、「もう一度探す」を押してください。",
   "web.explain.checking": "正しく動くか確認しています。少し時間がかかります。",
   "web.explain.ok": "正しく動いています。説明を作れます。",

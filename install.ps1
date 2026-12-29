@@ -1,5 +1,5 @@
 # docent installer for Windows (ADR 0089 section 4). Keep this file ASCII: Windows PowerShell 5.1 misreads UTF-8 without a BOM.
-#   irm https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.ps1 | iex
+#   irm https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.ps1 | iex
 # Environment: DOCENT_VERSION (e.g. 1.0.0-rc.1), DOCENT_RELEASE_BASE (download URL, for tests),
 #              DOCENT_INSTALL_DIR (default %LOCALAPPDATA%\Programs\docent), DOCENT_SETUP=yes (run docent setup --yes at the end).
 # Runs inside a script block so `| iex` does not leak variables or preferences into the session.
@@ -10,7 +10,7 @@
 
   # The release workflow rewrites this line to the release version before uploading. The copy in the repository is empty.
   $DefaultVersion = ''
-  $Repo = 'singandmong/vibecoder-docent'
+  $Repo = 'foxion37/vibecoder-docent'
 
   $version = if ($env:DOCENT_VERSION) { $env:DOCENT_VERSION } else { $DefaultVersion }
   $version = $version -replace '^v', ''

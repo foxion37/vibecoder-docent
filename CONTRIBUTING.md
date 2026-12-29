@@ -2,7 +2,7 @@
 
 # Contributing
 
-If you find something to fix in Vibecoder Docent or have an idea for it, let us know through an issue or a PR. You can [report a bug](https://github.com/singandmong/vibecoder-docent/issues/new/choose) even if you don't know how to code. The rest of this page covers only what you need if you want to change the code.
+If you find something to fix in Vibecoder Docent or have an idea for it, let us know through an issue or a PR. You can [report a bug](https://github.com/foxion37/vibecoder-docent/issues/new/choose) even if you don't know how to code. The rest of this page covers only what you need if you want to change the code.
 
 ## What you need
 

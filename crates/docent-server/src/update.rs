@@ -21,11 +21,13 @@ use crate::app_update;
 use crate::error::{Error, Result};
 use crate::jv::{object, s, set};
 
-pub const RELEASE_API: &str = "https://api.github.com/repos/singandmong/vibecoder-docent/releases/latest";
+pub const RELEASE_API: &str = "https://api.github.com/repos/foxion37/vibecoder-docent/releases/latest";
 /// 시험판 채널: 초안이 아닌 최근 릴리스 목록(시험판 포함).
-pub const PRERELEASE_API: &str = "https://api.github.com/repos/singandmong/vibecoder-docent/releases?per_page=20";
+pub const PRERELEASE_API: &str = "https://api.github.com/repos/foxion37/vibecoder-docent/releases?per_page=20";
 /// 릴리스 자산 주소의 경로 접두(정규화한 뒤 비교한다).
-const DOWNLOAD_PATH: &str = "/singandmong/vibecoder-docent/releases/download/";
+const DOWNLOAD_PATH: &str = "/foxion37/vibecoder-docent/releases/download/";
+/// 저장소를 옮기기 전의 접두(ADR 0170). GitHub 는 옮기기 전에는 이 주소로, 옮긴 뒤에는 위 주소로 답하고 둘은 같은 저장소다.
+const OLD_DOWNLOAD_PATH: &str = "/singandmong/vibecoder-docent/releases/download/";
 const CHECK_CACHE: Duration = Duration::from_secs(5 * 60);
 const MAX_REDIRECTS: usize = 5;
 const MAX_BINARY: u64 = 512 * 1024 * 1024;
@@ -144,7 +146,8 @@ fn trusted_asset_url(raw: &str, trust_any: bool) -> Option<String> {
     if !allowed_url(&url, trust_any) {
         return None;
     }
-    let github = url.host_str() == Some("github.com") && url.port().is_none() && url.path().starts_with(DOWNLOAD_PATH);
+    let ours = url.path().starts_with(DOWNLOAD_PATH) || url.path().starts_with(OLD_DOWNLOAD_PATH);
+    let github = url.host_str() == Some("github.com") && url.port().is_none() && ours;
     (trust_any || github).then(|| url.to_string())
 }
 
@@ -743,12 +746,15 @@ mod tests {
             format!("https://github.com.evil.example{DOWNLOAD_PATH}v0.30.0/{name}"),
             format!("https://github.com:8443{DOWNLOAD_PATH}v0.30.0/{name}"),
             format!("http://github.com{DOWNLOAD_PATH}v0.30.0/{name}"),
+            format!("https://github.com/someone/vibecoder-docent/releases/download/v0.30.0/{name}"),
+            format!("https://github.com/singandmong/other/releases/download/v0.30.0/{name}"),
             "not a url".to_string(),
         ] {
             let latest = parse_release(&release("v0.30.0", &bad, Some(&sum), ""), "0.29.2", false, Some(TARGET)).unwrap();
             assert!(!latest.installable, "{bad}");
         }
         assert!(parse_release(&release("v0.30.0", &format!("https://github.com:443{DOWNLOAD_PATH}v0.30.0/{name}"), Some(&sum), ""), "0.29.2", false, Some(TARGET)).unwrap().installable, "the default port is no port");
+        assert!(parse_release(&release("v0.30.0", &format!("https://github.com{OLD_DOWNLOAD_PATH}v0.30.0/{name}"), Some(&sum), ""), "0.29.2", false, Some(TARGET)).unwrap().installable, "the address before the move is the same repository");
     }
 
     #[test]

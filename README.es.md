@@ -66,7 +66,7 @@ Todas las capturas usan un **registro de trabajo inventado**, no la sesión de u
 Envía una línea a una IA que funcione en tu computadora (Claude Code, la app de Claude, Codex, Cursor, omp, etc.). Instala Docent, lo inicia y abre la pantalla. Solo te pregunta si quieres que Docent se inicie al encender la computadora, y lo único que haces tú es iniciar sesión en tu herramienta de IA (ADR 0159).
 
 ```text
-Lee https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md, instala Vibecoder Docent en mi computadora y conecta mis herramientas de IA
+Lee https://github.com/foxion37/vibecoder-docent/blob/main/INSTALL-AGENT.md, instala Vibecoder Docent en mi computadora y conecta mis herramientas de IA
 ```
 
 Al terminar, se abre la pantalla **Conectar agentes de IA**. Si la IA que usas está en la lista, elige un trabajo reciente y míralo de inmediato.
@@ -78,13 +78,13 @@ La guía para agentes es [INSTALL-AGENT.md](INSTALL-AGENT.md), escrita para agen
 En macOS y Linux, una línea en la terminal:
 
 ```sh
-curl -fsSL https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.sh | sh
 ```
 
 En Windows, ejecuta esto en PowerShell:
 
 ```powershell
-irm https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.ps1 | iex
+irm https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.ps1 | iex
 ```
 
 En macOS también puedes instalar la app desde `Vibecoder-Docent-<version>-macos-universal.dmg`. Si macOS la bloquea la primera vez, haz clic en **Configuración del Sistema > Privacidad y seguridad > Abrir de todos modos** (consulta [App para macOS](#macos-app)).

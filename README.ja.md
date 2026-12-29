@@ -66,7 +66,7 @@ AIにコーディングを頼んだものの、返ってくるメッセージが
 パソコンで動くAI（Claude Code、Claudeアプリ、Codex、Cursor、ompなど）に、次の1行を送ります。AIがドーセントをインストールして起動し、画面を開くところまで進めます。途中で聞かれるのは、パソコンの起動時にドーセントも起動するかどうかの1点だけです。自分で行う操作は、AIツールへのサインインだけです（ADR 0159）。
 
 ```text
-https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md を読んで、Vibecoder Docentをインストールし、私のAIツールを接続してください
+https://github.com/foxion37/vibecoder-docent/blob/main/INSTALL-AGENT.md を読んで、Vibecoder Docentをインストールし、私のAIツールを接続してください
 ```
 
 終わると**AIエージェントの接続**画面が開きます。使っているAIが一覧にあれば、最近の作業を選んですぐに見られます。
@@ -78,13 +78,13 @@ https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md を�
 macOSとLinuxでは、ターミナルで次の1行を実行します。
 
 ```sh
-curl -fsSL https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.sh | sh
 ```
 
 Windowsでは、PowerShellで次の1行を実行します。
 
 ```powershell
-irm https://github.com/singandmong/vibecoder-docent/releases/latest/download/install.ps1 | iex
+irm https://github.com/foxion37/vibecoder-docent/releases/latest/download/install.ps1 | iex
 ```
 
 macOSでは、`Vibecoder-Docent-<version>-macos-universal.dmg`からアプリをインストールすることもできます。初回にmacOSにブロックされた場合は、**システム設定 > プライバシーとセキュリティ > このまま開く**を押してください（[macOSアプリ](#macos-app)を参照）。

@@ -171,7 +171,7 @@ fn asset(name: &str, url: &str, digest: Option<&str>) -> String {
     format!(r#"{{"name":"{name}","digest":{digest},"browser_download_url":"{url}"}}"#)
 }
 
-const DOWNLOAD: &str = "https://github.com/singandmong/vibecoder-docent/releases/download";
+const DOWNLOAD: &str = "https://github.com/foxion37/vibecoder-docent/releases/download";
 
 #[test]
 fn only_this_projects_universal_dmg_with_a_sha256_is_offered() {
@@ -196,7 +196,7 @@ fn only_this_projects_universal_dmg_with_a_sha256_is_offered() {
 #[test]
 fn the_dmg_address_is_checked_again_after_normalizing() {
     let name = app_asset_name(NEW);
-    for bad in [format!("{DOWNLOAD}/v{NEW}/../../../../other/repo/{name}"), format!("{DOWNLOAD}/v{NEW}/%2e%2e/%2e%2e/%2e%2e/%2e%2e/x/{name}"), format!("http://github.com/singandmong/vibecoder-docent/releases/download/v{NEW}/{name}")] {
+    for bad in [format!("{DOWNLOAD}/v{NEW}/../../../../other/repo/{name}"), format!("{DOWNLOAD}/v{NEW}/%2e%2e/%2e%2e/%2e%2e/%2e%2e/x/{name}"), format!("http://github.com/foxion37/vibecoder-docent/releases/download/v{NEW}/{name}")] {
         let latest = parse_release(&release(&asset(&name, &bad, Some(&sha(DMG)))), "1.0.0", false, None).unwrap();
         assert!(latest.app.is_none(), "{bad}");
     }
