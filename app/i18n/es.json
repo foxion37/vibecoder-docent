@@ -1468,7 +1468,7 @@
   "web.agent.load_failed": "No se pudo cargar la lista de agentes: {message}",
   "web.agent.need_name": "Primero escribe el nombre del agente.",
   "web.agent.copied": "Copiado. Pégalo en el chat de la IA que usas.",
-  "web.agent.ask": "Ejecuta este comando en esta computadora y sigue la guía que muestra para conectar el agente \"{name}\" que uso a Vibecoder Docent.\n{command}\nSi el comando no funciona, lee esto: https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md",
+  "web.agent.ask": "Ejecuta este comando en esta computadora y sigue la guía que muestra para conectar el agente \"{name}\" que uso a Vibecoder Docent.\n{command}\nSi el comando no funciona, lee esto: https://github.com/foxion37/vibecoder-docent/blob/main/INSTALL-AGENT.md",
   "web.explain.none": "Puedes ver el trabajo. Para crear explicaciones se necesita Claude Code, Codex u OMP. Instala uno, inicia sesión y toca 'Buscar de nuevo'.",
   "web.explain.checking": "Comprobando que funcione. Tarda un momento.",
   "web.explain.ok": "Funciona. Ya se pueden crear explicaciones.",

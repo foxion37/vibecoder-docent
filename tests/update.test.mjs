@@ -14,7 +14,7 @@ const BYTES = Buffer.from("fake tgz");
 const SHA = createHash("sha256").update(BYTES).digest("hex");
 const release = (tag, extra = {}) => ({
 	tag_name: tag, draft: false, prerelease: false, published_at: "2026-10-18T00:00:00Z",
-	assets: [{ name: releaseAssetName(tag.replace(/^v/, "")), digest: `sha256:${SHA}`, browser_download_url: `https://github.com/singandmong/vibecoder-docent/releases/download/${tag}/${releaseAssetName(tag.replace(/^v/, ""))}` }],
+	assets: [{ name: releaseAssetName(tag.replace(/^v/, "")), digest: `sha256:${SHA}`, browser_download_url: `https://github.com/foxion37/vibecoder-docent/releases/download/${tag}/${releaseAssetName(tag.replace(/^v/, ""))}` }],
 	...extra,
 });
 const respond = (body, status = 200) => async () => new Response(JSON.stringify(body), { status });
@@ -36,6 +36,8 @@ test("a newer release is installable only with this repository's file and its sh
 	assert.match(noDigest.reason, /sha256/);
 	const elsewhere = await checkLatest({ current: "0.29.2", fetchImpl: respond(release("v0.30.0", { assets: [{ ...release("v0.30.0").assets[0], browser_download_url: "https://evil.example/x.tgz" }] })), fresh: true });
 	assert.equal(elsewhere.installable, false, "a file outside the project's release downloads is refused");
+	const beforeMove = await checkLatest({ current: "0.29.2", fetchImpl: respond(release("v0.30.0", { assets: [{ ...release("v0.30.0").assets[0], browser_download_url: release("v0.30.0").assets[0].browser_download_url.replace("foxion37", "singandmong") }] })), fresh: true });
+	assert.equal(beforeMove.installable, true, "the address before the move is the same repository");
 	const same = await checkLatest({ current: "0.30.0", fetchImpl: respond(release("v0.30.0")), fresh: true });
 	assert.deepEqual([same.available, same.installable], [false, false]);
 	await assert.rejects(checkLatest({ current: "0.29.2", fetchImpl: respond(release("v0.30.0", { prerelease: true })), fresh: true }), { status: 502 });

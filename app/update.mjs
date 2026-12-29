@@ -9,11 +9,12 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { httpError } from "./errors.mjs";
 
-const REPO = "singandmong/vibecoder-docent";
+const REPO = "foxion37/vibecoder-docent";
 export const RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`;
 /** 시험에서만 쓰는 릴리스 주소 바꾸기(DOCENT_UPDATE_API). 바꾸면 내려받는 주소 검사도 건너뛴다. 서버와 `docent update` 가 같은 값을 쓴다. */
 const releaseApi = () => process.env.DOCENT_UPDATE_API || RELEASE_API;
-const DOWNLOAD_PREFIX = `https://github.com/${REPO}/releases/download/`;
+/** 옮기기 전 주소(ADR 0170)도 같은 저장소다. */
+const DOWNLOAD_PREFIXES = [REPO, "singandmong/vibecoder-docent"].map((repo) => `https://github.com/${repo}/releases/download/`);
 const PACKAGE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DOCENT_BIN = join(PACKAGE_ROOT, "bin", "docent.mjs");
 const CHECK_CACHE_MS = 5 * 60_000;
@@ -62,7 +63,7 @@ export async function checkLatest({ current, fetchImpl = fetch, api = releaseApi
 		const url = asset?.browser_download_url;
 		if (!asset) return { reason: "릴리스에 설치 파일이 없어요." };
 		if (!sha256) return { reason: "릴리스 파일의 sha256 을 확인할 수 없어 설치하지 않아요." };
-		if (!trustAnyUrl && !String(url).startsWith(DOWNLOAD_PREFIX)) return { reason: "릴리스 파일 주소가 이 프로젝트의 것이 아니에요." };
+		if (!trustAnyUrl && !DOWNLOAD_PREFIXES.some((prefix) => String(url).startsWith(prefix))) return { reason: "릴리스 파일 주소가 이 프로젝트의 것이 아니에요." };
 		return { file: { url, sha256 } };
 	};
 	const tgz = checkAsset(`vibecoder-docent-${latest}.tgz`);

@@ -266,7 +266,7 @@ mod tests {
         }
         // 포트 자리에 글자가 붙은 주소는 파싱부터 안 돼 판정에 오지 않는다.
         assert!(Url::parse("http://127.0.0.1:4747.evil.com/").is_err());
-        for browser in ["https://github.com/singandmong/vibecoder-docent", "https://example.com/", "https://127.0.0.1:4747/"] {
+        for browser in ["https://github.com/foxion37/vibecoder-docent", "https://example.com/", "https://127.0.0.1:4747/"] {
             assert_eq!(navigation(&app, &u(browser)), Nav::Browser, "{browser}");
         }
         for bad in [

@@ -1468,7 +1468,7 @@
   "web.agent.load_failed": "에이전트 목록을 불러오지 못했어요: {message}",
   "web.agent.need_name": "에이전트 이름을 먼저 적어 주세요.",
   "web.agent.copied": "복사했어요. 지금 쓰는 AI의 대화창에 붙여 넣으세요.",
-  "web.agent.ask": "이 컴퓨터에서 아래 명령을 실행하고, 나온 안내대로 내가 쓰는 \"{name}\" 에이전트를 바이브코더 도슨트에 연결해 줘.\n{command}\n명령이 안 되면 이 글을 읽어 줘: https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md",
+  "web.agent.ask": "이 컴퓨터에서 아래 명령을 실행하고, 나온 안내대로 내가 쓰는 \"{name}\" 에이전트를 바이브코더 도슨트에 연결해 줘.\n{command}\n명령이 안 되면 이 글을 읽어 줘: https://github.com/foxion37/vibecoder-docent/blob/main/INSTALL-AGENT.md",
   "web.explain.none": "작업은 볼 수 있어요. 설명을 만들려면 Claude Code, Codex, OMP 중 하나가 필요해요. 설치하고 로그인한 뒤 '다시 찾기'를 눌러 주세요.",
   "web.explain.checking": "잘 작동하는지 확인하는 중이에요. 시간이 조금 걸려요.",
   "web.explain.ok": "잘 작동해요. 설명을 만들 수 있어요.",

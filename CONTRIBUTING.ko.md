@@ -2,7 +2,7 @@
 
 # 기여 안내
 
-바이브코더 도슨트에 고칠 점이나 아이디어가 있으면 이슈와 PR로 알려 주면 된다. 개발을 몰라도 [버그 제보](https://github.com/singandmong/vibecoder-docent/issues/new/choose)는 할 수 있다. 아래는 코드를 고치려는 사람에게 필요한 것만 적는다.
+바이브코더 도슨트에 고칠 점이나 아이디어가 있으면 이슈와 PR로 알려 주면 된다. 개발을 몰라도 [버그 제보](https://github.com/foxion37/vibecoder-docent/issues/new/choose)는 할 수 있다. 아래는 코드를 고치려는 사람에게 필요한 것만 적는다.
 
 ## 준비물
 

@@ -1468,7 +1468,7 @@
   "web.agent.load_failed": "无法加载智能体列表：{message}",
   "web.agent.need_name": "请先写上智能体名称。",
   "web.agent.copied": "已复制。请粘贴到你正在用的 AI 的对话框中。",
-  "web.agent.ask": "请在这台电脑上运行下面的命令，并按照输出的说明把我使用的“{name}”智能体连接到 Vibecoder Docent。\n{command}\n如果命令无法运行，请阅读：https://github.com/singandmong/vibecoder-docent/blob/main/INSTALL-AGENT.md",
+  "web.agent.ask": "请在这台电脑上运行下面的命令，并按照输出的说明把我使用的“{name}”智能体连接到 Vibecoder Docent。\n{command}\n如果命令无法运行，请阅读：https://github.com/foxion37/vibecoder-docent/blob/main/INSTALL-AGENT.md",
   "web.explain.none": "可以查看工作。要生成讲解，需要 Claude Code、Codex、OMP 中的一个。请安装并登录，然后点击重新查找。",
   "web.explain.checking": "正在确认能否使用，请稍等。",
   "web.explain.ok": "可以正常使用，能生成讲解了。",

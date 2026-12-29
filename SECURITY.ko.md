@@ -28,7 +28,7 @@
 - 파일을 고치거나 명령을 실행하는 경로가 없다. 유일한 예외는 도슨트 자신의 업데이트다(ADR 0072의 화면과 명령, ADR 0077의 텔레그램 주인 버튼).
 - **설명하는 모델에는 도구를 하나도 주지 않는다**(ADR 0160). 세션 기록에 악성 지시가 섞여 있어도 모델이 파일을 읽거나 인터넷에 접속하거나 사용자가 연결한 도구(MCP)를 부를 수 없다. 틀린 설명을 쓰게 만들 수는 있다. Codex 는 끄는 옵션이 기능마다 나뉘어 있어, 읽기 전용 샌드박스에서 셸, 웹 검색, 앱 연결을 하나씩 끈다.
 - 설명은 이 컴퓨터의 omp, Claude Code, Codex 중 있는 것으로 만든다(ADR 0153). 그 도구의 로그인을 그대로 쓴다. Claude Code 와 Codex 의 사용자 설정에서는 모델 주소, 인증, 기본 모델만 읽는다. 훅, 플러그인, 권한 설정은 읽지 않고, 저장소 안의 설정도 읽지 않는다.
-- 질문 하나에 모델을 두 번 부른다(설명 → 학습 분류). 전체 보기의 한 줄과 세션 이름은 묻지 않아도 부른다. 네트워크로 나가는 것은 그 도구가 하는 호출, 켠 경우 Jev 판정(`https://api.typesafe.ai`, `TYPESAFE_API_KEY`), 고른 경우 Gemini 판정(`https://generativelanguage.googleapis.com`, `GEMINI_API_KEY`), 켠 경우 텔레그램 Bot API(`https://api.telegram.org`, 아래 "텔레그램 봇"), 켠 경우 모바일 연결의 릴레이 서버(위 "모바일 연결"), 새 버전 확인(GitHub 릴리스 API `https://api.github.com/repos/singandmong/vibecoder-docent/releases/latest`, 시험판 빌드는 `https://api.github.com/repos/singandmong/vibecoder-docent/releases?per_page=20`, 웹과 터미널의 업데이트 확인에도 쓰고, 봇을 켜면 시작 때와 매일 한 번 부른다), peer 조회뿐이다.
+- 질문 하나에 모델을 두 번 부른다(설명 → 학습 분류). 전체 보기의 한 줄과 세션 이름은 묻지 않아도 부른다. 네트워크로 나가는 것은 그 도구가 하는 호출, 켠 경우 Jev 판정(`https://api.typesafe.ai`, `TYPESAFE_API_KEY`), 고른 경우 Gemini 판정(`https://generativelanguage.googleapis.com`, `GEMINI_API_KEY`), 켠 경우 텔레그램 Bot API(`https://api.telegram.org`, 아래 "텔레그램 봇"), 켠 경우 모바일 연결의 릴레이 서버(위 "모바일 연결"), 새 버전 확인(GitHub 릴리스 API `https://api.github.com/repos/foxion37/vibecoder-docent/releases/latest`, 시험판 빌드는 `https://api.github.com/repos/foxion37/vibecoder-docent/releases?per_page=20`, 웹과 터미널의 업데이트 확인에도 쓰고, 봇을 켜면 시작 때와 매일 한 번 부른다), peer 조회뿐이다.
 
 ## 읽는 것과 저장하는 것
 
@@ -72,7 +72,7 @@
 
 GitHub Security 탭의 **Report a vulnerability**(Private vulnerability reporting)로 알린다.
 
-<https://github.com/singandmong/vibecoder-docent/security/advisories/new>
+<https://github.com/foxion37/vibecoder-docent/security/advisories/new>
 
 공개 이슈에는 쓰지 않는다. 함께 적으면 좋은 것:
 
