@@ -1,0 +1,1904 @@
+{
+ "recordedAt": "2026-12-29T15:23:50.101Z",
+ "api": {
+  "/api/sessions": [
+   {
+    "id": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+    "provider": "codex",
+    "title": "Publica la nueva versión del blog",
+    "project": "blog",
+    "cwd": "/srv/sites/blog",
+    "started": "2026-12-29T15:16:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 696,
+    "first": "Publica la nueva versión del blog",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "blog",
+    "recent": "La compilación está lista y se está subiendo al servidor.",
+    "said": "fdf180e496d1a122",
+    "branch": "release/2.0",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "provider": "codex",
+    "title": "Permite cambiar la cantidad en el carrito",
+    "project": "shop",
+    "cwd": "~/work/shop/.worktrees/cart",
+    "started": "2026-12-29T15:03:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 1441,
+    "first": "Permite cambiar la cantidad en el carrito",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Conectando la API de consulta de existencias al carrito.",
+    "said": "e58af200425f966d",
+    "branch": "feat/cart",
+    "worktree": "cart",
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+    "provider": "cursor",
+    "title": "La búsqueda de productos es muy lenta",
+    "project": "shop",
+    "cwd": "~/work/shop/.worktrees/search",
+    "started": "2026-12-29T15:16:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 712,
+    "first": "La búsqueda de productos es muy lenta",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Agregando un índice a los nombres de productos y midiendo la velocidad.",
+    "said": "e5fc8c3edfeed922",
+    "branch": "feat/search",
+    "worktree": "search",
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+    "provider": "claude",
+    "title": "Agrega una tabla de ventas a la pantalla de administración",
+    "project": "shop-admin",
+    "cwd": "~/work/shop/apps/admin",
+    "started": "2026-12-29T15:16:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 701,
+    "first": "Agrega una tabla de ventas a la pantalla de administración",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop-admin",
+    "recent": "Escribiendo la consulta de ventas diarias.",
+    "said": "cf362da5b54ac47f",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+    "provider": "omp",
+    "title": "Mueve los datos de pedidos al nuevo servidor durante la noch…",
+    "project": "shop",
+    "cwd": "/srv/shop",
+    "started": "2026-12-29T15:15:50.101Z",
+    "updated": "2026-12-29T15:21:50.101Z",
+    "bytes": 710,
+    "first": "Mueve los datos de pedidos al nuevo servidor durante la noche",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Se movieron 31,200 de 48,000 pedidos.",
+    "said": "3b14059eb2a47d34",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "provider": "claude",
+    "title": "Agrega inicio de sesión a mi tienda",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:33:50.101Z",
+    "updated": "2026-12-29T15:20:50.101Z",
+    "bytes": 3048,
+    "first": "Agrega inicio de sesión a mi tienda",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "El inicio de sesión con Google está conectado.",
+    "said": "f3cbc2d7ba3dc6c3",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+    "provider": "omp",
+    "title": "A veces fallan los pagos. Averigua por qué",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:59:50.101Z",
+    "updated": "2026-12-29T15:17:50.101Z",
+    "bytes": 1588,
+    "first": "A veces fallan los pagos. Averigua por qué",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Encontré la causa.",
+    "waiting": "¿Qué debe pasar cuando falla un pago?",
+    "choice": true,
+    "said": "2714008cb1f3b677",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl",
+    "provider": "antigravity",
+    "title": "Haz que el menú se vea bien en celulares",
+    "project": "cafe-menu",
+    "cwd": "~/work/cafe-menu",
+    "started": "2026-12-29T15:06:50.101Z",
+    "updated": "2026-12-29T15:12:50.101Z",
+    "bytes": 787,
+    "first": "Haz que el menú se vea bien en celulares",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "cafe-menu",
+    "recent": "Apliqué un diseño adaptable.",
+    "said": "20df50433be20a45",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl",
+    "provider": "omp",
+    "title": "Reproduce la falla de pago",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:58:50.101Z",
+    "updated": "2026-12-29T15:04:50.101Z",
+    "bytes": 670,
+    "first": "Reproduce la falla de pago",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Retrasar la respuesta a 6 segundos causa el mismo error.",
+    "said": "58c484680525354b",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl",
+    "provider": "omp",
+    "title": "Analiza los registros de pago",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:57:50.101Z",
+    "updated": "2026-12-29T15:03:50.101Z",
+    "bytes": 689,
+    "first": "Analiza los registros de pago",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Revisé 1,204 registros de pago.",
+    "said": "3c9b0a35db605e14",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+    "provider": "omp",
+    "title": "Lee el código de pago",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:56:50.101Z",
+    "updated": "2026-12-29T15:02:50.101Z",
+    "bytes": 671,
+    "first": "Lee el código de pago",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "La ruta de tiempo agotado en payment.ts no cancela el pedido.",
+    "said": "9aac85c25eb87c95",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl",
+    "provider": "claude",
+    "title": "Muestra nuestro horario de atención",
+    "project": "cafe-menu",
+    "cwd": "~/work/cafe-menu/.worktrees/hours",
+    "started": "2026-12-29T13:42:50.101Z",
+    "updated": "2026-12-29T13:48:50.101Z",
+    "bytes": 718,
+    "first": "Muestra nuestro horario de atención",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "cafe-menu",
+    "recent": "Puse el horario arriba y los días sin atención aparecen como cerrados.",
+    "said": "c98aef47411af2d5",
+    "branch": "feat/hours",
+    "worktree": "hours",
+    "open": false
+   },
+   {
+    "id": "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl",
+    "provider": "opencode",
+    "title": "Quiero agregar fotos a mis notas de viaje",
+    "project": "travel-notes",
+    "cwd": "~/personal/2026/travel-notes",
+    "started": "2026-12-29T12:27:50.101Z",
+    "updated": "2026-12-29T12:33:50.101Z",
+    "bytes": 721,
+    "first": "Quiero agregar fotos a mis notas de viaje",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "travel-notes",
+    "recent": "Creé la carga de fotos.",
+    "said": "c833406dbb3516f6",
+    "branch": "main",
+    "worktree": null,
+    "open": false
+   },
+   {
+    "id": "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl",
+    "provider": "gemini",
+    "title": "Traduce las entradas de mi blog al inglés",
+    "project": "blog",
+    "cwd": "/srv/sites/blog/.worktrees/en",
+    "started": "2026-12-29T11:17:50.101Z",
+    "updated": "2026-12-29T11:23:50.101Z",
+    "bytes": 667,
+    "first": "Traduce las entradas de mi blog al inglés",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "blog",
+    "recent": "Traduje 18 entradas al inglés.",
+    "said": "d393fa70a6ec8ec9",
+    "branch": "feat/en",
+    "worktree": "en",
+    "open": false
+   }
+  ],
+  "/api/profiles": [
+   {
+    "id": "default",
+    "name": "Predeterminado",
+    "defaultDifficulty": "NORMAL",
+    "domainDifficulties": {},
+    "model": null,
+    "modelScope": null,
+    "autoExplain": false,
+    "codeContext": true,
+    "lightModel": null,
+    "autoBrief": true,
+    "judge": null
+   }
+  ],
+  "/api/glossary?profileId=default": [
+   {
+    "term": "desplegar",
+    "gloss": "Poner lo que creaste en el sitio real para que otros lo vean.",
+    "count": 4,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "API",
+    "gloss": "Un mostrador fijo donde los programas se piden cosas entre sí.",
+    "count": 3,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "índice",
+    "gloss": "Una tabla de consulta que encuentra datos rápido, como el índice al final de un libro.",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "reversión",
+    "gloss": "Volver a la versión anterior al cambio.",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "URL de retorno",
+    "gloss": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión.",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:21:14.101Z"
+   },
+   {
+    "term": "cookie de sesión",
+    "gloss": "Una pequeña nota guardada en tu navegador que dice que ya iniciaste sesión.",
+    "count": 1,
+    "lastSeen": "2026-12-29T14:54:14.101Z"
+   }
+  ],
+  "/api/prefetch?profileId=default": {
+   "enabled": false,
+   "used": 0,
+   "queued": 0,
+   "limit": 5
+  },
+  "/api/session-prefs?profileId=default": [],
+  "/api/favorites?profileId=default": [],
+  "/api/folders?profileId=default": {
+   "folders": []
+  },
+  "/api/review/terms?profileId=default": {
+   "terms": [
+    {
+     "key": "desplegar",
+     "term": "desplegar",
+     "gloss": "Poner lo que creaste en el sitio real para que otros lo vean.",
+     "count": 4,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": [
+      {
+       "key": "reversión",
+       "term": "reversión"
+      },
+      {
+       "key": "url de retorno",
+       "term": "URL de retorno"
+      }
+     ]
+    },
+    {
+     "key": "api",
+     "term": "API",
+     "gloss": "Un mostrador fijo donde los programas se piden cosas entre sí.",
+     "count": 3,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": []
+    },
+    {
+     "key": "reversión",
+     "term": "reversión",
+     "gloss": "Volver a la versión anterior al cambio.",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": [
+      {
+       "key": "desplegar",
+       "term": "desplegar"
+      }
+     ]
+    },
+    {
+     "key": "índice",
+     "term": "índice",
+     "gloss": "Una tabla de consulta que encuentra datos rápido, como el índice al final de un libro.",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": []
+    },
+    {
+     "key": "url de retorno",
+     "term": "URL de retorno",
+     "gloss": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión.",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:21:14.101Z",
+     "related": [
+      {
+       "key": "desplegar",
+       "term": "desplegar"
+      },
+      {
+       "key": "cookie de sesión",
+       "term": "cookie de sesión"
+      }
+     ]
+    },
+    {
+     "key": "cookie de sesión",
+     "term": "cookie de sesión",
+     "gloss": "Una pequeña nota guardada en tu navegador que dice que ya iniciaste sesión.",
+     "count": 1,
+     "lastSeen": "2026-12-29T14:54:14.101Z",
+     "related": [
+      {
+       "key": "url de retorno",
+       "term": "URL de retorno"
+      }
+     ]
+    }
+   ],
+   "pending": 0
+  },
+  "/api/review/topics?profileId=default": {
+   "topics": []
+  },
+  "/api/review/term?key=desplegar&profileId=default": {
+   "key": "desplegar",
+   "term": "desplegar",
+   "gloss": "Poner lo que creaste en el sitio real para que otros lo vean.",
+   "count": 4,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [
+    {
+     "key": "reversión",
+     "term": "reversión"
+    },
+    {
+     "key": "url de retorno",
+     "term": "URL de retorno"
+    }
+   ],
+   "senses": [
+    {
+     "name": "desplegar",
+     "easy": "Poner lo que creaste en el sitio real para que otros lo vean.",
+     "heard": "Voy a desplegar cuando la compilación pase.",
+     "means": "Hasta que esto termine, los visitantes siguen viendo la versión anterior.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Publicando la nueva versión del blog.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "ts": "2026-12-29T15:22:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Ya se movieron cerca de dos tercios de los pedidos.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:21:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Dale a Google la dirección de tu tienda.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:10:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "ts": "2026-12-29T15:10:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "El carrito tiene botones de más y menos.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+     "headline": "Publicando la nueva versión del blog.",
+     "explain": "Las entradas y fotos quedan igual.\n\nSe puede volver a la versión anterior.",
+     "raw": "Las entradas y fotos quedan igual.",
+     "keywords": [
+      {
+       "term": "desplegar",
+       "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+      },
+      {
+       "term": "reversión",
+       "gloss": "Volver a la versión anterior al cambio."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+     "headline": "Ya se movieron cerca de dos tercios de los pedidos.",
+     "explain": "Van 31,200 de 48,000, faltan unos 40 minutos.\n\nLos datos originales se copian, no se borran.",
+     "raw": "Van 31,200 de 48,000, faltan unos 40 minutos.",
+     "keywords": [
+      {
+       "term": "reversión",
+       "gloss": "Volver a la versión anterior al cambio."
+      },
+      {
+       "term": "desplegar",
+       "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Dale a Google la dirección de tu tienda.",
+     "explain": "El inicio de sesión con Google está listo. Registra esta dirección para que también funcione en el sitio real.\n\n1. Abre la consola de Google (console.cloud.google.com).\n2. Ve a APIs y servicios > Credenciales.\n3. Abre el elemento de inicio de sesión que creaste y pega la dirección de arriba en el campo **URL de retorno**.",
+     "raw": "El inicio de sesión con Google está listo. Registra esta dirección para que también funcione en el sitio real.",
+     "keywords": [
+      {
+       "term": "URL de retorno",
+       "gloss": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión."
+      },
+      {
+       "term": "desplegar",
+       "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:10:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+     "headline": "El carrito tiene botones de más y menos.",
+     "explain": "El total cambia al instante.\n\nAún no está en el sitio real.",
+     "raw": "El total cambia al instante.",
+     "keywords": [
+      {
+       "term": "desplegar",
+       "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=api&profileId=default": {
+   "key": "api",
+   "term": "API",
+   "gloss": "Un mostrador fijo donde los programas se piden cosas entre sí.",
+   "count": 3,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [],
+   "senses": [
+    {
+     "name": "API",
+     "easy": "Un mostrador fijo donde los programas se piden cosas entre sí.",
+     "heard": "Conecté la API de consulta de existencias al carrito.",
+     "means": "Tu carrito ahora puede preguntar cuántos artículos quedan.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Los botones ya funcionan, falta revisar existencias.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:06:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+     "ts": "2026-12-29T15:06:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Los errores venían de respuestas de pago lentas.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:03:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+     "ts": "2026-12-29T15:03:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Se halló dónde un pago lento deja abierto el pedido.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+     "headline": "Los botones ya funcionan, falta revisar existencias.",
+     "explain": "Ahora se resuelve qué pasa si dos personas quieren el último artículo a la vez.\n\nEl botón se detiene cuando se acaban las existencias.",
+     "raw": "Ahora se resuelve qué pasa si dos personas quieren el último artículo a la vez.",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "Un mostrador fijo donde los programas se piden cosas entre sí."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:06:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+     "headline": "Los errores venían de respuestas de pago lentas.",
+     "explain": "Después de 5 segundos, el pedido quedaba, pero el pago se cancelaba.\n\nTres ayudantes revisaron los registros, el código y las pruebas.",
+     "raw": "Después de 5 segundos, el pedido quedaba, pero el pago se cancelaba.",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "Un mostrador fijo donde los programas se piden cosas entre sí."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:03:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+     "headline": "Se halló dónde un pago lento deja abierto el pedido.",
+     "explain": "Hay un solo lugar que corregir.\n\nEstá en payment.ts.",
+     "raw": "Hay un solo lugar que corregir.",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "Un mostrador fijo donde los programas se piden cosas entre sí."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=reversi%C3%B3n&profileId=default": {
+   "key": "reversión",
+   "term": "reversión",
+   "gloss": "Volver a la versión anterior al cambio.",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [
+    {
+     "key": "desplegar",
+     "term": "desplegar"
+    }
+   ],
+   "senses": [
+    {
+     "name": "reversión",
+     "easy": "Volver a la versión anterior al cambio.",
+     "heard": "Si algo falla, haré una reversión.",
+     "means": "Puedes deshacer una mala actualización.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Publicando la nueva versión del blog.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "ts": "2026-12-29T15:22:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Ya se movieron cerca de dos tercios de los pedidos.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+     "headline": "Publicando la nueva versión del blog.",
+     "explain": "Las entradas y fotos quedan igual.\n\nSe puede volver a la versión anterior.",
+     "raw": "Las entradas y fotos quedan igual.",
+     "keywords": [
+      {
+       "term": "desplegar",
+       "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+      },
+      {
+       "term": "reversión",
+       "gloss": "Volver a la versión anterior al cambio."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+     "headline": "Ya se movieron cerca de dos tercios de los pedidos.",
+     "explain": "Van 31,200 de 48,000, faltan unos 40 minutos.\n\nLos datos originales se copian, no se borran.",
+     "raw": "Van 31,200 de 48,000, faltan unos 40 minutos.",
+     "keywords": [
+      {
+       "term": "reversión",
+       "gloss": "Volver a la versión anterior al cambio."
+      },
+      {
+       "term": "desplegar",
+       "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=%C3%ADndice&profileId=default": {
+   "key": "índice",
+   "term": "índice",
+   "gloss": "Una tabla de consulta que encuentra datos rápido, como el índice al final de un libro.",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [],
+   "senses": [
+    {
+     "name": "índice",
+     "easy": "Una tabla de consulta que encuentra datos rápido, como el índice al final de un libro.",
+     "heard": "Agregué un índice a la columna de nombres de productos.",
+     "means": "La búsqueda sigue siendo rápida aunque aumenten los productos.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Acelerando la búsqueda y midiendo el tiempo.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+     "sessionId": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Creando la parte que suma las ventas del día.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+     "headline": "Acelerando la búsqueda y midiendo el tiempo.",
+     "explain": "Ahora encuentra artículos rápido aunque haya muchos productos.\n\nLos nombres de productos ahora tienen un **índice**.",
+     "raw": "Ahora encuentra artículos rápido aunque haya muchos productos.",
+     "keywords": [
+      {
+       "term": "índice",
+       "gloss": "Una tabla de consulta que encuentra datos rápido, como el índice al final de un libro."
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+     "headline": "Creando la parte que suma las ventas del día.",
+     "explain": "Preparando los números para la tabla.\n\nLos reembolsos no se incluyen.",
+     "raw": "Preparando los números para la tabla.",
+     "keywords": [
+      {
+       "term": "índice",
+       "gloss": "Una tabla de consulta que encuentra datos rápido, como el índice al final de un libro."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=url+de+retorno&profileId=default": {
+   "key": "url de retorno",
+   "term": "URL de retorno",
+   "gloss": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión.",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:21:14.101Z",
+   "related": [
+    {
+     "key": "desplegar",
+     "term": "desplegar"
+    },
+    {
+     "key": "cookie de sesión",
+     "term": "cookie de sesión"
+    }
+   ],
+   "senses": [
+    {
+     "name": "URL de retorno",
+     "easy": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión.",
+     "heard": "Registré la URL de retorno en la consola de Google.",
+     "means": "Si está mal, las personas se quedan atascadas después de iniciar sesión con Google.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:21:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Dale a Google la dirección de tu tienda.",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T14:54:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Tu tienda ya tiene inicio de sesión.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Dale a Google la dirección de tu tienda.",
+     "explain": "El inicio de sesión con Google está listo. Registra esta dirección para que también funcione en el sitio real.\n\n1. Abre la consola de Google (console.cloud.google.com).\n2. Ve a APIs y servicios > Credenciales.\n3. Abre el elemento de inicio de sesión que creaste y pega la dirección de arriba en el campo **URL de retorno**.",
+     "raw": "El inicio de sesión con Google está listo. Registra esta dirección para que también funcione en el sitio real.",
+     "keywords": [
+      {
+       "term": "URL de retorno",
+       "gloss": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión."
+      },
+      {
+       "term": "desplegar",
+       "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+      }
+     ]
+    },
+    "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Tu tienda ya tiene inicio de sesión.",
+     "explain": "Inicia sesión una vez y seguirá abierta, incluso después de cerrar el navegador.\n\nCuando inicias sesión, el servidor deja una **cookie de sesión** en tu navegador. La próxima vez, la usa para reconocerte.",
+     "raw": "Inicia sesión una vez y seguirá abierta, incluso después de cerrar el navegador.",
+     "keywords": [
+      {
+       "term": "cookie de sesión",
+       "gloss": "Una pequeña nota guardada en tu navegador que dice que ya iniciaste sesión."
+      },
+      {
+       "term": "URL de retorno",
+       "gloss": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión."
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=cookie+de+sesi%C3%B3n&profileId=default": {
+   "key": "cookie de sesión",
+   "term": "cookie de sesión",
+   "gloss": "Una pequeña nota guardada en tu navegador que dice que ya iniciaste sesión.",
+   "count": 1,
+   "lastSeen": "2026-12-29T14:54:14.101Z",
+   "related": [
+    {
+     "key": "url de retorno",
+     "term": "URL de retorno"
+    }
+   ],
+   "senses": [
+    {
+     "name": "cookie de sesión",
+     "easy": "Una pequeña nota guardada en tu navegador que dice que ya iniciaste sesión.",
+     "heard": "Mantengo la sesión abierta con una cookie de sesión.",
+     "means": "Las personas no tienen que iniciar sesión cada vez.",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T14:54:14.101Z",
+     "auto": false,
+     "question": "¿Qué significa esto?",
+     "headline": "Tu tienda ya tiene inicio de sesión.",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Tu tienda ya tiene inicio de sesión.",
+     "explain": "Inicia sesión una vez y seguirá abierta, incluso después de cerrar el navegador.\n\nCuando inicias sesión, el servidor deja una **cookie de sesión** en tu navegador. La próxima vez, la usa para reconocerte.",
+     "raw": "Inicia sesión una vez y seguirá abierta, incluso después de cerrar el navegador.",
+     "keywords": [
+      {
+       "term": "cookie de sesión",
+       "gloss": "Una pequeña nota guardada en tu navegador que dice que ya iniciaste sesión."
+      },
+      {
+       "term": "URL de retorno",
+       "gloss": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión."
+      }
+     ]
+    }
+   }
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000001.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "ts": "2026-12-29T14:54:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Creé la pantalla de inicio de sesión y mantuve la sesión abierta con una cookie de sesión.",
+     "text": "Creé la pantalla de inicio de sesión y mantuve la sesión abierta con una cookie de sesión. Las contraseñas se cifran con hash bcrypt. Las 12 pruebas pasan."
+    },
+    "answer": {
+     "headline": "Tu tienda ya tiene inicio de sesión.",
+     "explain": "Inicia sesión una vez y seguirá abierta, incluso después de cerrar el navegador.\n\nCuando inicias sesión, el servidor deja una **cookie de sesión** en tu navegador. La próxima vez, la usa para reconocerte.",
+     "raw": "Inicia sesión una vez y seguirá abierta, incluso después de cerrar el navegador."
+    },
+    "keywords": [
+     {
+      "term": "cookie de sesión",
+      "gloss": "Una pequeña nota guardada en tu navegador que dice que ya iniciaste sesión."
+     },
+     {
+      "term": "URL de retorno",
+      "gloss": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión."
+     }
+    ],
+    "profileId": "default",
+    "thread": "4457c0d94dc9a6f2"
+   },
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "ts": "2026-12-29T15:21:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "El inicio de sesión con Google está conectado.",
+     "text": "El inicio de sesión con Google está conectado. Funciona en local, pero la dirección publicada necesita que su URL de retorno esté registrada en la consola de Google.\n\nDirección para registrar: https://shop.example.com/api/auth/callback"
+    },
+    "answer": {
+     "headline": "Dale a Google la dirección de tu tienda.",
+     "explain": "El inicio de sesión con Google está listo. Registra esta dirección para que también funcione en el sitio real.\n\n1. Abre la consola de Google (console.cloud.google.com).\n2. Ve a APIs y servicios > Credenciales.\n3. Abre el elemento de inicio de sesión que creaste y pega la dirección de arriba en el campo **URL de retorno**.",
+     "raw": "El inicio de sesión con Google está listo. Registra esta dirección para que también funcione en el sitio real."
+    },
+    "keywords": [
+     {
+      "term": "URL de retorno",
+      "gloss": "La dirección que trae a las personas de vuelta a tu sitio después de iniciar sesión."
+     },
+     {
+      "term": "desplegar",
+      "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+     }
+    ],
+    "profileId": "default",
+    "thread": "39397472463ba79d"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000001.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000002.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "ts": "2026-12-29T15:10:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Agregué botones de cantidad.",
+     "text": "Agregué botones de cantidad. Puedes cambiarla con más y menos."
+    },
+    "answer": {
+     "headline": "El carrito tiene botones de más y menos.",
+     "explain": "El total cambia al instante.\n\nAún no está en el sitio real.",
+     "raw": "El total cambia al instante."
+    },
+    "keywords": [
+     {
+      "term": "desplegar",
+      "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+     }
+    ],
+    "profileId": "default",
+    "thread": "3d6985d968e8f63d"
+   },
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Conectando la API de consulta de existencias al carrito.",
+     "text": "Conectando la API de consulta de existencias al carrito. Los botones de cantidad están listos y faltan los pedidos simultáneos."
+    },
+    "answer": {
+     "headline": "Los botones ya funcionan, falta revisar existencias.",
+     "explain": "Ahora se resuelve qué pasa si dos personas quieren el último artículo a la vez.\n\nEl botón se detiene cuando se acaban las existencias.",
+     "raw": "Ahora se resuelve qué pasa si dos personas quieren el último artículo a la vez."
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "Un mostrador fijo donde los programas se piden cosas entre sí."
+     }
+    ],
+    "profileId": "default",
+    "thread": "d879a106dfd54822"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000002.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000003.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Agregando un índice a los nombres de productos y midiendo la velocidad.",
+     "text": "Agregando un índice a los nombres de productos y midiendo la velocidad."
+    },
+    "answer": {
+     "headline": "Acelerando la búsqueda y midiendo el tiempo.",
+     "explain": "Ahora encuentra artículos rápido aunque haya muchos productos.\n\nLos nombres de productos ahora tienen un **índice**.",
+     "raw": "Ahora encuentra artículos rápido aunque haya muchos productos."
+    },
+    "keywords": [
+     {
+      "term": "índice",
+      "gloss": "Una tabla de consulta que encuentra datos rápido, como el índice al final de un libro."
+     }
+    ],
+    "profileId": "default",
+    "thread": "82de5b5cf0c5d28a"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000003.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000004.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+    "ts": "2026-12-29T15:06:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Encontré la causa.",
+     "text": "Encontré la causa. Si la empresa de pagos tarda más de 5 segundos, el pedido queda, pero el pago se cancela."
+    },
+    "answer": {
+     "headline": "Los errores venían de respuestas de pago lentas.",
+     "explain": "Después de 5 segundos, el pedido quedaba, pero el pago se cancelaba.\n\nTres ayudantes revisaron los registros, el código y las pruebas.",
+     "raw": "Después de 5 segundos, el pedido quedaba, pero el pago se cancelaba."
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "Un mostrador fijo donde los programas se piden cosas entre sí."
+     }
+    ],
+    "profileId": "default",
+    "thread": "ba37fe98cec493f8"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000004.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000005.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl",
+    "ts": "2026-12-29T15:04:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Revisé 1,204 registros de pago.",
+     "text": "Revisé 1,204 registros de pago. Las 37 fallas fueron respuestas lentas."
+    },
+    "answer": {
+     "headline": "Se revisaron 1,204 registros de pago.",
+     "explain": "Las 37 fallas fueron respuestas lentas.\n\nNo se encontró otra causa.",
+     "raw": "Las 37 fallas fueron respuestas lentas."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "3d00b046473b0adf"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000005.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000006.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+    "ts": "2026-12-29T15:03:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "La ruta de tiempo agotado en payment.",
+     "text": "La ruta de tiempo agotado en payment.ts no cancela el pedido."
+    },
+    "answer": {
+     "headline": "Se halló dónde un pago lento deja abierto el pedido.",
+     "explain": "Hay un solo lugar que corregir.\n\nEstá en payment.ts.",
+     "raw": "Hay un solo lugar que corregir."
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "Un mostrador fijo donde los programas se piden cosas entre sí."
+     }
+    ],
+    "profileId": "default",
+    "thread": "62923a22080d2ba4"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000006.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000007.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl",
+    "ts": "2026-12-29T15:05:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Retrasar la respuesta a 6 segundos causa el mismo error.",
+     "text": "Retrasar la respuesta a 6 segundos causa el mismo error."
+    },
+    "answer": {
+     "headline": "Se logró repetir el mismo error.",
+     "explain": "Una respuesta retrasada falla de la misma manera.\n\nUsa esto para comprobar la corrección.",
+     "raw": "Una respuesta retrasada falla de la misma manera."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "f8ac0cc8e457f598"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000007.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000008.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+    "ts": "2026-12-29T15:22:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Se movieron 31,200 de 48,000 pedidos.",
+     "text": "Se movieron 31,200 de 48,000 pedidos. Faltan unos 40 minutos."
+    },
+    "answer": {
+     "headline": "Ya se movieron cerca de dos tercios de los pedidos.",
+     "explain": "Van 31,200 de 48,000, faltan unos 40 minutos.\n\nLos datos originales se copian, no se borran.",
+     "raw": "Van 31,200 de 48,000, faltan unos 40 minutos."
+    },
+    "keywords": [
+     {
+      "term": "reversión",
+      "gloss": "Volver a la versión anterior al cambio."
+     },
+     {
+      "term": "desplegar",
+      "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+     }
+    ],
+    "profileId": "default",
+    "thread": "245fa3935d2389a1"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000008.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop-admin%2Fa1111111-0000-4000-8000-000000000009.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Escribiendo la consulta de ventas diarias.",
+     "text": "Escribiendo la consulta de ventas diarias."
+    },
+    "answer": {
+     "headline": "Creando la parte que suma las ventas del día.",
+     "explain": "Preparando los números para la tabla.\n\nLos reembolsos no se incluyen.",
+     "raw": "Preparando los números para la tabla."
+    },
+    "keywords": [
+     {
+      "term": "índice",
+      "gloss": "Una tabla de consulta que encuentra datos rápido, como el índice al final de un libro."
+     }
+    ],
+    "profileId": "default",
+    "thread": "cbd64992c7661447"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop-admin%2Fa1111111-0000-4000-8000-000000000009.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000010.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl",
+    "ts": "2026-12-29T15:13:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Apliqué un diseño adaptable.",
+     "text": "Apliqué un diseño adaptable. Faltan los originales de 3 fotos del menú, así que puse imágenes provisionales. Pon los originales en public/menu."
+    },
+    "answer": {
+     "headline": "Agrega 3 fotos del menú.",
+     "explain": "La pantalla para celular está lista, pero por ahora tiene imágenes provisionales.\n\n1. Prepara las 3 fotos.\n2. Ponlas en la carpeta de arriba.\n3. Dile a la IA \"las fotos ya están\".",
+     "raw": "La pantalla para celular está lista, pero por ahora tiene imágenes provisionales."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "ca688bd93008bf4a"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000010.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000011.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl",
+    "ts": "2026-12-29T13:49:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Puse el horario arriba y los días sin atención aparecen como cerrados.",
+     "text": "Puse el horario arriba y los días sin atención aparecen como cerrados."
+    },
+    "answer": {
+     "headline": "El horario aparece arriba.",
+     "explain": "Los días sin atención dicen cerrado.\n\nPuedes configurar cada día por separado.",
+     "raw": "Los días sin atención dicen cerrado."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "1ba5278d3762e39c"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000011.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-travel-notes%2Fa1111111-0000-4000-8000-000000000012.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl",
+    "ts": "2026-12-29T12:34:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Creé la carga de fotos.",
+     "text": "Creé la carga de fotos. Todo lo que pase de 5MB se reduce automáticamente."
+    },
+    "answer": {
+     "headline": "Puedes agregar fotos a tus notas de viaje.",
+     "explain": "Las fotos demasiado grandes se reducen por ti.\n\nSolo cambia el tamaño.",
+     "raw": "Las fotos demasiado grandes se reducen por ti."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "2c5e8b751fd5faf3"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-travel-notes%2Fa1111111-0000-4000-8000-000000000012.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000013.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "La compilación está lista y se está subiendo al servidor.",
+     "text": "La compilación está lista y se está subiendo al servidor."
+    },
+    "answer": {
+     "headline": "Publicando la nueva versión del blog.",
+     "explain": "Las entradas y fotos quedan igual.\n\nSe puede volver a la versión anterior.",
+     "raw": "Las entradas y fotos quedan igual."
+    },
+    "keywords": [
+     {
+      "term": "desplegar",
+      "gloss": "Poner lo que creaste en el sitio real para que otros lo vean."
+     },
+     {
+      "term": "reversión",
+      "gloss": "Volver a la versión anterior al cambio."
+     }
+    ],
+    "profileId": "default",
+    "thread": "b6d488c5de4f2aab"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000013.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000014.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl",
+    "ts": "2026-12-29T11:24:14.101Z",
+    "question": "¿Qué significa esto?",
+    "focus": {
+     "label": "Traduje 18 entradas al inglés.",
+     "text": "Traduje 18 entradas al inglés."
+    },
+    "answer": {
+     "headline": "Se tradujeron 18 entradas del blog al inglés.",
+     "explain": "También los títulos y los textos de las fotos.\n\nAún no están publicadas.",
+     "raw": "También los títulos y los textos de las fotos."
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "db9b74f97c963e0a"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000014.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  }
+ },
+ "live": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Hice un plan. Crear la tabla de usuarios, agregar la pantalla y la API de inicio de sesión, y luego conectar el inicio de sesión con Google.",
+    "ts": "2026-12-29T14:39:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "Hice un plan. Crear la tabla de usuarios, agregar la pantalla y la API de inicio de sesión, y luego …",
+     "text": "Hice un plan. Crear la tabla de usuarios, agregar la pantalla y la API de inicio de sesión, y luego conectar el inicio de sesión con Google."
+    },
+    "thread": "64cad158a65dfeff",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "alert",
+    "sub": "delete",
+    "text": "rm -rf src/legacy-auth",
+    "ts": "2026-12-29T14:47:50.101Z",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "rm -rf src/legacy-auth",
+     "text": "rm -rf src/legacy-auth\n2026-12-29T14:47:50.101Z"
+    },
+    "thread": "962015b83582870c",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "Creé la pantalla de inicio de sesión y mantuve la sesión abierta con una cookie de sesión. Las contraseñas se cifran con hash bcrypt. Las 12 pruebas pasan.",
+    "ts": "2026-12-29T14:53:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "Creé la pantalla de inicio de sesión y mantuve la sesión abierta con una cookie de sesión. Las contr…",
+     "text": "Creé la pantalla de inicio de sesión y mantuve la sesión abierta con una cookie de sesión. Las contraseñas se cifran con hash bcrypt. Las 12 pruebas pasan."
+    },
+    "thread": "4457c0d94dc9a6f2",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "El inicio de sesión con Google está conectado. Funciona en local, pero la dirección publicada necesita que su URL de retorno esté registrada en la consola de Google.\n\nDirección para registrar: https://shop.example.com/api/auth/callback",
+    "ts": "2026-12-29T15:20:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "El inicio de sesión con Google está conectado. Funciona en local, pero la dirección publicada necesi…",
+     "text": "El inicio de sesión con Google está conectado. Funciona en local, pero la dirección publicada necesita que su URL de retorno esté registrada en la consola de Google.\n\nDirección para registrar: https://shop.example.com/api/auth/callback"
+    },
+    "thread": "39397472463ba79d",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:23:50.397Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Agregué botones de cantidad. Puedes cambiarla con más y menos.",
+    "ts": "2026-12-29T15:09:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:51.920Z",
+    "focus": {
+     "label": "Agregué botones de cantidad. Puedes cambiarla con más y menos.",
+     "text": "Agregué botones de cantidad. Puedes cambiarla con más y menos."
+    },
+    "thread": "3d6985d968e8f63d",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "Conectando la API de consulta de existencias al carrito. Los botones de cantidad están listos y faltan los pedidos simultáneos.",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:51.920Z",
+    "focus": {
+     "label": "Conectando la API de consulta de existencias al carrito. Los botones de cantidad están listos y falt…",
+     "text": "Conectando la API de consulta de existencias al carrito. Los botones de cantidad están listos y faltan los pedidos simultáneos."
+    },
+    "thread": "d879a106dfd54822",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:23:51.920Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Agregando un índice a los nombres de productos y midiendo la velocidad.",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:53.427Z",
+    "focus": {
+     "label": "Agregando un índice a los nombres de productos y midiendo la velocidad.",
+     "text": "Agregando un índice a los nombres de productos y midiendo la velocidad."
+    },
+    "thread": "82de5b5cf0c5d28a",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:23:53.427Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Encontré la causa. Si la empresa de pagos tarda más de 5 segundos, el pedido queda, pero el pago se cancela.",
+    "ts": "2026-12-29T15:05:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:54.946Z",
+    "focus": {
+     "label": "Encontré la causa. Si la empresa de pagos tarda más de 5 segundos, el pedido queda, pero el pago se …",
+     "text": "Encontré la causa. Si la empresa de pagos tarda más de 5 segundos, el pedido queda, pero el pago se cancela."
+    },
+    "thread": "ba37fe98cec493f8",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "question",
+    "text": "¿Qué debe pasar cuando falla un pago?",
+    "options": [
+     {
+      "label": "Reintentar hasta tres veces",
+      "description": ""
+     },
+     {
+      "label": "Avisar al cliente enseguida",
+      "description": ""
+     }
+    ],
+    "ts": "2026-12-29T15:17:50.101Z",
+    "sub": "question",
+    "past": true,
+    "at": "2026-12-29T15:23:54.946Z",
+    "focus": {
+     "label": "¿Qué debe pasar cuando falla un pago?",
+     "text": "¿Qué debe pasar cuando falla un pago?\n\n선택지:\nReintentar hasta tres veces\nAvisar al cliente enseguida"
+    },
+    "thread": "da6ccb516ed2894b",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:23:54.947Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Revisé 1,204 registros de pago. Las 37 fallas fueron respuestas lentas.",
+    "ts": "2026-12-29T15:03:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:56.462Z",
+    "focus": {
+     "label": "Revisé 1,204 registros de pago. Las 37 fallas fueron respuestas lentas.",
+     "text": "Revisé 1,204 registros de pago. Las 37 fallas fueron respuestas lentas."
+    },
+    "thread": "3d00b046473b0adf",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:23:56.462Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "La ruta de tiempo agotado en payment.ts no cancela el pedido.",
+    "ts": "2026-12-29T15:02:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:57.973Z",
+    "focus": {
+     "label": "La ruta de tiempo agotado en payment.ts no cancela el pedido.",
+     "text": "La ruta de tiempo agotado en payment.ts no cancela el pedido."
+    },
+    "thread": "62923a22080d2ba4",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:23:57.973Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Retrasar la respuesta a 6 segundos causa el mismo error.",
+    "ts": "2026-12-29T15:04:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:59.499Z",
+    "focus": {
+     "label": "Retrasar la respuesta a 6 segundos causa el mismo error.",
+     "text": "Retrasar la respuesta a 6 segundos causa el mismo error."
+    },
+    "thread": "f8ac0cc8e457f598",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:23:59.499Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Se movieron 31,200 de 48,000 pedidos. Faltan unos 40 minutos.",
+    "ts": "2026-12-29T15:21:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:01.021Z",
+    "focus": {
+     "label": "Se movieron 31,200 de 48,000 pedidos. Faltan unos 40 minutos.",
+     "text": "Se movieron 31,200 de 48,000 pedidos. Faltan unos 40 minutos."
+    },
+    "thread": "245fa3935d2389a1",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:24:01.021Z"
+   }
+  ],
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Escribiendo la consulta de ventas diarias.",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:02.542Z",
+    "focus": {
+     "label": "Escribiendo la consulta de ventas diarias.",
+     "text": "Escribiendo la consulta de ventas diarias."
+    },
+    "thread": "cbd64992c7661447",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:24:02.542Z"
+   }
+  ],
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Apliqué un diseño adaptable. Faltan los originales de 3 fotos del menú, así que puse imágenes provisionales. Pon los originales en public/menu.",
+    "ts": "2026-12-29T15:12:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:04.074Z",
+    "focus": {
+     "label": "Apliqué un diseño adaptable. Faltan los originales de 3 fotos del menú, así que puse imágenes provis…",
+     "text": "Apliqué un diseño adaptable. Faltan los originales de 3 fotos del menú, así que puse imágenes provisionales. Pon los originales en public/menu."
+    },
+    "thread": "ca688bd93008bf4a",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:24:04.074Z"
+   }
+  ],
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Puse el horario arriba y los días sin atención aparecen como cerrados.",
+    "ts": "2026-12-29T13:48:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:05.603Z",
+    "focus": {
+     "label": "Puse el horario arriba y los días sin atención aparecen como cerrados.",
+     "text": "Puse el horario arriba y los días sin atención aparecen como cerrados."
+    },
+    "thread": "1ba5278d3762e39c",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:24:05.603Z"
+   }
+  ],
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Creé la carga de fotos. Todo lo que pase de 5MB se reduce automáticamente.",
+    "ts": "2026-12-29T12:33:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:07.129Z",
+    "focus": {
+     "label": "Creé la carga de fotos. Todo lo que pase de 5MB se reduce automáticamente.",
+     "text": "Creé la carga de fotos. Todo lo que pase de 5MB se reduce automáticamente."
+    },
+    "thread": "2c5e8b751fd5faf3",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:24:07.129Z"
+   }
+  ],
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "La compilación está lista y se está subiendo al servidor.",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:08.660Z",
+    "focus": {
+     "label": "La compilación está lista y se está subiendo al servidor.",
+     "text": "La compilación está lista y se está subiendo al servidor."
+    },
+    "thread": "b6d488c5de4f2aab",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:24:08.660Z"
+   }
+  ],
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "Traduje 18 entradas al inglés.",
+    "ts": "2026-12-29T11:23:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:10.187Z",
+    "focus": {
+     "label": "Traduje 18 entradas al inglés.",
+     "text": "Traduje 18 entradas al inglés."
+    },
+    "thread": "db9b74f97c963e0a",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "Viendo en vivo esta sesión",
+    "at": "2026-12-29T15:24:10.187Z"
+   }
+  ]
+ },
+ "briefs": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+   "headline": "El inicio de sesión con Google está listo.",
+   "todo": "Dale a Google la dirección de tu tienda.",
+   "kind": "check"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+   "headline": "Los botones ya funcionan, falta revisar existencias.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+   "headline": "Acelerando la búsqueda y midiendo el tiempo.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+   "headline": "Decide qué pasa cuando falla un pago.",
+   "todo": "",
+   "kind": "choose"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": {
+   "headline": "Se revisaron 1,204 registros de pago.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+   "headline": "Se halló dónde un pago lento deja abierto el pedido.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": {
+   "headline": "Se logró repetir el mismo error.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+   "headline": "Ya se movieron cerca de dos tercios de los pedidos.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+   "headline": "Creando la parte que suma las ventas del día.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": {
+   "headline": "La pantalla para celular está lista, pero por ahora tiene imágenes provisionales.",
+   "todo": "Agrega 3 fotos del menú.",
+   "kind": "type"
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": {
+   "headline": "El horario aparece arriba.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": {
+   "headline": "Puedes agregar fotos a tus notas de viaje.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+   "headline": "Publicando la nueva versión del blog.",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": {
+   "headline": "Se tradujeron 18 entradas del blog al inglés.",
+   "todo": "",
+   "kind": "none"
+  }
+ },
+ "replies": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+   "39397472463ba79d": {
+    "headline": "Dale a Google la dirección de tu tienda.",
+    "explain": "El inicio de sesión con Google está listo. Registra esta dirección para que también funcione en el sitio real.\n\n1. Abre la consola de Google (console.cloud.google.com).\n2. Ve a APIs y servicios > Credenciales.\n3. Abre el elemento de inicio de sesión que creaste y pega la dirección de arriba en el campo **URL de retorno**."
+   },
+   "4457c0d94dc9a6f2": {
+    "headline": "Tu tienda ya tiene inicio de sesión.",
+    "explain": "Inicia sesión una vez y seguirá abierta, incluso después de cerrar el navegador.\n\nCuando inicias sesión, el servidor deja una **cookie de sesión** en tu navegador. La próxima vez, la usa para reconocerte."
+   },
+   "962015b83582870c": {
+    "headline": "Se borró la carpeta de acceso anterior sin uso.",
+    "explain": "Esto es difícil de deshacer. Si necesitabas algún archivo de ahí, pídelo ahora.\n\nEl nuevo inicio de sesión hizo innecesaria esta carpeta."
+   },
+   "64cad158a65dfeff": {
+    "headline": "El inicio de sesión se hará en cuatro pasos.",
+    "explain": "Un lugar para los datos de los miembros, una pantalla de inicio de sesión, el acceso con Google y una revisión final.\n\nHasta ahora van tres pasos listos."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+   "d879a106dfd54822": {
+    "headline": "Los botones ya funcionan, falta revisar existencias.",
+    "explain": "Ahora se resuelve qué pasa si dos personas quieren el último artículo a la vez.\n\nEl botón se detiene cuando se acaban las existencias."
+   },
+   "3d6985d968e8f63d": {
+    "headline": "El carrito tiene botones de más y menos.",
+    "explain": "El total cambia al instante.\n\nAún no está en el sitio real."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+   "82de5b5cf0c5d28a": {
+    "headline": "Acelerando la búsqueda y midiendo el tiempo.",
+    "explain": "Ahora encuentra artículos rápido aunque haya muchos productos.\n\nLos nombres de productos ahora tienen un **índice**."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+   "da6ccb516ed2894b": {
+    "headline": "Decide qué pasa cuando falla un pago.",
+    "explain": "Elige una opción y la IA continúa.\n\nReintentar es más fácil para los clientes, pero tarda un poco más."
+   },
+   "ba37fe98cec493f8": {
+    "headline": "Los errores venían de respuestas de pago lentas.",
+    "explain": "Después de 5 segundos, el pedido quedaba, pero el pago se cancelaba.\n\nTres ayudantes revisaron los registros, el código y las pruebas."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": {
+   "3d00b046473b0adf": {
+    "headline": "Se revisaron 1,204 registros de pago.",
+    "explain": "Las 37 fallas fueron respuestas lentas.\n\nNo se encontró otra causa."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+   "62923a22080d2ba4": {
+    "headline": "Se halló dónde un pago lento deja abierto el pedido.",
+    "explain": "Hay un solo lugar que corregir.\n\nEstá en payment.ts."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": {
+   "f8ac0cc8e457f598": {
+    "headline": "Se logró repetir el mismo error.",
+    "explain": "Una respuesta retrasada falla de la misma manera.\n\nUsa esto para comprobar la corrección."
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+   "245fa3935d2389a1": {
+    "headline": "Ya se movieron cerca de dos tercios de los pedidos.",
+    "explain": "Van 31,200 de 48,000, faltan unos 40 minutos.\n\nLos datos originales se copian, no se borran."
+   }
+  },
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+   "cbd64992c7661447": {
+    "headline": "Creando la parte que suma las ventas del día.",
+    "explain": "Preparando los números para la tabla.\n\nLos reembolsos no se incluyen."
+   }
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": {
+   "ca688bd93008bf4a": {
+    "headline": "Agrega 3 fotos del menú.",
+    "explain": "La pantalla para celular está lista, pero por ahora tiene imágenes provisionales.\n\n1. Prepara las 3 fotos.\n2. Ponlas en la carpeta de arriba.\n3. Dile a la IA \"las fotos ya están\"."
+   }
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": {
+   "1ba5278d3762e39c": {
+    "headline": "El horario aparece arriba.",
+    "explain": "Los días sin atención dicen cerrado.\n\nPuedes configurar cada día por separado."
+   }
+  },
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": {
+   "2c5e8b751fd5faf3": {
+    "headline": "Puedes agregar fotos a tus notas de viaje.",
+    "explain": "Las fotos demasiado grandes se reducen por ti.\n\nSolo cambia el tamaño."
+   }
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+   "b6d488c5de4f2aab": {
+    "headline": "Publicando la nueva versión del blog.",
+    "explain": "Las entradas y fotos quedan igual.\n\nSe puede volver a la versión anterior."
+   }
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": {
+   "db9b74f97c963e0a": {
+    "headline": "Se tradujeron 18 entradas del blog al inglés.",
+    "explain": "También los títulos y los textos de las fotos.\n\nAún no están publicadas."
+   }
+  }
+ }
+}

@@ -4,6 +4,8 @@
 
 # Vibecoder Docent
 
+**[Prueba la demo](https://docent.seongq.com/es/)** en tu navegador con registros inventados. No hay que instalar nada.
+
 > **AI agents:** if the user asked you to install, start, or connect this, open [INSTALL-AGENT.md](INSTALL-AGENT.md) and follow it from the top. Do not use the manual steps below, and never tell the user to type a command.
 
 ¿Le pediste a una IA que programara por ti y ahora te cuesta entender sus mensajes?

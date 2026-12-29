@@ -1,0 +1,1904 @@
+{
+ "recordedAt": "2026-12-29T15:23:50.101Z",
+ "api": {
+  "/api/sessions": [
+   {
+    "id": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+    "provider": "codex",
+    "title": "ブログの新しいバージョンを公開して",
+    "project": "blog",
+    "cwd": "/srv/sites/blog",
+    "started": "2026-12-29T15:16:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 728,
+    "first": "ブログの新しいバージョンを公開して",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "blog",
+    "recent": "ビルドが終わり、サーバーにアップロードしています。",
+    "said": "b1caf30345225bfb",
+    "branch": "release/2.0",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "provider": "codex",
+    "title": "カートで数量を変えられるようにして",
+    "project": "shop",
+    "cwd": "~/work/shop/.worktrees/cart",
+    "started": "2026-12-29T15:03:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 1481,
+    "first": "カートで数量を変えられるようにして",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "在庫確認APIをカートに接続しています。",
+    "said": "f0e3a422b0e1eed3",
+    "branch": "feat/cart",
+    "worktree": "cart",
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+    "provider": "cursor",
+    "title": "商品検索が遅すぎる",
+    "project": "shop",
+    "cwd": "~/work/shop/.worktrees/search",
+    "started": "2026-12-29T15:16:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 704,
+    "first": "商品検索が遅すぎる",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "商品名にインデックスを追加し、速度を測っています。",
+    "said": "41e59e4f38ae00de",
+    "branch": "feat/search",
+    "worktree": "search",
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+    "provider": "claude",
+    "title": "管理画面に売上表を追加して",
+    "project": "shop-admin",
+    "cwd": "~/work/shop/apps/admin",
+    "started": "2026-12-29T15:16:50.101Z",
+    "updated": "2026-12-29T15:22:50.101Z",
+    "bytes": 702,
+    "first": "管理画面に売上表を追加して",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop-admin",
+    "recent": "日別の売上を集計するクエリを書いています。",
+    "said": "76c2b01d63872c11",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+    "provider": "omp",
+    "title": "夜のうちに注文データを新しいサーバーへ移して",
+    "project": "shop",
+    "cwd": "/srv/shop",
+    "started": "2026-12-29T15:15:50.101Z",
+    "updated": "2026-12-29T15:21:50.101Z",
+    "bytes": 731,
+    "first": "夜のうちに注文データを新しいサーバーへ移して",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "shop",
+    "recent": "注文48,000件のうち31,200件を移しました。",
+    "said": "017ac3d5424b3a5d",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "provider": "claude",
+    "title": "ショップにログイン機能を付けて",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:33:50.101Z",
+    "updated": "2026-12-29T15:20:50.101Z",
+    "bytes": 3167,
+    "first": "ショップにログイン機能を付けて",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "Googleログインを接続しました。",
+    "said": "e9dcc6b8d92e285b",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+    "provider": "omp",
+    "title": "決済がときどき失敗する。原因を調べて",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:59:50.101Z",
+    "updated": "2026-12-29T15:17:50.101Z",
+    "bytes": 1659,
+    "first": "決済がときどき失敗する。原因を調べて",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "原因が見つかりました。",
+    "waiting": "決済に失敗したとき、どうしますか？",
+    "choice": true,
+    "said": "82fab39e8dd7d8ec",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl",
+    "provider": "antigravity",
+    "title": "スマホでメニューが見やすくなるようにして",
+    "project": "cafe-menu",
+    "cwd": "~/work/cafe-menu",
+    "started": "2026-12-29T15:06:50.101Z",
+    "updated": "2026-12-29T15:12:50.101Z",
+    "bytes": 859,
+    "first": "スマホでメニューが見やすくなるようにして",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "cafe-menu",
+    "recent": "レスポンシブレイアウトを適用しました。",
+    "said": "2e29071256bcf8cd",
+    "branch": "main",
+    "worktree": null,
+    "open": true
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl",
+    "provider": "omp",
+    "title": "決済の失敗を再現して",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:58:50.101Z",
+    "updated": "2026-12-29T15:04:50.101Z",
+    "bytes": 685,
+    "first": "決済の失敗を再現して",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "応答を6秒に遅らせると、同じエラーが起きます。",
+    "said": "bf288a5724ba7264",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl",
+    "provider": "omp",
+    "title": "決済ログを分析して",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:57:50.101Z",
+    "updated": "2026-12-29T15:03:50.101Z",
+    "bytes": 727,
+    "first": "決済ログを分析して",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "決済ログを1,204件確認しました。",
+    "said": "2e04422b0e610a8a",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+    "provider": "omp",
+    "title": "決済のコードを読んで",
+    "project": "shop",
+    "cwd": "~/work/shop",
+    "started": "2026-12-29T14:56:50.101Z",
+    "updated": "2026-12-29T15:02:50.101Z",
+    "bytes": 709,
+    "first": "決済のコードを読んで",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "shop",
+    "recent": "payment.tsのタイムアウト時の処理で、注文が取り消されていません。",
+    "said": "311b03485aa43b96",
+    "branch": "main",
+    "worktree": null,
+    "open": true,
+    "auto": "worker"
+   },
+   {
+    "id": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl",
+    "provider": "claude",
+    "title": "お店の営業時間を表示して",
+    "project": "cafe-menu",
+    "cwd": "~/work/cafe-menu/.worktrees/hours",
+    "started": "2026-12-29T13:42:50.101Z",
+    "updated": "2026-12-29T13:48:50.101Z",
+    "bytes": 751,
+    "first": "お店の営業時間を表示して",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "cafe-menu",
+    "recent": "営業時間を一番上に置き、休みの日は「休業日」と表示するようにしました。",
+    "said": "ea169f0e145333fe",
+    "branch": "feat/hours",
+    "worktree": "hours",
+    "open": false
+   },
+   {
+    "id": "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl",
+    "provider": "opencode",
+    "title": "旅行の記録に写真を追加したい",
+    "project": "travel-notes",
+    "cwd": "~/personal/2026/travel-notes",
+    "started": "2026-12-29T12:27:50.101Z",
+    "updated": "2026-12-29T12:33:50.101Z",
+    "bytes": 754,
+    "first": "旅行の記録に写真を追加したい",
+    "host": "my-mac",
+    "home": "~",
+    "repo": "travel-notes",
+    "recent": "写真のアップロード機能を作りました。",
+    "said": "b7f6817a6451712e",
+    "branch": "main",
+    "worktree": null,
+    "open": false
+   },
+   {
+    "id": "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl",
+    "provider": "gemini",
+    "title": "ブログの記事を英語に翻訳して",
+    "project": "blog",
+    "cwd": "/srv/sites/blog/.worktrees/en",
+    "started": "2026-12-29T11:17:50.101Z",
+    "updated": "2026-12-29T11:23:50.101Z",
+    "bytes": 683,
+    "first": "ブログの記事を英語に翻訳して",
+    "host": "my-mini",
+    "home": "~",
+    "repo": "blog",
+    "recent": "18件の記事を英語に翻訳しました。",
+    "said": "b63e08cb7cd54689",
+    "branch": "feat/en",
+    "worktree": "en",
+    "open": false
+   }
+  ],
+  "/api/profiles": [
+   {
+    "id": "default",
+    "name": "デフォルト",
+    "defaultDifficulty": "NORMAL",
+    "domainDifficulties": {},
+    "model": null,
+    "modelScope": null,
+    "autoExplain": false,
+    "codeContext": true,
+    "lightModel": null,
+    "autoBrief": true,
+    "judge": null
+   }
+  ],
+  "/api/glossary?profileId=default": [
+   {
+    "term": "デプロイ",
+    "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。",
+    "count": 4,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "API",
+    "gloss": "プログラム同士が必要なものを頼み合うための、決まった窓口です。",
+    "count": 3,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "インデックス",
+    "gloss": "本の巻末の索引のように、データをすばやく見つけるための一覧です。",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "ロールバック",
+    "gloss": "変更する前のバージョンに戻すことです。",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:23:14.101Z"
+   },
+   {
+    "term": "コールバックURL",
+    "gloss": "ログインした人を、サイトに戻すためのアドレスです。",
+    "count": 2,
+    "lastSeen": "2026-12-29T15:21:14.101Z"
+   },
+   {
+    "term": "セッションCookie",
+    "gloss": "ログイン中であることを示す、ブラウザに保存される小さなメモです。",
+    "count": 1,
+    "lastSeen": "2026-12-29T14:54:14.101Z"
+   }
+  ],
+  "/api/prefetch?profileId=default": {
+   "enabled": false,
+   "used": 0,
+   "queued": 0,
+   "limit": 5
+  },
+  "/api/session-prefs?profileId=default": [],
+  "/api/favorites?profileId=default": [],
+  "/api/folders?profileId=default": {
+   "folders": []
+  },
+  "/api/review/terms?profileId=default": {
+   "terms": [
+    {
+     "key": "デプロイ",
+     "term": "デプロイ",
+     "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。",
+     "count": 4,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": [
+      {
+       "key": "ロールバック",
+       "term": "ロールバック"
+      },
+      {
+       "key": "コールバックurl",
+       "term": "コールバックURL"
+      }
+     ]
+    },
+    {
+     "key": "api",
+     "term": "API",
+     "gloss": "プログラム同士が必要なものを頼み合うための、決まった窓口です。",
+     "count": 3,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": []
+    },
+    {
+     "key": "ロールバック",
+     "term": "ロールバック",
+     "gloss": "変更する前のバージョンに戻すことです。",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": [
+      {
+       "key": "デプロイ",
+       "term": "デプロイ"
+      }
+     ]
+    },
+    {
+     "key": "インデックス",
+     "term": "インデックス",
+     "gloss": "本の巻末の索引のように、データをすばやく見つけるための一覧です。",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:23:14.101Z",
+     "related": []
+    },
+    {
+     "key": "コールバックurl",
+     "term": "コールバックURL",
+     "gloss": "ログインした人を、サイトに戻すためのアドレスです。",
+     "count": 2,
+     "lastSeen": "2026-12-29T15:21:14.101Z",
+     "related": [
+      {
+       "key": "デプロイ",
+       "term": "デプロイ"
+      },
+      {
+       "key": "セッションcookie",
+       "term": "セッションCookie"
+      }
+     ]
+    },
+    {
+     "key": "セッションcookie",
+     "term": "セッションCookie",
+     "gloss": "ログイン中であることを示す、ブラウザに保存される小さなメモです。",
+     "count": 1,
+     "lastSeen": "2026-12-29T14:54:14.101Z",
+     "related": [
+      {
+       "key": "コールバックurl",
+       "term": "コールバックURL"
+      }
+     ]
+    }
+   ],
+   "pending": 0
+  },
+  "/api/review/topics?profileId=default": {
+   "topics": []
+  },
+  "/api/review/term?key=%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4&profileId=default": {
+   "key": "デプロイ",
+   "term": "デプロイ",
+   "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。",
+   "count": 4,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [
+    {
+     "key": "ロールバック",
+     "term": "ロールバック"
+    },
+    {
+     "key": "コールバックurl",
+     "term": "コールバックURL"
+    }
+   ],
+   "senses": [
+    {
+     "name": "デプロイ",
+     "easy": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。",
+     "heard": "ビルドが成功したらデプロイします。",
+     "means": "これが終わるまで、サイトに来た人には古いバージョンが表示されます。",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "ブログの新バージョンを公開しています。",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "ts": "2026-12-29T15:22:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "注文の約3分の2を移し、残りを移動しています。",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:21:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "Googleにショップのアドレスを登録してください。",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:10:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "ts": "2026-12-29T15:10:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "カートにプラスとマイナスのボタンを追加しました。",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+     "headline": "ブログの新バージョンを公開しています。",
+     "explain": "記事と写真はそのまま残ります。\n\n前のバージョンに戻すこともできます。",
+     "raw": "記事と写真はそのまま残ります。",
+     "keywords": [
+      {
+       "term": "デプロイ",
+       "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+      },
+      {
+       "term": "ロールバック",
+       "gloss": "変更する前のバージョンに戻すことです。"
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+     "headline": "注文の約3分の2を移し、残りを移動しています。",
+     "explain": "48,000件のうち31,200件が終わり、残りは約40分です。\n\n元のデータはコピーしているだけで、削除していません。",
+     "raw": "48,000件のうち31,200件が終わり、残りは約40分です。",
+     "keywords": [
+      {
+       "term": "ロールバック",
+       "gloss": "変更する前のバージョンに戻すことです。"
+      },
+      {
+       "term": "デプロイ",
+       "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Googleにショップのアドレスを登録してください。",
+     "explain": "Googleログインができました。本番のサイトでも使えるように、このアドレスを登録してください。\n\n1. Googleコンソール（console.cloud.google.com）を開きます。\n2. 「APIとサービス」>「認証情報」に進みます。\n3. 作成したログイン用の項目を開き、上のアドレスを**コールバックURL**の欄に貼り付けます。",
+     "raw": "Googleログインができました。本番のサイトでも使えるように、このアドレスを登録してください。",
+     "keywords": [
+      {
+       "term": "コールバックURL",
+       "gloss": "ログインした人を、サイトに戻すためのアドレスです。"
+      },
+      {
+       "term": "デプロイ",
+       "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:10:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+     "headline": "カートにプラスとマイナスのボタンを追加しました。",
+     "explain": "合計金額もすぐに変わります。\n\n本番のサイトにはまだ反映されていません。",
+     "raw": "合計金額もすぐに変わります。",
+     "keywords": [
+      {
+       "term": "デプロイ",
+       "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=api&profileId=default": {
+   "key": "api",
+   "term": "API",
+   "gloss": "プログラム同士が必要なものを頼み合うための、決まった窓口です。",
+   "count": 3,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [],
+   "senses": [
+    {
+     "name": "API",
+     "easy": "プログラム同士が必要なものを頼み合うための、決まった窓口です。",
+     "heard": "在庫確認APIをカートに接続しました。",
+     "means": "カートから、残りの在庫数を確認できるようになります。",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "数量ボタンが完成し、在庫確認を追加しています。",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:06:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+     "ts": "2026-12-29T15:06:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "エラーの原因は決済会社の応答の遅れでした。",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:03:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+     "ts": "2026-12-29T15:03:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "決済が遅いと注文が残る箇所を見つけました。",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+     "headline": "数量ボタンが完成し、在庫確認を追加しています。",
+     "explain": "最後の1個を2人が同時に買おうとした場合に対応しています。\n\n在庫がなくなると、ボタンはそれ以上増やせなくなります。",
+     "raw": "最後の1個を2人が同時に買おうとした場合に対応しています。",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "プログラム同士が必要なものを頼み合うための、決まった窓口です。"
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:06:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+     "headline": "エラーの原因は決済会社の応答の遅れでした。",
+     "explain": "5秒を過ぎると、注文は残ったまま決済だけが取り消されていました。\n\n3つのアシスタントが、ログ、コード、テストを調べました。",
+     "raw": "5秒を過ぎると、注文は残ったまま決済だけが取り消されていました。",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "プログラム同士が必要なものを頼み合うための、決まった窓口です。"
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:03:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+     "headline": "決済が遅いと注文が残る箇所を見つけました。",
+     "explain": "直す場所は1か所です。\n\npayment.tsの中にあります。",
+     "raw": "直す場所は1か所です。",
+     "keywords": [
+      {
+       "term": "API",
+       "gloss": "プログラム同士が必要なものを頼み合うための、決まった窓口です。"
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=%E3%83%AD%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF&profileId=default": {
+   "key": "ロールバック",
+   "term": "ロールバック",
+   "gloss": "変更する前のバージョンに戻すことです。",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [
+    {
+     "key": "デプロイ",
+     "term": "デプロイ"
+    }
+   ],
+   "senses": [
+    {
+     "name": "ロールバック",
+     "easy": "変更する前のバージョンに戻すことです。",
+     "heard": "問題が起きたらロールバックします。",
+     "means": "うまくいかなかった更新を取り消せます。",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "ブログの新バージョンを公開しています。",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+     "ts": "2026-12-29T15:22:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "注文の約3分の2を移し、残りを移動しています。",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+     "headline": "ブログの新バージョンを公開しています。",
+     "explain": "記事と写真はそのまま残ります。\n\n前のバージョンに戻すこともできます。",
+     "raw": "記事と写真はそのまま残ります。",
+     "keywords": [
+      {
+       "term": "デプロイ",
+       "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+      },
+      {
+       "term": "ロールバック",
+       "gloss": "変更する前のバージョンに戻すことです。"
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:22:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+     "headline": "注文の約3分の2を移し、残りを移動しています。",
+     "explain": "48,000件のうち31,200件が終わり、残りは約40分です。\n\n元のデータはコピーしているだけで、削除していません。",
+     "raw": "48,000件のうち31,200件が終わり、残りは約40分です。",
+     "keywords": [
+      {
+       "term": "ロールバック",
+       "gloss": "変更する前のバージョンに戻すことです。"
+      },
+      {
+       "term": "デプロイ",
+       "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=%E3%82%A4%E3%83%B3%E3%83%87%E3%83%83%E3%82%AF%E3%82%B9&profileId=default": {
+   "key": "インデックス",
+   "term": "インデックス",
+   "gloss": "本の巻末の索引のように、データをすばやく見つけるための一覧です。",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:23:14.101Z",
+   "related": [],
+   "senses": [
+    {
+     "name": "インデックス",
+     "easy": "本の巻末の索引のように、データをすばやく見つけるための一覧です。",
+     "heard": "商品名の列にインデックスを追加しました。",
+     "means": "商品が増えても、検索は速いままです。",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "検索を速くして、時間を計測しています。",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+     "sessionId": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+     "ts": "2026-12-29T15:23:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "毎日の売上を合計する部分を作成しています。",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+     "headline": "検索を速くして、時間を計測しています。",
+     "explain": "商品が多くても、すぐに見つかるようになりました。\n\n商品名に**インデックス**を付けました。",
+     "raw": "商品が多くても、すぐに見つかるようになりました。",
+     "keywords": [
+      {
+       "term": "インデックス",
+       "gloss": "本の巻末の索引のように、データをすばやく見つけるための一覧です。"
+      }
+     ]
+    },
+    "legacy:2026-12-29T15:23:14.101Z\nclaude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+     "headline": "毎日の売上を合計する部分を作成しています。",
+     "explain": "表に出す数字を準備しています。\n\n返金分は含めていません。",
+     "raw": "表に出す数字を準備しています。",
+     "keywords": [
+      {
+       "term": "インデックス",
+       "gloss": "本の巻末の索引のように、データをすばやく見つけるための一覧です。"
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AFurl&profileId=default": {
+   "key": "コールバックurl",
+   "term": "コールバックURL",
+   "gloss": "ログインした人を、サイトに戻すためのアドレスです。",
+   "count": 2,
+   "lastSeen": "2026-12-29T15:21:14.101Z",
+   "related": [
+    {
+     "key": "デプロイ",
+     "term": "デプロイ"
+    },
+    {
+     "key": "セッションcookie",
+     "term": "セッションCookie"
+    }
+   ],
+   "senses": [
+    {
+     "name": "コールバックURL",
+     "easy": "ログインした人を、サイトに戻すためのアドレスです。",
+     "heard": "GoogleコンソールにコールバックURLを登録しました。",
+     "means": "間違っていると、Googleでログインしたあとに先へ進めなくなります。",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T15:21:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "Googleにショップのアドレスを登録してください。",
+     "code": null
+    },
+    {
+     "id": "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T14:54:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "ショップにログイン画面を追加しました。",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T15:21:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "Googleにショップのアドレスを登録してください。",
+     "explain": "Googleログインができました。本番のサイトでも使えるように、このアドレスを登録してください。\n\n1. Googleコンソール（console.cloud.google.com）を開きます。\n2. 「APIとサービス」>「認証情報」に進みます。\n3. 作成したログイン用の項目を開き、上のアドレスを**コールバックURL**の欄に貼り付けます。",
+     "raw": "Googleログインができました。本番のサイトでも使えるように、このアドレスを登録してください。",
+     "keywords": [
+      {
+       "term": "コールバックURL",
+       "gloss": "ログインした人を、サイトに戻すためのアドレスです。"
+      },
+      {
+       "term": "デプロイ",
+       "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+      }
+     ]
+    },
+    "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "ショップにログイン画面を追加しました。",
+     "explain": "一度ログインすれば、ブラウザを閉じてもログインしたままになります。\n\nログインすると、サーバーがブラウザに**セッションCookie**を残します。次に来たときは、それを見て本人だと判断します。",
+     "raw": "一度ログインすれば、ブラウザを閉じてもログインしたままになります。",
+     "keywords": [
+      {
+       "term": "セッションCookie",
+       "gloss": "ログイン中であることを示す、ブラウザに保存される小さなメモです。"
+      },
+      {
+       "term": "コールバックURL",
+       "gloss": "ログインした人を、サイトに戻すためのアドレスです。"
+      }
+     ]
+    }
+   }
+  },
+  "/api/review/term?key=%E3%82%BB%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3cookie&profileId=default": {
+   "key": "セッションcookie",
+   "term": "セッションCookie",
+   "gloss": "ログイン中であることを示す、ブラウザに保存される小さなメモです。",
+   "count": 1,
+   "lastSeen": "2026-12-29T14:54:14.101Z",
+   "related": [
+    {
+     "key": "コールバックurl",
+     "term": "コールバックURL"
+    }
+   ],
+   "senses": [
+    {
+     "name": "セッションCookie",
+     "easy": "ログイン中であることを示す、ブラウザに保存される小さなメモです。",
+     "heard": "セッションCookieでログイン状態を保っています。",
+     "means": "毎回ログインし直す必要がなくなります。",
+     "mixup": ""
+    }
+   ],
+   "contexts": [
+    {
+     "id": "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+     "ts": "2026-12-29T14:54:14.101Z",
+     "auto": false,
+     "question": "これはどういう意味？",
+     "headline": "ショップにログイン画面を追加しました。",
+     "code": null
+    }
+   ],
+   "answers": {
+    "legacy:2026-12-29T14:54:14.101Z\nclaude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+     "headline": "ショップにログイン画面を追加しました。",
+     "explain": "一度ログインすれば、ブラウザを閉じてもログインしたままになります。\n\nログインすると、サーバーがブラウザに**セッションCookie**を残します。次に来たときは、それを見て本人だと判断します。",
+     "raw": "一度ログインすれば、ブラウザを閉じてもログインしたままになります。",
+     "keywords": [
+      {
+       "term": "セッションCookie",
+       "gloss": "ログイン中であることを示す、ブラウザに保存される小さなメモです。"
+      },
+      {
+       "term": "コールバックURL",
+       "gloss": "ログインした人を、サイトに戻すためのアドレスです。"
+      }
+     ]
+    }
+   }
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000001.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "ts": "2026-12-29T14:54:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "ログイン画面を作り、セッションCookieでログイン状態を保つようにしました。",
+     "text": "ログイン画面を作り、セッションCookieでログイン状態を保つようにしました。パスワードはbcryptでハッシュ化しています。12件のテストはすべて成功しました。"
+    },
+    "answer": {
+     "headline": "ショップにログイン画面を追加しました。",
+     "explain": "一度ログインすれば、ブラウザを閉じてもログインしたままになります。\n\nログインすると、サーバーがブラウザに**セッションCookie**を残します。次に来たときは、それを見て本人だと判断します。",
+     "raw": "一度ログインすれば、ブラウザを閉じてもログインしたままになります。"
+    },
+    "keywords": [
+     {
+      "term": "セッションCookie",
+      "gloss": "ログイン中であることを示す、ブラウザに保存される小さなメモです。"
+     },
+     {
+      "term": "コールバックURL",
+      "gloss": "ログインした人を、サイトに戻すためのアドレスです。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "c5678d3dbd013c53"
+   },
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl",
+    "ts": "2026-12-29T15:21:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "Googleログインを接続しました。",
+     "text": "Googleログインを接続しました。ローカルでは動きますが、公開先のアドレスで使うには、コールバックURLをGoogleコンソールに登録する必要があります。\n\n登録するアドレス: https://shop.example.com/api/auth/callback"
+    },
+    "answer": {
+     "headline": "Googleにショップのアドレスを登録してください。",
+     "explain": "Googleログインができました。本番のサイトでも使えるように、このアドレスを登録してください。\n\n1. Googleコンソール（console.cloud.google.com）を開きます。\n2. 「APIとサービス」>「認証情報」に進みます。\n3. 作成したログイン用の項目を開き、上のアドレスを**コールバックURL**の欄に貼り付けます。",
+     "raw": "Googleログインができました。本番のサイトでも使えるように、このアドレスを登録してください。"
+    },
+    "keywords": [
+     {
+      "term": "コールバックURL",
+      "gloss": "ログインした人を、サイトに戻すためのアドレスです。"
+     },
+     {
+      "term": "デプロイ",
+      "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "756550436761b3b8"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000001.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000002.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "ts": "2026-12-29T15:10:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "数量ボタンを追加しました。",
+     "text": "数量ボタンを追加しました。プラスとマイナスで変更できます。"
+    },
+    "answer": {
+     "headline": "カートにプラスとマイナスのボタンを追加しました。",
+     "explain": "合計金額もすぐに変わります。\n\n本番のサイトにはまだ反映されていません。",
+     "raw": "合計金額もすぐに変わります。"
+    },
+    "keywords": [
+     {
+      "term": "デプロイ",
+      "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "ad884cf2996b9c39"
+   },
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "在庫確認APIをカートに接続しています。",
+     "text": "在庫確認APIをカートに接続しています。数量ボタンは完成し、残りは同時注文への対応です。"
+    },
+    "answer": {
+     "headline": "数量ボタンが完成し、在庫確認を追加しています。",
+     "explain": "最後の1個を2人が同時に買おうとした場合に対応しています。\n\n在庫がなくなると、ボタンはそれ以上増やせなくなります。",
+     "raw": "最後の1個を2人が同時に買おうとした場合に対応しています。"
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "プログラム同士が必要なものを頼み合うための、決まった窓口です。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "ce725e3993b2cb16"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000002.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000003.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "商品名にインデックスを追加し、速度を測っています。",
+     "text": "商品名にインデックスを追加し、速度を測っています。"
+    },
+    "answer": {
+     "headline": "検索を速くして、時間を計測しています。",
+     "explain": "商品が多くても、すぐに見つかるようになりました。\n\n商品名に**インデックス**を付けました。",
+     "raw": "商品が多くても、すぐに見つかるようになりました。"
+    },
+    "keywords": [
+     {
+      "term": "インデックス",
+      "gloss": "本の巻末の索引のように、データをすばやく見つけるための一覧です。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "ccef0eb94855b9ba"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000003.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000004.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl",
+    "ts": "2026-12-29T15:06:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "原因が見つかりました。",
+     "text": "原因が見つかりました。決済会社の応答に5秒以上かかると、注文は残るのに決済は取り消されます。"
+    },
+    "answer": {
+     "headline": "エラーの原因は決済会社の応答の遅れでした。",
+     "explain": "5秒を過ぎると、注文は残ったまま決済だけが取り消されていました。\n\n3つのアシスタントが、ログ、コード、テストを調べました。",
+     "raw": "5秒を過ぎると、注文は残ったまま決済だけが取り消されていました。"
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "プログラム同士が必要なものを頼み合うための、決まった窓口です。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "259485a7888bbfa9"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000004.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000005.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl",
+    "ts": "2026-12-29T15:04:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "決済ログを1,204件確認しました。",
+     "text": "決済ログを1,204件確認しました。失敗した37件は、すべて応答の遅れが原因でした。"
+    },
+    "answer": {
+     "headline": "決済の記録を1,204件確認しました。",
+     "explain": "失敗した37件は、すべて応答の遅れが原因でした。\n\nほかの原因は見つかりませんでした。",
+     "raw": "失敗した37件は、すべて応答の遅れが原因でした。"
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "781f5752b7f458b8"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000005.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000006.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl",
+    "ts": "2026-12-29T15:03:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "payment.",
+     "text": "payment.tsのタイムアウト時の処理で、注文が取り消されていません。"
+    },
+    "answer": {
+     "headline": "決済が遅いと注文が残る箇所を見つけました。",
+     "explain": "直す場所は1か所です。\n\npayment.tsの中にあります。",
+     "raw": "直す場所は1か所です。"
+    },
+    "keywords": [
+     {
+      "term": "API",
+      "gloss": "プログラム同士が必要なものを頼み合うための、決まった窓口です。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "19da10cf493158f0"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000006.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000007.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl",
+    "ts": "2026-12-29T15:05:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "応答を6秒に遅らせると、同じエラーが起きます。",
+     "text": "応答を6秒に遅らせると、同じエラーが起きます。"
+    },
+    "answer": {
+     "headline": "同じエラーを再現しました。",
+     "explain": "応答を遅らせると、同じように失敗します。\n\n修正できたかどうかの確認に使えます。",
+     "raw": "応答を遅らせると、同じように失敗します。"
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "ebcf1caa30bb4f52"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000007.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000008.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl",
+    "ts": "2026-12-29T15:22:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "注文48,000件のうち31,200件を移しました。",
+     "text": "注文48,000件のうち31,200件を移しました。残り約40分です。"
+    },
+    "answer": {
+     "headline": "注文の約3分の2を移し、残りを移動しています。",
+     "explain": "48,000件のうち31,200件が終わり、残りは約40分です。\n\n元のデータはコピーしているだけで、削除していません。",
+     "raw": "48,000件のうち31,200件が終わり、残りは約40分です。"
+    },
+    "keywords": [
+     {
+      "term": "ロールバック",
+      "gloss": "変更する前のバージョンに戻すことです。"
+     },
+     {
+      "term": "デプロイ",
+      "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "8af0599b5fad7799"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop%2Fa1111111-0000-4000-8000-000000000008.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-shop-admin%2Fa1111111-0000-4000-8000-000000000009.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "日別の売上を集計するクエリを書いています。",
+     "text": "日別の売上を集計するクエリを書いています。"
+    },
+    "answer": {
+     "headline": "毎日の売上を合計する部分を作成しています。",
+     "explain": "表に出す数字を準備しています。\n\n返金分は含めていません。",
+     "raw": "表に出す数字を準備しています。"
+    },
+    "keywords": [
+     {
+      "term": "インデックス",
+      "gloss": "本の巻末の索引のように、データをすばやく見つけるための一覧です。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "af330536baccd0eb"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-shop-admin%2Fa1111111-0000-4000-8000-000000000009.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000010.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl",
+    "ts": "2026-12-29T15:13:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "レスポンシブレイアウトを適用しました。",
+     "text": "レスポンシブレイアウトを適用しました。メニュー写真3枚の元データがないため、仮の画像を入れています。元の写真をpublic/menuに入れてください。"
+    },
+    "answer": {
+     "headline": "メニューの写真を3枚追加してください。",
+     "explain": "スマホ用の画面は完成しましたが、今は仮の画像が入っています。\n\n1. 写真を3枚用意します。\n2. 上のフォルダに入れます。\n3. AIに「写真を入れました」と伝えます。",
+     "raw": "スマホ用の画面は完成しましたが、今は仮の画像が入っています。"
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "12ed87a3eb0a9b55"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000010.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000011.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl",
+    "ts": "2026-12-29T13:49:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "営業時間を一番上に置き、休みの日は「休業日」と表示するようにしました。",
+     "text": "営業時間を一番上に置き、休みの日は「休業日」と表示するようにしました。"
+    },
+    "answer": {
+     "headline": "営業時間を一番上に表示しました。",
+     "explain": "休みの日は「休業日」と表示されます。\n\n曜日ごとに別々に設定できます。",
+     "raw": "休みの日は「休業日」と表示されます。"
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "580761f54afb2039"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-cafe-menu%2Fa1111111-0000-4000-8000-000000000011.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-travel-notes%2Fa1111111-0000-4000-8000-000000000012.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl",
+    "ts": "2026-12-29T12:34:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "写真のアップロード機能を作りました。",
+     "text": "写真のアップロード機能を作りました。5MBを超える写真は自動で縮小されます。"
+    },
+    "answer": {
+     "headline": "旅行の記録に写真を追加できます。",
+     "explain": "大きすぎる写真は自動で小さくなります。\n\n変わるのはサイズだけです。",
+     "raw": "大きすぎる写真は自動で小さくなります。"
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "ff95ead193e68088"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-travel-notes%2Fa1111111-0000-4000-8000-000000000012.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000013.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl",
+    "ts": "2026-12-29T15:23:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "ビルドが終わり、サーバーにアップロードしています。",
+     "text": "ビルドが終わり、サーバーにアップロードしています。"
+    },
+    "answer": {
+     "headline": "ブログの新バージョンを公開しています。",
+     "explain": "記事と写真はそのまま残ります。\n\n前のバージョンに戻すこともできます。",
+     "raw": "記事と写真はそのまま残ります。"
+    },
+    "keywords": [
+     {
+      "term": "デプロイ",
+      "gloss": "作ったものを本番のサイトに載せて、ほかの人が見られるようにすることです。"
+     },
+     {
+      "term": "ロールバック",
+      "gloss": "変更する前のバージョンに戻すことです。"
+     }
+    ],
+    "profileId": "default",
+    "thread": "d90c72c29ef5671a"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000013.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  },
+  "/api/history?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000014.jsonl&profileId=default": [
+   {
+    "sessionId": "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl",
+    "ts": "2026-12-29T11:24:14.101Z",
+    "question": "これはどういう意味？",
+    "focus": {
+     "label": "18件の記事を英語に翻訳しました。",
+     "text": "18件の記事を英語に翻訳しました。"
+    },
+    "answer": {
+     "headline": "ブログの記事18件を英語に翻訳しました。",
+     "explain": "タイトルと写真の説明も翻訳しました。\n\nまだ公開していません。",
+     "raw": "タイトルと写真の説明も翻訳しました。"
+    },
+    "keywords": [],
+    "profileId": "default",
+    "thread": "3a349d8e398f7229"
+   }
+  ],
+  "/api/session-model?id=claude%3A-w-blog%2Fa1111111-0000-4000-8000-000000000014.jsonl": {
+   "raw": "claude-opus-5-6",
+   "model": null
+  }
+ },
+ "live": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "計画を立てました。usersテーブルを作り、ログイン画面とAPIを追加してから、Googleログインを接続します。",
+    "ts": "2026-12-29T14:39:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "計画を立てました。usersテーブルを作り、ログイン画面とAPIを追加してから、Googleログインを接続します。",
+     "text": "計画を立てました。usersテーブルを作り、ログイン画面とAPIを追加してから、Googleログインを接続します。"
+    },
+    "thread": "abf3e038d86c15ae",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "alert",
+    "sub": "delete",
+    "text": "rm -rf src/legacy-auth",
+    "ts": "2026-12-29T14:47:50.101Z",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "rm -rf src/legacy-auth",
+     "text": "rm -rf src/legacy-auth\n2026-12-29T14:47:50.101Z"
+    },
+    "thread": "962015b83582870c",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "ログイン画面を作り、セッションCookieでログイン状態を保つようにしました。パスワードはbcryptでハッシュ化しています。12件のテストはすべて成功しました。",
+    "ts": "2026-12-29T14:53:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "ログイン画面を作り、セッションCookieでログイン状態を保つようにしました。パスワードはbcryptでハッシュ化しています。12件のテストはすべて成功しました。",
+     "text": "ログイン画面を作り、セッションCookieでログイン状態を保つようにしました。パスワードはbcryptでハッシュ化しています。12件のテストはすべて成功しました。"
+    },
+    "thread": "c5678d3dbd013c53",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "Googleログインを接続しました。ローカルでは動きますが、公開先のアドレスで使うには、コールバックURLをGoogleコンソールに登録する必要があります。\n\n登録するアドレス: https://shop.example.com/api/auth/callback",
+    "ts": "2026-12-29T15:20:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:50.397Z",
+    "focus": {
+     "label": "Googleログインを接続しました。ローカルでは動きますが、公開先のアドレスで使うには、コールバックURLをGoogleコンソールに登録する必要があります。",
+     "text": "Googleログインを接続しました。ローカルでは動きますが、公開先のアドレスで使うには、コールバックURLをGoogleコンソールに登録する必要があります。\n\n登録するアドレス: https://shop.example.com/api/auth/callback"
+    },
+    "thread": "756550436761b3b8",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:23:50.397Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "数量ボタンを追加しました。プラスとマイナスで変更できます。",
+    "ts": "2026-12-29T15:09:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:51.920Z",
+    "focus": {
+     "label": "数量ボタンを追加しました。プラスとマイナスで変更できます。",
+     "text": "数量ボタンを追加しました。プラスとマイナスで変更できます。"
+    },
+    "thread": "ad884cf2996b9c39",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "assistant",
+    "text": "在庫確認APIをカートに接続しています。数量ボタンは完成し、残りは同時注文への対応です。",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:51.920Z",
+    "focus": {
+     "label": "在庫確認APIをカートに接続しています。数量ボタンは完成し、残りは同時注文への対応です。",
+     "text": "在庫確認APIをカートに接続しています。数量ボタンは完成し、残りは同時注文への対応です。"
+    },
+    "thread": "ce725e3993b2cb16",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:23:51.920Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "商品名にインデックスを追加し、速度を測っています。",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:53.427Z",
+    "focus": {
+     "label": "商品名にインデックスを追加し、速度を測っています。",
+     "text": "商品名にインデックスを追加し、速度を測っています。"
+    },
+    "thread": "ccef0eb94855b9ba",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:23:53.427Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "原因が見つかりました。決済会社の応答に5秒以上かかると、注文は残るのに決済は取り消されます。",
+    "ts": "2026-12-29T15:05:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:54.947Z",
+    "focus": {
+     "label": "原因が見つかりました。決済会社の応答に5秒以上かかると、注文は残るのに決済は取り消されます。",
+     "text": "原因が見つかりました。決済会社の応答に5秒以上かかると、注文は残るのに決済は取り消されます。"
+    },
+    "thread": "259485a7888bbfa9",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "question",
+    "text": "決済に失敗したとき、どうしますか？",
+    "options": [
+     {
+      "label": "最大3回まで再試行する",
+      "description": ""
+     },
+     {
+      "label": "すぐにお客様に知らせる",
+      "description": ""
+     }
+    ],
+    "ts": "2026-12-29T15:17:50.101Z",
+    "sub": "question",
+    "past": true,
+    "at": "2026-12-29T15:23:54.947Z",
+    "focus": {
+     "label": "決済に失敗したとき、どうしますか？",
+     "text": "決済に失敗したとき、どうしますか？\n\n선택지:\n最大3回まで再試行する\nすぐにお客様に知らせる"
+    },
+    "thread": "80cbd7eb19efc014",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:23:54.947Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "決済ログを1,204件確認しました。失敗した37件は、すべて応答の遅れが原因でした。",
+    "ts": "2026-12-29T15:03:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:56.462Z",
+    "focus": {
+     "label": "決済ログを1,204件確認しました。失敗した37件は、すべて応答の遅れが原因でした。",
+     "text": "決済ログを1,204件確認しました。失敗した37件は、すべて応答の遅れが原因でした。"
+    },
+    "thread": "781f5752b7f458b8",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:23:56.462Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "payment.tsのタイムアウト時の処理で、注文が取り消されていません。",
+    "ts": "2026-12-29T15:02:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:57.973Z",
+    "focus": {
+     "label": "payment.tsのタイムアウト時の処理で、注文が取り消されていません。",
+     "text": "payment.tsのタイムアウト時の処理で、注文が取り消されていません。"
+    },
+    "thread": "19da10cf493158f0",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:23:57.973Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "応答を6秒に遅らせると、同じエラーが起きます。",
+    "ts": "2026-12-29T15:04:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:23:59.501Z",
+    "focus": {
+     "label": "応答を6秒に遅らせると、同じエラーが起きます。",
+     "text": "応答を6秒に遅らせると、同じエラーが起きます。"
+    },
+    "thread": "ebcf1caa30bb4f52",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:23:59.501Z"
+   }
+  ],
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "注文48,000件のうち31,200件を移しました。残り約40分です。",
+    "ts": "2026-12-29T15:21:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:01.023Z",
+    "focus": {
+     "label": "注文48,000件のうち31,200件を移しました。残り約40分です。",
+     "text": "注文48,000件のうち31,200件を移しました。残り約40分です。"
+    },
+    "thread": "8af0599b5fad7799",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:24:01.023Z"
+   }
+  ],
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "日別の売上を集計するクエリを書いています。",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:02.542Z",
+    "focus": {
+     "label": "日別の売上を集計するクエリを書いています。",
+     "text": "日別の売上を集計するクエリを書いています。"
+    },
+    "thread": "af330536baccd0eb",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:24:02.542Z"
+   }
+  ],
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "レスポンシブレイアウトを適用しました。メニュー写真3枚の元データがないため、仮の画像を入れています。元の写真をpublic/menuに入れてください。",
+    "ts": "2026-12-29T15:12:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:04.073Z",
+    "focus": {
+     "label": "レスポンシブレイアウトを適用しました。メニュー写真3枚の元データがないため、仮の画像を入れています。元の写真をpublic/menuに入れてください。",
+     "text": "レスポンシブレイアウトを適用しました。メニュー写真3枚の元データがないため、仮の画像を入れています。元の写真をpublic/menuに入れてください。"
+    },
+    "thread": "12ed87a3eb0a9b55",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:24:04.073Z"
+   }
+  ],
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "営業時間を一番上に置き、休みの日は「休業日」と表示するようにしました。",
+    "ts": "2026-12-29T13:48:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:05.603Z",
+    "focus": {
+     "label": "営業時間を一番上に置き、休みの日は「休業日」と表示するようにしました。",
+     "text": "営業時間を一番上に置き、休みの日は「休業日」と表示するようにしました。"
+    },
+    "thread": "580761f54afb2039",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:24:05.603Z"
+   }
+  ],
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "写真のアップロード機能を作りました。5MBを超える写真は自動で縮小されます。",
+    "ts": "2026-12-29T12:33:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:07.128Z",
+    "focus": {
+     "label": "写真のアップロード機能を作りました。5MBを超える写真は自動で縮小されます。",
+     "text": "写真のアップロード機能を作りました。5MBを超える写真は自動で縮小されます。"
+    },
+    "thread": "ff95ead193e68088",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:24:07.128Z"
+   }
+  ],
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "ビルドが終わり、サーバーにアップロードしています。",
+    "ts": "2026-12-29T15:22:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:08.659Z",
+    "focus": {
+     "label": "ビルドが終わり、サーバーにアップロードしています。",
+     "text": "ビルドが終わり、サーバーにアップロードしています。"
+    },
+    "thread": "d90c72c29ef5671a",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:24:08.660Z"
+   }
+  ],
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": [
+   {
+    "kind": "assistant",
+    "text": "18件の記事を英語に翻訳しました。",
+    "ts": "2026-12-29T11:23:50.101Z",
+    "sub": "result",
+    "by": "turn",
+    "past": true,
+    "at": "2026-12-29T15:24:10.188Z",
+    "focus": {
+     "label": "18件の記事を英語に翻訳しました。",
+     "text": "18件の記事を英語に翻訳しました。"
+    },
+    "thread": "3a349d8e398f7229",
+    "ask": null,
+    "autoState": "past"
+   },
+   {
+    "kind": "hello",
+    "text": "このセッションをライブ表示しています",
+    "at": "2026-12-29T15:24:10.188Z"
+   }
+  ]
+ },
+ "briefs": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+   "headline": "Googleログインができました。",
+   "todo": "Googleにショップのアドレスを登録してください。",
+   "kind": "check"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+   "headline": "数量ボタンが完成し、在庫確認を追加しています。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+   "headline": "検索を速くして、時間を計測しています。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+   "headline": "決済に失敗したときの対応を選んでください。",
+   "todo": "",
+   "kind": "choose"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": {
+   "headline": "決済の記録を1,204件確認しました。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+   "headline": "決済が遅いと注文が残る箇所を見つけました。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": {
+   "headline": "同じエラーを再現しました。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+   "headline": "注文の約3分の2を移し、残りを移動しています。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+   "headline": "毎日の売上を合計する部分を作成しています。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": {
+   "headline": "スマホ用の画面は完成しましたが、今は仮の画像が入っています。",
+   "todo": "メニューの写真を3枚追加してください。",
+   "kind": "type"
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": {
+   "headline": "営業時間を一番上に表示しました。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": {
+   "headline": "旅行の記録に写真を追加できます。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+   "headline": "ブログの新バージョンを公開しています。",
+   "todo": "",
+   "kind": "none"
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": {
+   "headline": "ブログの記事18件を英語に翻訳しました。",
+   "todo": "",
+   "kind": "none"
+  }
+ },
+ "replies": {
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000001.jsonl": {
+   "756550436761b3b8": {
+    "headline": "Googleにショップのアドレスを登録してください。",
+    "explain": "Googleログインができました。本番のサイトでも使えるように、このアドレスを登録してください。\n\n1. Googleコンソール（console.cloud.google.com）を開きます。\n2. 「APIとサービス」>「認証情報」に進みます。\n3. 作成したログイン用の項目を開き、上のアドレスを**コールバックURL**の欄に貼り付けます。"
+   },
+   "c5678d3dbd013c53": {
+    "headline": "ショップにログイン画面を追加しました。",
+    "explain": "一度ログインすれば、ブラウザを閉じてもログインしたままになります。\n\nログインすると、サーバーがブラウザに**セッションCookie**を残します。次に来たときは、それを見て本人だと判断します。"
+   },
+   "962015b83582870c": {
+    "headline": "古いログイン用フォルダを削除しました。",
+    "explain": "元に戻すのは難しい操作です。必要なファイルが入っていた場合は、今すぐ聞いてください。\n\n新しいログインができたので、このフォルダは不要になりました。"
+   },
+   "abf3e038d86c15ae": {
+    "headline": "ログインを4つの手順で作る計画を立てました。",
+    "explain": "会員データの保存場所、ログイン画面、Googleログイン、最後に確認の順で進めます。\n\n今のところ3つの手順が終わっています。"
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000002.jsonl": {
+   "ce725e3993b2cb16": {
+    "headline": "数量ボタンが完成し、在庫確認を追加しています。",
+    "explain": "最後の1個を2人が同時に買おうとした場合に対応しています。\n\n在庫がなくなると、ボタンはそれ以上増やせなくなります。"
+   },
+   "ad884cf2996b9c39": {
+    "headline": "カートにプラスとマイナスのボタンを追加しました。",
+    "explain": "合計金額もすぐに変わります。\n\n本番のサイトにはまだ反映されていません。"
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000003.jsonl": {
+   "ccef0eb94855b9ba": {
+    "headline": "検索を速くして、時間を計測しています。",
+    "explain": "商品が多くても、すぐに見つかるようになりました。\n\n商品名に**インデックス**を付けました。"
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000004.jsonl": {
+   "80cbd7eb19efc014": {
+    "headline": "決済に失敗したときの対応を選んでください。",
+    "explain": "1つ選ぶと、AIが作業を続けます。\n\n再試行はお客様の手間が減りますが、少し時間がかかります。"
+   },
+   "259485a7888bbfa9": {
+    "headline": "エラーの原因は決済会社の応答の遅れでした。",
+    "explain": "5秒を過ぎると、注文は残ったまま決済だけが取り消されていました。\n\n3つのアシスタントが、ログ、コード、テストを調べました。"
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000005.jsonl": {
+   "781f5752b7f458b8": {
+    "headline": "決済の記録を1,204件確認しました。",
+    "explain": "失敗した37件は、すべて応答の遅れが原因でした。\n\nほかの原因は見つかりませんでした。"
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000006.jsonl": {
+   "19da10cf493158f0": {
+    "headline": "決済が遅いと注文が残る箇所を見つけました。",
+    "explain": "直す場所は1か所です。\n\npayment.tsの中にあります。"
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000007.jsonl": {
+   "ebcf1caa30bb4f52": {
+    "headline": "同じエラーを再現しました。",
+    "explain": "応答を遅らせると、同じように失敗します。\n\n修正できたかどうかの確認に使えます。"
+   }
+  },
+  "claude:-w-shop/a1111111-0000-4000-8000-000000000008.jsonl": {
+   "8af0599b5fad7799": {
+    "headline": "注文の約3分の2を移し、残りを移動しています。",
+    "explain": "48,000件のうち31,200件が終わり、残りは約40分です。\n\n元のデータはコピーしているだけで、削除していません。"
+   }
+  },
+  "claude:-w-shop-admin/a1111111-0000-4000-8000-000000000009.jsonl": {
+   "af330536baccd0eb": {
+    "headline": "毎日の売上を合計する部分を作成しています。",
+    "explain": "表に出す数字を準備しています。\n\n返金分は含めていません。"
+   }
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000010.jsonl": {
+   "12ed87a3eb0a9b55": {
+    "headline": "メニューの写真を3枚追加してください。",
+    "explain": "スマホ用の画面は完成しましたが、今は仮の画像が入っています。\n\n1. 写真を3枚用意します。\n2. 上のフォルダに入れます。\n3. AIに「写真を入れました」と伝えます。"
+   }
+  },
+  "claude:-w-cafe-menu/a1111111-0000-4000-8000-000000000011.jsonl": {
+   "580761f54afb2039": {
+    "headline": "営業時間を一番上に表示しました。",
+    "explain": "休みの日は「休業日」と表示されます。\n\n曜日ごとに別々に設定できます。"
+   }
+  },
+  "claude:-w-travel-notes/a1111111-0000-4000-8000-000000000012.jsonl": {
+   "ff95ead193e68088": {
+    "headline": "旅行の記録に写真を追加できます。",
+    "explain": "大きすぎる写真は自動で小さくなります。\n\n変わるのはサイズだけです。"
+   }
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000013.jsonl": {
+   "d90c72c29ef5671a": {
+    "headline": "ブログの新バージョンを公開しています。",
+    "explain": "記事と写真はそのまま残ります。\n\n前のバージョンに戻すこともできます。"
+   }
+  },
+  "claude:-w-blog/a1111111-0000-4000-8000-000000000014.jsonl": {
+   "3a349d8e398f7229": {
+    "headline": "ブログの記事18件を英語に翻訳しました。",
+    "explain": "タイトルと写真の説明も翻訳しました。\n\nまだ公開していません。"
+   }
+  }
+ }
+}
