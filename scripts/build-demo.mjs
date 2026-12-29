@@ -37,6 +37,8 @@ const pages = LANGS.map((lang) => {
     meta("property", "og:type", "website"), meta("property", "og:url", url), meta("property", "og:title", text.title), meta("property", "og:description", text.description),
     meta("property", "og:image", `${ORIGIN}/assets/preview-${lang}.jpg`), meta("name", "twitter:card", "summary_large_image"),
     `<link rel="stylesheet" href="/demo/bar.css">`,
+    ...["/demo/server.mjs", "/demo/text.mjs"].map((path) => `<link rel="modulepreload" href="${path}">`),
+    `<link rel="preload" href="/demo/data/${lang}.json" as="fetch" crossorigin>`,
     `<script type="module" src="/demo/page.mjs"></script>`,
   ].join("\n");
   const options = LANGS.map((other) => `<option value="${other}" lang="${other}"${other === lang ? " selected" : ""}>${NAMES[other]}</option>`).join("");
