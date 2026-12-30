@@ -1,5 +1,5 @@
 // 소개 페이지(ADR 0174)에 나오는 앱 화면을 만든다. 그림으로 찍지 않고 체험판 화면의 글자, 상자, 아이콘(SVG)을 그대로 옮겨 적는다.
-// 앱 화면이 바뀌면 npm run build:demo 다음에 node scripts/record-landing.mjs 를 돌리고 다시 build:demo 한다. macOS 의 Google Chrome 이 있어야 한다. 결과: landing/windows.json, landing/windows.css
+// 앱 화면이 바뀌면 npm run build:demo, node scripts/record-landing.mjs, node scripts/landing-font.mjs, npm run build:demo 순서로 돌린다. macOS 의 Google Chrome 이 있어야 한다. 결과: landing/windows.json, landing/windows.css (영어와 한국어)
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
@@ -29,8 +29,10 @@ async function open(limit) {
 const here = import.meta.dirname, root = join(here, "../dist-demo"), out = join(here, "../landing");
 const TYPE = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const server = createServer(async (q, r) => { let p = decodeURIComponent(q.url.split("?")[0]); if (p.endsWith("/")) p += "index.html"; try { const b = await readFile(join(root, p)); r.writeHead(200, { "content-type": TYPE[extname(p)] ?? "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end(); } });
-await new Promise(r => server.listen(0, "127.0.0.1", r)); const U = `http://127.0.0.1:${server.address().port}/demo/`;
-const c = await open(180000); await c.media(true); await c.send("Emulation.setLocaleOverride", { locale: "en-US" });
+await new Promise(r => server.listen(0, "127.0.0.1", r)); let U;
+const c = await open(300000); await c.media(true);
+// 체험판은 기록을 오늘에 맞추므로 새벽에 찍으면 "오늘 끝난 일" 이 모두 몇 분 전이 된다. 언제 돌려도 같도록 낮 3시로 둔다
+await c.send("Page.addScriptToEvaluateOnNewDocument", { source: `(()=>{const R=Date,d=new R,o=new R(d.getFullYear(),d.getMonth(),d.getDate(),15)-d;globalThis.Date=class extends R{constructor(...a){a.length?super(...a):super(R.now()+o)}static now(){return R.now()+o}}})()` });
 
 const DUMP = `(groups=>{
  document.activeElement?.blur();
@@ -70,24 +72,25 @@ const at = (q, t) => c.run(`(()=>{const e=[...document.querySelectorAll(${JSON.s
 const tap = async (q, t, ms = 1800) => { const p = await at(q, t); if (!p) throw new Error("못 찾음 " + q + " " + t); await c.click(...p); await pause(ms); };
 const fresh = async (w, h) => { await c.size(w, h); await c.send("Storage.clearDataForOrigin", { origin: new URL(U).origin, storageTypes: "all" }); await c.go(U, 3000); await c.run(`(()=>{const s=document.createElement('style');s.textContent='#demoBar{display:none!important}html:root{--demo-h:0px!important}*{transition:none!important;animation:none!important}';document.head.append(s)})()`); await pause(500); };
 const GROUPS = { ".ov-item": "card", ".ev": "card", "#log > *": "say" };
-const wins = {}, LOOKS = []; 
+const LOOKS = []; let wins;
 const take = async name => {
   await c.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 2, y: 2 }); await pause(500);
   const d = await c.run(`${DUMP}(${JSON.stringify(GROUPS)})`), [w, h] = await c.run("[innerWidth,innerHeight]");   wins[name] = { w, h, bg: d.bg, html: d.html.replace(/class="u(\d+)"/g, (_, i) => { let k = LOOKS.indexOf(d.look[i]); if (k < 0) k = LOOKS.push(d.look[i]) - 1; return `class="u${k}"`; }) };
   console.log(name, w + "x" + h, d.html.length, "글자수", (d.html.match(/<b /g) ?? []).length); };
 
-const W = 1000, H = 800;
-await fresh(W, H); await tap("#sideToggle", ".", 900).catch(() => {}); await take("overview");
-await fresh(W, H); await tap(".ov-item", "Tell Google", 2400); await take("chat");
-await fresh(W, H); await tap(".ov-item", "Tell Google", 2000); await tap(".ev", "rm -rf", 1500);
-const q = await c.run(`(()=>{const e=[...document.querySelectorAll('footer *')].filter(e=>e.offsetParent&&/^Quick ask$/.test((e.innerText||'').trim())).pop();if(!e)return null;const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]})()`); await c.click(...q); await pause(900);
-await tap("#chips button", "child", 4000); await take("delete");
-await fresh(390, 844); await tap("#mobileHomeBtn", ".", 1500); await take("phone-overview");
-await fresh(390, 844); await tap(".ov-item", "Tell Google", 2400);  await tap(".ev", "Tell Google", 2400); await take("phone-chat");
-await fresh(390, 844); await tap(".ov-item", "Tell Google", 2000); await tap(".ev", "rm -rf", 1500); await tap("#explainMenu summary", ".", 700); await tap("#chips button", "child", 4000); await take("phone-delete");
-// 글꼴(landing/fonts/docent-ui.woff2)은 라틴 글자만 남긴 것이다. 거기 없는 글자가 생기면 멈춘다.
-const odd = [...new Set(Object.values(wins).map((w) => w.html.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "")).join(""))].filter((ch) => !/[\x20-\x7e\u00a0\u2013\u2018-\u201d\u2022\u2026\u203a\u25cf]/.test(ch));
-if (odd.length) { console.error("글꼴에 없는 글자:", odd.join(" ")); c.end(1); }
-await writeFile(join(out, "windows.json"), JSON.stringify(wins));
+const W = 1000, H = 800, all = {};
+// 언어마다 [브라우저 언어, 누를 카드, 바로 질문 단추, 고를 설명]
+for (const [lang, [locale, card, quick, simple]] of Object.entries({ en: ["en-US", "Tell Google", "Quick ask", "child"], ko: ["ko-KR", "구글에 우리", "바로 질문", "초등학생"] })) {
+  U = `http://127.0.0.1:${server.address().port}/demo/${lang}/`; wins = all[lang] = {}; await c.send("Emulation.setLocaleOverride", {}); await c.send("Emulation.setLocaleOverride", { locale });
+  await fresh(W, H); await tap("#sideToggle", ".", 900).catch(() => {}); await take("overview");
+  await fresh(W, H); await tap(".ov-item", card, 2400); await take("chat");
+  await fresh(W, H); await tap(".ov-item", card, 2000); await tap(".ev", "rm -rf", 1500);
+  const q = await c.run(`(()=>{const e=[...document.querySelectorAll('footer *')].filter(e=>e.offsetParent&&(e.innerText||'').trim()===${JSON.stringify(quick)}).pop();if(!e)return null;const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]})()`); await c.click(...q); await pause(900);
+  await tap("#chips button", simple, 4000); await take("delete");
+  await fresh(390, 844); await tap("#mobileHomeBtn", ".", 1500); await take("phone-overview");
+  await fresh(390, 844); await tap(".ov-item", card, 2400); await tap(".ev", card, 2400); await take("phone-chat");
+  await fresh(390, 844); await tap(".ov-item", card, 2000); await tap(".ev", "rm -rf", 1500); await tap("#explainMenu summary", ".", 700); await tap("#chips button", simple, 4000); await take("phone-delete");
+}
+await writeFile(join(out, "windows.json"), JSON.stringify(all));
 await writeFile(join(out, "windows.css"), LOOKS.map((s, i) => `.u${i}{${s}}`).join("\n"));
 console.log("css", LOOKS.length, [...c.bad].join("\n")); server.close(); c.end(0);

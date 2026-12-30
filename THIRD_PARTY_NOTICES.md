@@ -10,7 +10,7 @@
 - 배포 글꼴: `app/assets/PretendardVariable.woff2`.
 - 저작권 고지와 라이선스 전문: [`app/assets/Pretendard-LICENSE.txt`](app/assets/Pretendard-LICENSE.txt).
 - 개발 의존성의 전체 글꼴 패키지 대신 위 글꼴 파일과 라이선스만 배포한다.
-- 소개 페이지의 `landing/fonts/docent-ui.woff2`는 이 글꼴에서 라틴 글자만 남기고 이름을 바꾼 것이다.
+- 소개 페이지의 `landing/fonts/docent-ui.woff2`와 `docent-ui-ko.woff2`는 이 글꼴에서 그 페이지에 나오는 글자만 남기고 이름을 바꾼 것이다(`scripts/landing-font.mjs`).
 
 ## DM Sans, Geist Mono
 
