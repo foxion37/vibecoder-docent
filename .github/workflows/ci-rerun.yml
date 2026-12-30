@@ -1,10 +1,10 @@
 name: CI rerun
 
 # The macOS arm64 hosted pool sometimes never assigns a runner: the job is cancelled after 15 minutes with zero steps,
-# so no step-level retry can help. This workflow watches CI runs and reruns the unassigned jobs, at most twice.
+# so no step-level retry can help. This workflow watches CI and Release runs and reruns the unassigned jobs, at most twice.
 on:
   workflow_run:
-    workflows: ["CI"]
+    workflows: ["CI", "Release"]
     types: [completed]
 
 permissions:
