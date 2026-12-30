@@ -1,7 +1,7 @@
 # 0126: 입력칸과 선택 상자도 알약
 
 Date: 2026-12-17
-Status: Accepted, 구현됨(2026-12-17). 대체됨: [0173](0173-q-design-pills-and-spacing.md).
+Status: Accepted, 구현됨(2026-12-17). 일부 대체됨: [0173](0173-q-design-pills-and-spacing.md) (결정 1).
 
 ## 문제
 

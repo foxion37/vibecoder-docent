@@ -1,5 +1,5 @@
 // 체험 페이지에만 나오는 글(ADR 0171). 앱의 화면 글은 app/i18n 에 있다.
-// badge/note(좁으면 short)/install/language: 맨 위 띠, title/description: 링크 미리보기, answer: 새 질문에 하는 답, blocked: 체험판에서 못 하는 일.
+// note(좁으면 short)/install/language: 맨 위 띠, title/description: 링크 미리보기, answer: 새 질문에 하는 답, blocked: 체험판에서 못 하는 일.
 const REPO = "https://github.com/foxion37/vibecoder-docent";
 export const TEXT = {
 	en: {

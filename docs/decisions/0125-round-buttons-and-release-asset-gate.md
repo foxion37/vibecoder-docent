@@ -1,7 +1,7 @@
 # 0125: 버튼은 원형과 알약, 릴리스 전 화면 묶음 검사
 
 Date: 2026-12-17
-Status: Accepted, 구현됨(2026-12-17). 대체됨: [0173](0173-q-design-pills-and-spacing.md).
+Status: Accepted, 구현됨(2026-12-17). 일부 대체됨: [0173](0173-q-design-pills-and-spacing.md) (결정 1).
 
 ## 문제
 

@@ -207,7 +207,7 @@
   /* 에이전트 로고(ADR 0163, 0164): 로고 색을 바꾸지 않으므로 어느 테마에서나 흰 칸 위에 그린다. 카드 제목 앞은 20px, 칩 안은 16px, 설정 목록은 32px. */
   :is(.agent-tile, .agent-logo) { flex:none; display:grid; place-items:center; background:#fff; color:#111; box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08); color-scheme:light }
   .agent-tile { width:20px; height:20px; border-radius:6px } .agent-tile svg { display:block; width:14px; height:14px }
-  .chip > .agent-tile { width:16px; height:16px; border-radius:5px } .chip > .agent-tile svg { width:12px; height:12px } .chip.agent { padding-left:8px }
+  .chip > .agent-tile { width:16px; height:16px; border-radius:5px } .chip > .agent-tile svg { width:12px; height:12px }
   .sess-line.head { align-items:flex-start }
   /* 말머리(세션 코드)는 제목 앞의 작은 표식. 제목 줄 높이 안에서 세로 중앙. */
   .sess-code { flex:none; box-sizing:border-box; height:18px; padding:0 5px; border:1px solid transparent; border-radius:4px; font:500 11px/16px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:.02em; color:var(--ink); background:color-mix(in srgb, var(--ink) 16%, transparent); white-space:nowrap }
@@ -414,7 +414,7 @@
   /* AI가 제시한 선택지(카드 대화 맨 위 원문, 카드 펼침): 번호와 이름이 든 노란 알약이고, 누르면 바로 아래에 설명과 예상 질문 버튼이 펼쳐진다. 알약은 카드 열기 덮개 위라 눌러도 카드 대화가 열리지 않는다. */
   :is(.ev, .thread-source) ul.option-list { list-style:none; display:flex; flex-direction:column; align-items:flex-start; gap:8px; margin:10px 0 0; padding:0; white-space:normal }
   .option-list > li { margin:0; max-width:100% }
-  .option > summary { list-style:none; display:inline-flex; align-items:center; gap:8px; max-width:100%; min-height:28px; padding:4px 16px 4px 8px; border-radius:999px; background:var(--cat-plan); color:var(--cp-ink); font-size:13px; font-weight:600; line-height:1.4; cursor:pointer }
+  .option > summary { list-style:none; display:inline-flex; align-items:center; gap:8px; max-width:100%; min-height:28px; padding:4px 16px 4px 12px; border-radius:999px; background:var(--cat-plan); color:var(--cp-ink); font-size:13px; font-weight:600; line-height:1.4; cursor:pointer }
   .option > summary::-webkit-details-marker { display:none }
   .option-n { flex:none; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:color-mix(in srgb, var(--cp-ink) 14%, transparent); font-size:11px; line-height:1; font-variant-numeric:tabular-nums }
   .option-label { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
@@ -689,7 +689,7 @@
   .ev:is(:hover, .on) { --mute:var(--ink-soft) }
   .ev.error { background:var(--err-face); --mute:var(--ink-soft) }
   @media (max-width:760px) {
-    header, footer, #log { padding:12px }
+    header, #log { padding:12px }
     header { flex-wrap:wrap }
     #overview { --z2:var(--surface); --z3:var(--panel); --depth:light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .4)); border-radius:0 }
     .filter-row, .pane-title { height:auto; min-height:var(--bar-sub) }

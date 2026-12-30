@@ -1,7 +1,7 @@
 # 0124: 웹앱 다듬기: 선택지 알약, 검색칸 안 목록 설정, 모바일 전체 화면 설정창, 글래스 재질 제거
 
 Date: 2026-12-17
-Status: Accepted, 구현됨(2026-12-17). 대체됨: [0173](0173-q-design-pills-and-spacing.md).
+Status: Accepted, 구현됨(2026-12-17). 일부 대체됨: [0173](0173-q-design-pills-and-spacing.md) (결정 3·4의 알약 여백).
 
 ## 문제
 
