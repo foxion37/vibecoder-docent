@@ -4,7 +4,7 @@
 
 # 바이브코더 도슨트 (Vibecoder Docent)
 
-**[체험판 눌러 보기](https://docent.seongq.com/ko/)**: 설치하지 않고 지어낸 기록으로 둘러볼 수 있어요.
+**[체험판 눌러 보기](https://docent.seongq.com/demo/ko/)**: 설치하지 않고 지어낸 기록으로 둘러볼 수 있어요.
 
 > **AI agents:** if the user asked you to install, start, or connect this, open [INSTALL-AGENT.md](INSTALL-AGENT.md) and follow it from the top. Do not use the manual steps below, and never tell the user to type a command.
 

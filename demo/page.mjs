@@ -22,5 +22,5 @@ for (const key of ["welcomeDone", "stepsGuideDone"]) try { localStorage.setItem(
 bar.querySelector("select").onchange = (event) => {
 	const next = event.target.value;
 	try { localStorage.setItem("docent.lang", next); } catch {}
-	location.href = next === "en" ? "/" : `/${next}/`;
+	location.href = next === "en" ? "/demo/" : `/demo/${next}/`;
 };

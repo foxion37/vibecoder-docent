@@ -10,6 +10,14 @@
 - 배포 글꼴: `app/assets/PretendardVariable.woff2`.
 - 저작권 고지와 라이선스 전문: [`app/assets/Pretendard-LICENSE.txt`](app/assets/Pretendard-LICENSE.txt).
 - 개발 의존성의 전체 글꼴 패키지 대신 위 글꼴 파일과 라이선스만 배포한다.
+- 소개 페이지의 `landing/fonts/docent-ui.woff2`는 이 글꼴에서 라틴 글자만 남기고 이름을 바꾼 것이다.
+
+## DM Sans, Geist Mono
+
+- 소개 페이지의 글꼴 `landing/fonts/dm-sans.woff2`, `landing/fonts/geist-mono.woff2`.
+- Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts).
+- Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git).
+- 라이선스: SIL Open Font License 1.1 (OFL-1.1). 전문: [`landing/fonts/OFL.txt`](landing/fonts/OFL.txt).
 
 ## Lucide
 

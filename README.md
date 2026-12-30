@@ -4,7 +4,7 @@
 
 # Vibecoder Docent
 
-**[Try the demo](https://docent.seongq.com)** in your browser with made-up records. Nothing to install.
+**[Try the demo](https://docent.seongq.com/demo/)** in your browser with made-up records. Nothing to install.
 
 > **AI agents:** if the user asked you to install, start, or connect this, open [INSTALL-AGENT.md](INSTALL-AGENT.md) and follow it from the top. Do not use the manual steps below, and never tell the user to type a command.
 

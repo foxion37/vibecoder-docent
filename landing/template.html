@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibecoder Docent</title>
+<meta name="description" content="Your AI writes the code. Docent tells you what it did, in plain words.">
+<!--HEAD-->
+<style>
+/* 소개 페이지(ADR 0174). 자리 값은 layout.json, 움직임은 page.js 와 hero.js, 앱 화면은 windows.json 에서 온다. 합치기: scripts/build-demo.mjs */
+@font-face{font-family:"DM Sans";src:url(/landing/fonts/dm-sans.woff2);font-weight:100 1000}
+/* 앱 화면의 글꼴. Pretendard(OFL)에서 화면에 나오는 글자만 남겼다 */
+@font-face{font-family:"App Sans";src:url(/landing/fonts/docent-ui.woff2);font-weight:45 920}
+@font-face{font-family:"Geist Mono";src:url(/landing/fonts/geist-mono.woff2);font-weight:400 600}
+:root{--bg:#ece7f5;--ink:#292530;--body:#4c455c;--muted:#655d78;--line:rgba(41,37,48,.08);--focus:#a9b3f3;--r:20px;
+ --edge:96px;--omp-a:#c0189a;--omp-b:#6a3fd8;--omp-c:#087079}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font:400 19px/1.52 "DM Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+img{display:block;max-width:none}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:"DM Sans",sans-serif;font-weight:600}
+h2{font-size:52px;line-height:1.06;letter-spacing:.01em}
+h1{font-size:96px;line-height:.96;letter-spacing:.01em}
+h2.big{font-size:84px;line-height:.98;letter-spacing:.01em}
+h1 span,h2 span{display:block;white-space:nowrap}
+p{color:var(--body);text-wrap:pretty}
+.top{position:fixed;z-index:40;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:28px var(--edge) 0;pointer-events:none}
+.top a{pointer-events:auto}
+.brand{display:inline-flex;align-items:center;height:44px;padding:0 4px;margin-left:-4px;border-radius:8px}
+.brand svg{height:26px;width:21px}
+.top nav{display:flex;align-items:center;gap:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border-radius:24px;border:1px solid rgba(41,37,48,.34);font-size:16px;font-weight:600;line-height:1;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--ink);background:rgba(41,37,48,.05)}
+.btn.go{background:var(--ink);border-color:var(--ink);color:#fff}.btn.go:hover{background:#15121a}
+.btn.sm{height:44px;padding:0 26px;border-radius:22px;font-size:15px}
+.txt{display:inline-flex;align-items:center;height:44px;padding:0 4px;margin-inline:-4px;border-radius:8px;font-size:15px;font-weight:600;white-space:nowrap}
+.links{display:flex;gap:24px}
+.links .txt{font-weight:400;color:var(--body);text-decoration:underline;text-decoration-color:rgba(41,37,48,.28);text-underline-offset:5px}
+.note{font-size:15px;line-height:1.45;color:var(--muted)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* 움직임이 없을 때: 차례로 읽는 페이지 */
+.scene{padding:72px var(--edge)}
+.scene>p{margin-top:22px;max-width:24em}
+.scene>.btns{margin-top:28px;max-width:24em}
+.hero{padding-top:130px}
+.still{margin-top:36px;width:min(100%,680px);height:auto}
+.links{margin-top:44px}.note{margin-top:14px}
+.rig{display:none}
+
+.move .trip{height:1420svh}
+.move .stage{position:sticky;top:0;height:100svh;overflow:hidden;overflow:clip;contain:paint}
+.move .still{display:none}
+.move .rig{display:block;pointer-events:none}
+.move .rig>*{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.part>img{position:absolute;width:124.096%;left:-12.048%;top:0;height:auto}
+
+/* 앱 화면: 캡처가 아니라 글자, 상자, SVG 아이콘이다. 만드는 법은 scripts/record-landing.mjs */
+.move .rig>.wins{inset:0;z-index:4;will-change:auto}
+.win{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(41,37,48,.09),0 30px 60px -12px rgba(58,42,92,.26),0 8px 20px rgba(58,42,92,.09)}
+.win::after{content:"";position:absolute;inset:0;background:#3b3152;opacity:var(--dim,0)}
+.app{position:relative;overflow:hidden;font-family:"App Sans",sans-serif;font-size:14px;line-height:1.55;transform-origin:0 0}
+.app :is(b,i,img),.app>svg,.app .g>svg{position:absolute;font-style:normal;white-space:pre}
+.app .g{position:absolute;inset:0}
+.win:not(.said) .say~.say{opacity:0;transform:translateY(14px);transition-duration:.15s}
+/* 질문이 뜨고 답이 뜬다. 휴대폰은 그다음 대화가 위로 올라가 답이 보인다 */
+.app .say{translate:0 0;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.3,1),translate 0s}
+.said .say:nth-last-child(2 of .say){transition-delay:.25s}
+.said .say:nth-last-child(1 of .say){transition-delay:.75s}
+.said.roll .say{translate:0 var(--up);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.3,1),translate .9s cubic-bezier(.5,0,.2,1) 1.9s}
+.said.roll .say:nth-last-child(2 of .say){transition-delay:.25s,.25s,1.9s}
+.said.roll .say:nth-last-child(1 of .say){transition-delay:.75s,.75s,1.9s}
+.win[data-o="w-chat"]{--up:-230px}.win[data-o="w-delete"]{--up:-112px}
+/*APP*/
+
+/* 미니어처의 말풍선 */
+.talks{position:absolute;inset:0;z-index:17;display:none;pointer-events:none;font-weight:500;line-height:1.3}
+.move .talks{display:block}
+.tk{position:absolute;left:0;top:0;will-change:transform}
+.tk p{position:absolute;left:0;bottom:0;width:max-content;padding:.62em .95em;border-radius:1em;color:var(--ink);background:#fff;filter:drop-shadow(0 6px 12px rgba(41,37,48,.16)) drop-shadow(0 1px 2px rgba(41,37,48,.1));transform-origin:var(--x,50%) calc(100% + 7px);transform:scale(.3);opacity:0;transition:transform .16s ease-in,opacity .14s}
+.tk p::after{content:"";position:absolute;left:var(--x,50%);top:calc(100% - 1px);width:14px;height:8px;margin-left:-7px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
+.tk.on p{transform:none;opacity:1;transition:transform .5s cubic-bezier(.3,1.5,.5,1) calc(.15s + var(--n)*.8s),opacity .16s calc(.15s + var(--n)*.8s)}
+.tk.ai p{background:#312c3c;color:#ece8f5;font:450 .9em/1.4 "Geist Mono",monospace}
+.tk.ai p::before{content:">_ ";color:#b5accb}
+.tk.me p::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.5em;border-radius:50%;background:#ffc93c;vertical-align:.12em}
+.tk.you p{background:#ddd0f1}
+.move .scene{position:absolute;inset:0;padding:0;z-index:20;visibility:hidden;pointer-events:none}
+.move .scene.on{visibility:visible}
+.move .scene.on a{pointer-events:auto}
+.move .scene>*{position:absolute;margin:0;max-width:none;will-change:opacity,transform}
+.move .scene>.sr{position:absolute}
+
+/* 첫 화면 */
+.move .scene[data-s="hero"]{display:none}
+.hv{position:absolute;left:0;top:0;z-index:15;transform-origin:0 0;display:none;pointer-events:none}
+.move .hv{display:block}
+.hv-in{position:relative;width:1440px;height:900px;font-family:"DM Sans",sans-serif;color:var(--ink);isolation:isolate}
+.hv-in>*{position:absolute}
+.hv .title{left:0;right:0;top:94px;text-align:center;font-size:84px;line-height:.98;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.hv .say{left:0;right:0;top:192px;text-align:center;font-size:19px;line-height:1.5;color:var(--body)}
+.hv .cta{left:0;right:0;top:254px;display:flex;justify-content:center;gap:12px;pointer-events:auto}
+.hv .dev{filter:drop-shadow(0 24px 32px rgba(52,36,86,.2));z-index:3;will-change:transform}
+.hv .dev img{position:absolute;height:auto}
+.hv .slab{position:absolute;inset:0;transform-style:preserve-3d}
+.hv .slab>i{position:absolute;backface-visibility:visible}
+.hv .slab.flat>i{visibility:hidden}
+.hv .face{position:absolute;inset:0;isolation:isolate}
+.hv .lcd{position:absolute;overflow:hidden;mix-blend-mode:multiply}
+.hv .lcd .on{fill:#211c10}.hv .lcd .off{fill:#6b4700}
+.hv .pipe{z-index:2}
+.hv .pipe i{position:absolute;overflow:hidden;font-style:normal;will-change:transform}
+.hv .pipe i>div{position:absolute}
+.hv .pipe.in{filter:drop-shadow(0 10px 16px rgba(41,37,48,.13))}
+.hv .pipe.out{filter:drop-shadow(0 10px 22px rgba(41,37,48,.1)) drop-shadow(0 1px 2px rgba(41,37,48,.06))}
+.hv .ai,.hv .me{position:relative;width:max-content}
+.hv .ai{background:#312c3c;border-radius:12px;padding:15px 20px;font:450 15px/1.48 "Geist Mono",monospace;color:#ece8f5;max-width:416px}
+.hv .me{background:#fff;border-radius:20px;padding:18px 24px;font-size:20px;line-height:1.38;font-weight:500;max-width:400px}
+.hv .ai small,.hv .me small{display:flex;align-items:center;gap:7px;margin-bottom:5px;color:var(--muted)}
+.hv .ai small{font-size:12px;font-weight:500;color:#b5accb}
+.hv .me small{font-size:13px;font-weight:600}
+.hv .me small::before{content:"";width:7px;height:7px;border-radius:50%;background:#ffc93c}
+.hv .me.warn small::before{background:#d94848}
+.hv .tail{position:absolute;top:50%;width:13px;height:18px;margin-top:-9px}
+.hv .ai .tail{left:calc(100% - 1px);fill:#312c3c}.hv .me .tail{right:calc(100% - 1px);fill:#fff}
+.hv.ph .hv-in{width:390px;height:844px}
+.hv.ph .title{top:72px;font-size:42px}
+.hv.ph .say{top:124px;left:33px;right:33px;font-size:16px;line-height:1.44}
+.hv.ph .cta{top:198px;gap:10px}
+.hv.ph .btn{height:44px;border-radius:22px;padding:0 25px;font-size:15px}
+.hv.ph .ai{font-size:13px;padding:11px 15px;max-width:342px}
+.hv.ph .me{font-size:16px;padding:13px 18px;border-radius:18px;max-width:342px}
+.hv.ph .tail{top:auto;margin:0;left:calc(50% - 7px);right:auto}
+.hv.ph .ai .tail{top:calc(100% - 4px);transform:rotate(90deg)}
+.hv.ph .me .tail{bottom:calc(100% - 4px);transform:rotate(90deg)}
+.hv.ph .pipe.out .me>:not(.tail){opacity:var(--t,1)}
+@media(max-width:1240px){.btn{height:44px;padding:0 26px;border-radius:22px;font-size:15px}.btns{gap:8px}}
+@media(max-width:899px){
+ :root{--edge:24px;--r:16px}
+ body{font-size:17px;line-height:1.48}
+ h1{font-size:46px;line-height:.98;letter-spacing:.01em}
+ h2{font-size:34px;line-height:1.08;letter-spacing:.01em}
+ h2.big{font-size:42px;line-height:1;letter-spacing:.01em}
+ .top{padding-top:18px}.top .txt{display:none}
+ html.move:not(.past) .top .txt{display:inline-flex}
+ html.move:not(.past) .top .btn{display:none}
+ html.past .top .txt{display:none}
+ .brand svg{height:24px;width:19px}
+ .btns{gap:8px}
+ .btn{height:44px;padding:0 25px;border-radius:22px;font-size:15px}
+}
+br.ph{display:none}
+@media(max-width:899px){br.ph{display:inline}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 11.4 14.4"><circle cx="1.2" cy="1.2" r="1.2"/><circle cx="4.2" cy="1.2" r="1.2"/><circle cx="7.2" cy="1.2" r="1.2"/><circle cx="1.2" cy="4.2" r="1.2"/><circle cx="10.2" cy="4.2" r="1.2"/><circle cx="1.2" cy="7.2" r="1.2"/><circle cx="10.2" cy="7.2" r="1.2"/><circle cx="1.2" cy="10.2" r="1.2"/><circle cx="10.2" cy="10.2" r="1.2"/><circle cx="1.2" cy="13.2" r="1.2"/><circle cx="4.2" cy="13.2" r="1.2"/><circle cx="7.2" cy="13.2" r="1.2"/><circle cx="7.2" cy="4.2" r=".9"/><circle cx="5.7" cy="7.2" r=".9"/><circle cx="4.2" cy="10.2" r=".9"/></symbol></svg>
+<header class="top"><a class="brand" href="#top" aria-label="Vibecoder Docent, back to top"><svg fill="currentColor" aria-hidden="true"><use href="#mark"/></svg></a>
+<nav aria-label="Main"><a class="txt" href="https://github.com/foxion37/vibecoder-docent">GitHub</a><a class="btn go sm" href="/demo/">Try the demo</a></nav></header>
+
+<main class="trip" id="top"><div class="stage">
+<div class="rig" aria-hidden="true">
+  <div data-o="shadow" style="z-index:1"><img src="/landing/img/shadow.webp" alt="" style="width:100%"></div>
+  <div class="wins"><div class="win" data-o="w-overview"></div><div class="win" data-o="w-chat"></div><div class="win" data-o="w-delete"></div></div>
+  <div data-o="tub" class="part"></div><div data-o="battery" class="part"></div><div data-o="board" class="part"></div><div data-o="keys" class="part"></div><div data-o="screen" class="part"></div><div data-o="lid" class="part"></div>
+</div>
+<div class="hv" id="hv"></div>
+<div class="talks" aria-hidden="true"></div>
+
+<section class="scene hero" data-s="hero"><h1><span>Vibecoder <br class="ph">Docent</span></h1>
+  <p>Your AI writes the code. Docent tells you what it did, in plain words.</p>
+  <div class="btns"><a class="btn go" href="/demo/">Try the demo</a><a class="btn" href="https://github.com/foxion37/vibecoder-docent/releases/download/v{{VERSION}}/Vibecoder-Docent-{{VERSION}}-macos-universal.dmg">Download for Mac</a></div>
+  <picture><source media="(max-width:899px)" srcset="/landing/img/hero-still-s.webp"><img class="still" loading="lazy" src="/landing/img/hero-still.webp" alt="A black museum audio guide between a dark AI bubble and a white Docent bubble that says: Your shop now has a login screen."></picture></section>
+<section class="scene" data-s="why"><h2><span>“Did it work?” is</span><span>all you can ask</span></h2>
+  <p>You ask an AI to build it. Code and hard words come back. When it breaks you can't tell why.</p></section>
+<section class="scene" data-s="open"><h2><span>So we put a</span><span>guide inside</span></h2>
+  <p>A museum docent stands by the painting and explains it. This one stands by your AI. It never touches the code.</p></section>
+<section class="scene" data-s="need"><h2><span>Start with what</span><span>needs you</span></h2>
+  <p>Work from all your AIs, in three piles. One plain sentence each.</p>
+  <span class="sr">Needs you: Tell Google your shop's address. Working: Making search faster and timing it. Finished today: Opening hours show at the top.</span>
+  <img class="still" loading="lazy" src="/landing/img/screen.webp" alt="The display as a small gallery with three tables: an envelope, robots at work, wrapped boxes"></section>
+<section class="scene" data-s="ask"><h2><span>Ask it anything</span></h2>
+  <p>Open a card and pick “Explain so a child could follow”. Then keep asking.</p>
+  <img class="still" loading="lazy" src="/landing/img/keys.webp" alt="The keypad as small stages where visitors raise their hands and a guide answers"></section>
+<section class="scene" data-s="words"><h2><span>Hard words in,</span><span>plain words out</span></h2>
+  <p>Docent explains what the AI said, and keeps the hard words in a dictionary.</p>
+  <span class="sr">For example, the AI says the deployed address needs its callback URL registered in the Google console. Docent says: Tell Google your shop's address.</span>
+  <img class="still" loading="lazy" src="/landing/img/board.webp" alt="The processor as a workshop: tangled wire goes in and smooth yellow blocks come out"></section>
+<section class="scene" data-s="check"><h2><span>“All done”</span><span>gets checked</span></h2>
+  <p>Docent compares what the AI said with the record of what it did. Deletes that are hard to undo get their own alert.</p>
+  <img class="still" loading="lazy" src="/landing/img/battery.webp" alt="The battery as a record archive: a guide checks a long paper tape while a robot waves a done flag"></section>
+<section class="scene" data-s="who"><h2><span>Come in without</span><span>reading code</span></h2>
+  <p>For people who build by asking, beginners who want to know why, and anyone running several AIs at once.</p>
+  <img class="still" loading="lazy" src="/landing/img/tub.webp" alt="The back shell as an entrance hall: a baker with a laptop, a student, and a woman walking three small robots"></section>
+<section class="scene" data-s="mit"><h2><span>Take it apart</span><span>yourself</span></h2>
+  <p>All the code is open under the MIT license. It runs on your own computer, with the AI tool you already have.</p></section>
+<section class="scene" data-s="try"><h2 class="big"><span>Try the demo</span></h2>
+  <p>Right here in your browser. Nothing to install.</p>
+  <div class="btns"><a class="btn go" href="/demo/">Open the demo</a><a class="btn" href="https://github.com/foxion37/vibecoder-docent/releases/download/v{{VERSION}}/Vibecoder-Docent-{{VERSION}}-macos-universal.dmg">Download for Mac</a></div>
+  <div class="links"><a class="txt" href="https://github.com/foxion37/vibecoder-docent#install">Install on Windows or Linux</a><a class="txt" href="https://github.com/foxion37/vibecoder-docent">GitHub</a></div>
+  <p class="note">Every example here is a made-up work record.</p></section>
+</div></main>
+<!--WINDOWS--><script>
+/*JS*/
+</script>
+</body>
+</html>

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 추가
+
+- **소개 페이지**: [docent.seongq.com](https://docent.seongq.com)에서 도슨트가 무엇을 해 주는지 스크롤하며 볼 수 있습니다. 지금은 영어만 있습니다.
+
+### 바뀜
+
+- 체험 페이지 주소가 [docent.seongq.com/demo](https://docent.seongq.com/demo/)로 바뀌었습니다. 전에 공유한 언어별 주소(`/ko/` 등)로 들어와도 체험 페이지로 넘어갑니다.
+
 ## [1.19.6] - 2026-12-30
 
 ### 고침

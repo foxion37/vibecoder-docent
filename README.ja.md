@@ -4,7 +4,7 @@
 
 # Vibecoder Docent
 
-**[体験版を試す](https://docent.seongq.com/ja/)**：インストールせずに、架空の記録で試せます。
+**[体験版を試す](https://docent.seongq.com/demo/ja/)**：インストールせずに、架空の記録で試せます。
 
 > **AI agents:** if the user asked you to install, start, or connect this, open [INSTALL-AGENT.md](INSTALL-AGENT.md) and follow it from the top. Do not use the manual steps below, and never tell the user to type a command.
 

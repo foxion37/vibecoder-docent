@@ -280,7 +280,7 @@ jobs:
             sleep 6
           done
           echo "::error::vibecoder-docent.pages.dev serves $got, expected $VERSION"; exit 1
-      # 체험 페이지(ADR 0171)도 같은 커밋의 화면으로 올린다.
+      # 소개 페이지(/, ADR 0174)와 체험 페이지(/demo/, ADR 0171)도 같은 커밋의 화면으로 올린다.
       - run: npm run build:demo
       - name: Deploy demo
         env:
@@ -293,8 +293,9 @@ jobs:
           VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           for _ in $(seq 1 20); do
-            page=$(curl -fsS https://docent.seongq.com/ || true)
-            [[ "$page" == *"data-version=\"$VERSION\""* ]] && exit 0
+            home=$(curl -fsS https://docent.seongq.com/ || true)
+            demo=$(curl -fsS https://docent.seongq.com/demo/ || true)
+            [[ "$home" == *"/v$VERSION/"* && "$demo" == *"data-version=\"$VERSION\""* ]] && exit 0
             sleep 6
           done
           echo "::error::docent.seongq.com does not serve $VERSION"; exit 1
