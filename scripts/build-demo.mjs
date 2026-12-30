@@ -42,7 +42,7 @@ const pages = LANGS.map((lang) => {
     `<script type="module" src="/demo/page.mjs"></script>`,
   ].join("\n");
   const options = LANGS.map((other) => `<option value="${other}" lang="${other}"${other === lang ? " selected" : ""}>${NAMES[other]}</option>`).join("");
-  const bar = `<div id="demoBar" data-version="${version}"><span class="demo-badge">${escapeHtml(text.badge)}</span><span class="demo-note">${escapeHtml(text.note)}</span><span class="demo-note short">${escapeHtml(text.short)}</span><select aria-label="${escapeHtml(text.language)}">${options}</select><a href="${text.href}" target="_blank" rel="noopener">${escapeHtml(text.install)}</a></div>`;
+  const bar = `<div id="demoBar" data-version="${version}"><span class="demo-note">${escapeHtml(text.note)}</span><span class="demo-note short">${escapeHtml(text.short)}</span><select aria-label="${escapeHtml(text.language)}">${options}</select><a href="${text.href}" target="_blank" rel="noopener">${escapeHtml(text.install)}</a></div>`;
   let html = renderIndex(lang);
   html = swap(html, '<link rel="manifest" href="/manifest.webmanifest" />\n', "");
   html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(text.title)}</title>`);

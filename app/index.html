@@ -111,7 +111,7 @@
   /* 움직임 끄기(ADR 0145): 설정의 화면 움직임을 껐거나 기기의 동작 줄이기가 켜져 있으면 applyLook 이 html 에 data-motion="off" 를 둔다. */
   html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after, html[data-motion="off"] *::backdrop { transition:none !important; animation:none !important }
   /* 알약 선택 상자 한 규칙(ADR 0128): 글자 --pick-fs, 왼쪽 안쪽 여백 --pick-pl, 꺾쇠는 오른쪽 끝에서 --pick-chev. 목록 설정 팝오버의 선택 상자와 구간 단추 높이는 --pick-h. */
-  :root { --pick-fs:12px; --pick-pl:14px; --pick-chev:12px; --pick-h:32px }
+  :root { --pick-fs:12px; --pick-pl:14px; --pick-chev:14px; --pick-h:32px }
   aside { --row-py:17px; --row-gap:8px; --row-mb:6px; --row-px:13px } html[data-density="compact"] aside { --row-py:8px; --row-gap:3px; --row-mb:2px }
   * { box-sizing:border-box }
   [hidden] { display:none !important }
@@ -166,18 +166,19 @@
      팝오버는 머리 줄 기준(오른쪽 끝 맞춤, 사이드바 폭 - 좌우 여백)이라 사이드바 안에 열린다. */
   .filter-row { position:relative }
   .list-menu { flex:0 1 auto; min-width:0; margin-left:auto } body.side-collapsed .list-menu { display:none }
-  .list-menu > summary { list-style:none; position:relative; display:flex; align-items:center; gap:4px; height:30px; padding:0 9px 0 12px; border:1px solid transparent; border-radius:999px; background:var(--btn-face); color:var(--ink); font-size:12px; font-weight:500; line-height:1; cursor:pointer }
+  .list-menu > summary { list-style:none; position:relative; display:flex; align-items:center; gap:8px; height:30px; padding:0 18px; border:1px solid transparent; border-radius:999px; background:var(--btn-face); color:var(--ink); font-size:12px; font-weight:500; line-height:1; cursor:pointer }
   .list-menu > summary svg { flex:none; width:14px; height:14px }
-  #listLabel { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.4 }
+  #listLabel { position:relative; top:1px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.4 }
   .list-menu > summary::-webkit-details-marker { display:none }
   .list-menu[open] > summary { background:var(--hover); color:var(--accent-ink) }
-  .menu-dot { position:absolute; top:2px; right:2px; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 2px var(--btn-face) }
+  .menu-dot, .list-menu > summary[data-dot]::after { position:absolute; top:2px; right:2px; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 2px var(--btn-face) }
+  .list-menu > summary[data-dot]::after { content:"" }
   :is(#sideHome, #mobileHomeBtn).has-need::before { content:""; position:absolute; inset:4px 3px auto auto; width:7px; height:7px; border-radius:50%; background:var(--accent-ink) }
   .list-pop { position:absolute; z-index:12; top:calc(100% - 6px); right:var(--side-pad); width:calc(100cqi - 2 * var(--side-pad)); display:grid; grid-template-columns:minmax(0, 1fr); gap:12px; padding:12px; border:1px solid transparent; border-radius:12px; background:var(--pop-face); box-shadow:0 0 14px light-dark(#0002, #0008), 0 10px 30px light-dark(#0002, #000a); font-size:13px }
   .pop-row { display:flex; align-items:center; justify-content:space-between; gap:8px }
   .pop-row > :first-child { flex:none; color:var(--mute); font-size:12px }
   .pop-row :is(select, .seg) { flex:0 1 168px; min-width:0; height:var(--pick-h) }
-  .pop-go { display:flex; align-items:center; gap:8px; height:34px; padding:0 12px; border:0; border-radius:999px; background:var(--btn-in); color:var(--ink); font:inherit; font-weight:500; cursor:pointer } .pop-go svg { flex:none; width:15px; height:15px } .pop-go .need-text { flex:none; margin-left:auto; font-size:12px } .pop-go > span:not(.need-text) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .pop-go { display:flex; align-items:center; gap:8px; height:34px; padding:0 19px; border:0; border-radius:999px; background:var(--btn-in); color:var(--ink); font:inherit; font-weight:500; cursor:pointer } .pop-go svg { flex:none; width:15px; height:15px } .pop-go .need-text { flex:none; margin-left:auto; font-size:12px } .pop-go > span:not(.need-text) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
   .pop-go:hover .need-text { color:inherit }
   .pop-note { margin:0; color:var(--mute); font-size:12px }
   .seg { flex:0 1 160px; display:flex; padding:2px; border-radius:999px; background:var(--btn-in) }
@@ -206,7 +207,7 @@
   /* 에이전트 로고(ADR 0163, 0164): 로고 색을 바꾸지 않으므로 어느 테마에서나 흰 칸 위에 그린다. 카드 제목 앞은 20px, 칩 안은 16px, 설정 목록은 32px. */
   :is(.agent-tile, .agent-logo) { flex:none; display:grid; place-items:center; background:#fff; color:#111; box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08); color-scheme:light }
   .agent-tile { width:20px; height:20px; border-radius:6px } .agent-tile svg { display:block; width:14px; height:14px }
-  .chip > .agent-tile { width:16px; height:16px; border-radius:5px } .chip > .agent-tile svg { width:12px; height:12px } .chip.agent { padding-left:3px }
+  .chip > .agent-tile { width:16px; height:16px; border-radius:5px } .chip > .agent-tile svg { width:12px; height:12px } .chip.agent { padding-left:8px }
   .sess-line.head { align-items:flex-start }
   /* 말머리(세션 코드)는 제목 앞의 작은 표식. 제목 줄 높이 안에서 세로 중앙. */
   .sess-code { flex:none; box-sizing:border-box; height:18px; padding:0 5px; border:1px solid transparent; border-radius:4px; font:500 11px/16px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:.02em; color:var(--ink); background:color-mix(in srgb, var(--ink) 16%, transparent); white-space:nowrap }
@@ -233,7 +234,7 @@
   .sess-end .session-meta.branch span, .current-meta .session-meta.branch span { overflow:visible; white-space:normal; overflow-wrap:anywhere }
   :is(.sess-end, .current-meta) .session-meta:is(.time, .activity) { flex:none; margin-left:auto; white-space:nowrap }
   .sess-chips { display:flex; flex-wrap:wrap; gap:6px }
-  .chip { display:inline-flex; align-items:center; gap:4px; min-width:0; max-width:100%; height:22px; padding:0 9px 0 6px; border:1px solid transparent; border-radius:999px; background:var(--veil); color:var(--ink); font-size:12px; line-height:1; white-space:nowrap }
+  .chip { display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%; height:22px; padding:0 13px 0 8px; border:1px solid transparent; border-radius:999px; background:var(--veil); color:var(--ink); font-size:12px; line-height:1; white-space:nowrap }
   .chip svg { flex:none; width:13px; height:13px } .chip svg:not(.ui-icon) { stroke-width:2 }
   .chip span { min-width:0; overflow:hidden; text-overflow:ellipsis }
   .sess .chip { background:color-mix(in srgb, var(--ink) 8%, transparent) }
@@ -276,7 +277,7 @@
   .sheet-head { flex:none; display:flex; align-items:center; gap:6px; height:48px; padding:0 var(--side-pad); border-bottom:1px solid var(--line) }
   #currentSession[hidden] + #sessionBody { padding-top:14px }
   .sheet-head .count { flex:1; min-width:0; font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums }
-  .now-chip { flex:none; margin-left:auto; padding:3px 9px; border-radius:999px; background:var(--accent); color:var(--on-accent); font-size:12px; font-weight:500; line-height:16px } .now-chip .short { display:none }
+  .now-chip { flex:none; margin-left:auto; padding:3px 14px; border-radius:999px; background:var(--accent); color:var(--on-accent); font-size:12px; font-weight:500; line-height:16px } .now-chip .short { display:none }
   @container side (max-width:287.98px) { .now-chip .long { display:none } .now-chip .short { display:inline } }
   .drill-meta { flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap }
   .drill-meta > .count { min-width:0; overflow:hidden; text-overflow:ellipsis }
@@ -370,7 +371,7 @@
   .ov-sheet + .ov-sheet { margin-top:var(--step); box-shadow:-16px 0 32px -6px var(--depth) }
   #ovDone { --card:var(--z2); margin-top:calc(var(--step) * 2); background:var(--z3) }
   .ov-sheet > .pane-title .count { flex:1; color:var(--mute); font-size:13px; font-variant-numeric:tabular-nums }
-  .ov-sheet > .pane-title select { flex:0 1 auto; min-width:0; height:30px }
+  .ov-sheet > .pane-title select { flex:0 1 auto; min-width:0; height:30px; padding-top:2px }
   .ov-list { flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; gap:10px; padding:14px 16px 20px; scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--ink) 16%, transparent) transparent }
   @container (max-width:819.98px) {
     .ov { display:block; height:auto } .ov-list { overflow:visible; padding-bottom:30px }
@@ -413,12 +414,13 @@
   /* AI가 제시한 선택지(카드 대화 맨 위 원문, 카드 펼침): 번호와 이름이 든 노란 알약이고, 누르면 바로 아래에 설명과 예상 질문 버튼이 펼쳐진다. 알약은 카드 열기 덮개 위라 눌러도 카드 대화가 열리지 않는다. */
   :is(.ev, .thread-source) ul.option-list { list-style:none; display:flex; flex-direction:column; align-items:flex-start; gap:8px; margin:10px 0 0; padding:0; white-space:normal }
   .option-list > li { margin:0; max-width:100% }
-  .option > summary { list-style:none; display:inline-flex; align-items:center; gap:8px; max-width:100%; min-height:28px; padding:4px 12px 4px 4px; border-radius:999px; background:var(--cat-plan); color:var(--cp-ink); font-size:13px; font-weight:600; line-height:1.4; cursor:pointer }
+  .option > summary { list-style:none; display:inline-flex; align-items:center; gap:8px; max-width:100%; min-height:28px; padding:4px 16px 4px 8px; border-radius:999px; background:var(--cat-plan); color:var(--cp-ink); font-size:13px; font-weight:600; line-height:1.4; cursor:pointer }
   .option > summary::-webkit-details-marker { display:none }
   .option-n { flex:none; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:color-mix(in srgb, var(--cp-ink) 14%, transparent); font-size:11px; line-height:1; font-variant-numeric:tabular-nums }
-  .option-label { min-width:0; overflow-wrap:anywhere }
+  .option-label { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
   .option-body { margin:8px 0 0 12px }
-  .option-body .option-ask { margin-top:8px; text-align:left }
+  .option-body .option-ask { margin-top:24px; border-radius:12px; padding:8px 12px; min-height:0; white-space:normal; line-height:1.4; text-align:left; justify-content:flex-start }
+  .option-body > .option-ask:first-child { margin-top:8px }
   /* 진행 중 말풍선: 질문(오른쪽)과 마주 보는 왼쪽 말풍선에 입력 중 점 모션과 진행 상태. 글이 오면 설명 아래에 점만 남는다. */
   #log .a.pending-answer.typing { align-self:flex-start; display:inline-flex; align-items:center; gap:10px; width:auto; min-width:0; min-height:0; max-width:100%; overflow:visible; padding:10px 14px; border-radius:14px 14px 14px 2px }
   /* 진행 상태가 바뀔 때 두 줄에서 한 줄로 줄며 대화창이 흔들리지 않게 한 줄로 둔다. */
@@ -431,7 +433,7 @@
   .q { align-self:flex-end; background:var(--soft); padding:8px 12px; border-radius:14px 14px 2px 14px; max-width:70%; font-size:var(--content-size, 14px) }
   .a { background:var(--bubble-face); border:1px solid transparent; border-radius:12px; padding:14px 16px; max-width:820px }
   .a .head { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:16px; line-height:1.5 }
-  .badge { flex:none; display:inline-flex; align-items:center; justify-content:center; height:22px; font-size:12px; line-height:1; font-weight:500; padding:0 9px; border-radius:999px; margin-top:3px }
+  .badge { flex:none; display:inline-flex; align-items:center; justify-content:center; height:22px; font-size:12px; line-height:1; font-weight:500; padding:0 14px; border-radius:999px; margin-top:3px }
   .badge.done { background:var(--cat-result); color:var(--cr-ink) } .badge.running { background:var(--cat-question); color:var(--cq-ink) } .badge.blocked { background:var(--errfill); color:var(--errink) } .badge.none { display:none }
   /* 상태 뱃지는 색만으로 갈리지 않으므로 아이콘 글자를 앞에 붙인다 */
   .badge.done::before { content:"✓ " } .badge.running::before { content:"… " } .badge.blocked::before { content:"⚠ " }
@@ -447,18 +449,19 @@
      .ev.error 머리, .a.err 말풍선, .event-state[data-state=failed] 가 같은 칩을 쓴다. 카드 안에서는 .event-state 칩이 이미 있으므로 .a.err 칩은 말풍선에서만 */
   .a.err { border-color:transparent; background:var(--err-face); color:var(--ink) }
   .a.err .notice { color:var(--ink-soft) }
-  .ev.error > b, .event-state[data-state="failed"], .a.err::before { display:inline-flex; align-items:center; gap:4px; width:fit-content; height:22px; padding:0 9px; border:1px solid transparent; border-radius:999px; background:var(--errfill); color:var(--errink); font-size:12px; font-weight:500; line-height:1 }
+  .ev.error > b, .event-state[data-state="failed"], .a.err::before { display:inline-flex; align-items:center; gap:4px; width:fit-content; height:22px; padding:0 14px; border:1px solid transparent; border-radius:999px; background:var(--errfill); color:var(--errink); font-size:12px; font-weight:500; line-height:1 }
   .ev.error > b::before, .event-state[data-state="failed"]::before { content:"⚠" }
   .a.err::before { content:"⚠ " var(--err-label, ""); display:flex; margin-bottom:8px }
   .ev .a.err::before { display:none }
   .wait { color:var(--mute) } .wait::after { content:""; animation:dots 1.2s steps(4,end) infinite }
   @keyframes dots { 0%{content:""} 25%{content:"."} 50%{content:".."} 75%{content:"..."} }
-  footer { border-top:1px solid var(--line); background:var(--surface); padding:14px 22px 22px }
+  #askBar { border-top:1px solid var(--line); background:var(--surface); padding:14px 22px 22px }
   #askStatus:not(:empty) { margin-bottom:12px }
   /* 버튼 아래 결과 문구는 버튼과 붙어 보이지 않게 띄운다. */
   #profileNotice:not(:empty), #modelNotice:not(:empty), #preferencesNotice:not(:empty) { margin-top:12px }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px }
-  .chips button, .pill { font:inherit; font-size:13px; line-height:1.2; color:var(--ink); border:1px solid transparent; background:var(--btn-face); border-radius:999px; padding:6px 12px; white-space:nowrap }
+  .chips button, .pill { font:inherit; font-size:13px; line-height:1.2; color:var(--ink); border:1px solid transparent; background:var(--btn-face); border-radius:8px; padding:7px 12px; white-space:nowrap }
+  .pill { border-radius:999px; padding:6px 17px }
   .chips button, .pill { cursor:pointer }
   .more-sessions { display:block; margin:12px auto }
   form { display:flex; gap:8px }
@@ -502,7 +505,7 @@
   .rv-tools input[type=search] { flex:0 1 300px; min-width:0; height:36px; padding:0 14px; font-size:13px; box-shadow:var(--shadow-xs) }
   .rv-filters { flex:1 1 auto; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:8px }
   .rv-tools .seg { flex:none } .rv-tools .seg label { padding:6px 12px }
-  .rv-chip { position:relative; flex:none; display:inline-flex; align-items:center; height:30px; padding:0 12px; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--ink-soft); font:inherit; font-size:12px; line-height:1; white-space:nowrap; cursor:pointer }
+  .rv-chip { position:relative; flex:none; display:inline-flex; align-items:center; height:30px; padding:0 11px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--ink-soft); font:inherit; font-size:12px; line-height:1; white-space:nowrap; cursor:pointer }
   .rv-chip[aria-pressed="true"] { border-color:transparent; background:var(--pick-face); color:var(--ink); font-weight:500 }
   .rv-result { margin-left:auto; color:var(--mute); font-size:12px; white-space:nowrap }
   .rv-notice { flex:1 0 100%; margin:0 } .rv-notice:empty { display:none }
@@ -536,7 +539,7 @@
   .rv-meta { display:flex; align-items:center; gap:8px; height:22px; min-width:0; overflow:hidden; color:var(--mute); font-size:12px; line-height:1; white-space:nowrap }
   .rv-meta > span:not(.rv-tag, .rv-date) { min-width:0; overflow:hidden; text-overflow:ellipsis }
   .rv-meta .rv-date { flex:none; margin-left:auto }
-  .rv-tag { flex:none; display:inline-flex; align-items:center; height:22px; padding:0 8px; border-radius:999px; background:var(--veil); color:var(--ink-soft); font-size:12px }
+  .rv-tag { flex:none; display:inline-flex; align-items:center; height:22px; padding:0 14px; border-radius:999px; background:var(--veil); color:var(--ink-soft); font-size:12px }
   .rv-tag[data-state="unknown"], .rv-tag[data-state="unresolved"] { background:color-mix(in srgb, var(--run) 14%, transparent) }
   .rv-tag[data-state="understood"] { background:color-mix(in srgb, var(--done) 16%, transparent) }
   .rv-tag[data-state="review"] { background:var(--soft) }
@@ -592,7 +595,7 @@
   html:not(.kbd-nav) :focus-visible:not(textarea, input:not([type=checkbox], [type=radio], [type=range])), html:not(.kbd-nav) :is(.seg label, .set-row, .preference, .select-pick):has(:focus-visible), html:not(.kbd-nav) .event-open:focus-visible::after { outline:none !important }
   html:not(.kbd-nav) [data-tip]:focus-visible:not(:hover)::after { display:none }
   button:disabled { opacity:.5; cursor:default }
-  .control { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px; font:inherit; font-size:13px; font-weight:500; line-height:1.2; color:var(--ink); background:var(--btn-face); border:1px solid transparent; border-radius:999px; padding:0 14px; box-shadow:var(--shadow-xs); cursor:pointer; transition:background-color .15s, border-color .15s, transform .15s var(--spring) }
+  .control { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px; font:inherit; font-size:13px; font-weight:500; line-height:1.2; color:var(--ink); background:var(--btn-face); border:1px solid transparent; border-radius:999px; padding:0 19px; box-shadow:var(--shadow-xs); cursor:pointer; transition:background-color .15s, border-color .15s, transform .15s var(--spring) }
   /* 말풍선, 질문 원문, 실패 상자 안의 무테 버튼은 버튼 면이 말풍선 면과 같아지므로 반투명 잉크 면 */
   .a :is(.control, .icon-btn, .pill), .thread-source :is(.control, .icon-btn, .pill):not(.thread-pin[aria-pressed="true"]), .event-error .control, .rv-pending .control { background:color-mix(in srgb, var(--ink) 10%, transparent) }
   .a .control.term-find { background:var(--accent) }
@@ -625,6 +628,8 @@
   .a details summary { cursor:pointer; color:var(--accent-ink-bubble) }
   .mode-table { width:100%; border-collapse:collapse; font-size:var(--fs-sub); margin:0 }
   .mode-table th, .mode-table td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line) }
+  #usageRows th, #usageRows td { padding:14px 10px }
+  #usageRows tr:last-child th, #usageRows tr:last-child td { border-bottom:0 }
   .mode-table thead th { color:var(--mute); font-weight:500; font-size:var(--fs-label) }
   .mode-table tbody th { width:84px; font-weight:550 }
   #preferencesForm { display:flex; flex-direction:column; gap:8px; margin:0 }
@@ -635,10 +640,11 @@
   #modelForm { display:flex; flex-direction:column; gap:8px }
   #modelForm input, #modelForm select { width:100%; min-width:0 }
   #modelForm .notice { margin:0 }
+  #modelCatalogNotice:not(:empty) { margin-bottom:20px }
   #modelCurrent { overflow-wrap:anywhere } #modelCurrent strong { color:var(--ink); font-weight:600 }
   #modelScopeBox > summary { cursor:pointer; color:var(--ink); padding:4px 0 }
   /* 범위 상태(전체, 저장됨 n개)는 제목 글자와 다른 색의 작은 칩이다(ADR 0111). */
-  #modelScopeCount { display:inline-block; margin-left:4px; padding:0 7px; border-radius:999px; background:var(--cat-question); color:var(--cq-ink); font-size:var(--fs-sub); line-height:1.6 }
+  #modelScopeCount { display:inline-block; margin-left:4px; padding:0 12px; border-radius:999px; background:var(--cat-question); color:var(--cq-ink); font-size:var(--fs-sub); line-height:1.6 }
   #modelScopeList { display:flex; flex-direction:column; gap:6px; max-height:240px; overflow:auto; margin:8px 0; padding:0 }
   #modelScopeList:focus-visible { outline:2px solid var(--accent-ink); outline-offset:2px }
   #modelScopeList:empty { display:none }
@@ -691,7 +697,7 @@
   }
   aside { display:flex; flex-direction:column; overflow:hidden }
   /* 세션 칸 맨 아래 줄(ADR 0147): 왼쪽 끝에 로고(처음으로), 오른쪽 끝에 설정과 접기. 버전과 GitHub 는 설정창 일반 탭에 있다. 접힌 띠에서는 로고가 맨 아래에 남고 그 위로 설정, 접기가 선다. */
-  .side-foot { flex:none; display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:10px 16px; border-top:1px solid var(--line) }
+  .side-foot { flex:none; display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:10px 16px }
   /* 아이콘만 있는 버튼이고 이름은 도움말 말풍선이 위로 보인다. */
   .side-foot .icon-btn[data-tip]:is(:hover, :focus-visible)::after { top:auto; bottom:calc(100% + 6px) }
   .side-foot .foot-home[data-tip]:is(:hover, :focus-visible)::after { right:auto; left:0 }
@@ -737,7 +743,7 @@
   #settings .seg { flex:none; box-sizing:border-box; width:176px; height:32px }
   #settings .seg label { display:grid; place-items:center; padding:0; font-size:var(--fs-sub) }
   #settings .seg input { height:auto; min-height:0; padding:0; box-shadow:none }
-  :is(#settings, #welcome, #pairing) .notice .control { display:flex; width:max-content; margin-top:8px }
+  :is(#settings, #welcome, #pairing) .notice .control { display:flex; width:max-content; margin-top:28px }
   :is(#welcome, #pairing)::backdrop { background:#0006 }
   :is(#welcome, #pairing) > header { position:sticky; top:0; z-index:1 }
   :is(#settings, #welcome, #pairing) h2 { margin:0; font-size:var(--fs-title); font-weight:600; line-height:1.3 }
@@ -763,7 +769,7 @@
   @media (hover:hover) { #tourNext:hover { background:var(--accent-strong) !important } }
   /* AI 에이전트 묶음(ADR 0159, 0163): 설정 AI 에이전트 탭과 첫 안내가 같은 요소를 옮겨 쓴다. */
   #aiBox { display:flex; flex-direction:column; gap:18px; min-width:0 } #aiBox .set-sec-head h3 { margin:0; font-size:inherit; font-weight:inherit } #welcome .lead { margin:0 0 14px; line-height:1.6 }
-  .side-empty + .control { display:block; margin:0 auto }
+  .side-empty + .control { display:block; margin:28px auto 0 }
   /* 스크롤바가 자리를 차지하면(고전형, --sbw) 그만큼 오른쪽 여백에서 빼 카드가 창 가운데에 선다. */
   .settings-cards { display:flex; flex-direction:column; gap:18px; padding:16px max(0px, calc(20px - var(--sbw, 0px))) 24px 20px }
   /* 설정창 탭(ADR 0093, 0121): 아이콘 + 항목 이름 알약 탭. 탭 줄이 넘치면 가려진 쪽 끝에 꺾쇠(.tabs-more)가 뜬다. */
@@ -845,7 +851,7 @@
   .select-pick.own-hit:has(select:focus-visible) { outline-offset:-2px; border-radius:999px }
   .look-rows { display:grid; gap:0; margin:0 }
   /* 설정창 버튼은 기본 버튼 면이고, 마우스를 올렸을 때만 강조색(ADR 0112). */
-  #settings form button:not(.control) { background:var(--btn-in); color:var(--ink); min-height:var(--control-h); padding:0 14px; font-weight:500 }
+  #settings form button:not(.control) { background:var(--btn-in); color:var(--ink); min-height:var(--control-h); padding:0 22px; font-weight:500 }
   :is(#settings, #welcome, #pairing) :is(.control, .icon-btn), .tour-tip .control, .session-pop .control, .list-pop :is(.control, .icon-btn), .explain-menu .chips button, .rv-pop .control, .search-box .icon-btn { background:var(--btn-in) }
   #settings .control.term-find, #settings .icon-btn.on { background:var(--accent) }
   #settings #updateBtn.ready { background:var(--accent); color:var(--on-accent) }
@@ -959,8 +965,8 @@
   .send svg { width:18px; height:18px } .send svg.stop { width:12px; height:12px }
   .explain-menu { position:relative }
   .composer .explain-menu { flex:none; margin-bottom:3px }
-  .composer .steer-btn { height:28px; min-height:0; padding:0 12px; margin-bottom:3px; display:inline-flex; align-items:center }
-  .explain-menu summary { list-style:none; display:inline-flex; align-items:center; justify-content:center; height:28px; line-height:1; box-sizing:border-box; cursor:pointer; font-size:13px; white-space:nowrap; border:1px solid transparent; background:var(--btn-face); border-radius:999px; padding:0 11px }
+  .composer .steer-btn { height:28px; min-height:0; padding:0 15px; margin-bottom:3px; display:inline-flex; align-items:center }
+  .explain-menu summary { list-style:none; display:inline-flex; align-items:center; justify-content:center; height:28px; line-height:1; box-sizing:border-box; cursor:pointer; font-size:13px; white-space:nowrap; border:1px solid transparent; background:var(--btn-face); border-radius:999px; padding:0 15px }
   /* 다크에서는 입력창 면(--btn)과 기본 버튼 면(--btn-face)이 같은 색이라 입력창 안 버튼은 한 단계 밝은 면을 쓴다(ADR 0150). */
   .composer .explain-menu summary { background:var(--btn-in) }
   .explain-menu summary::-webkit-details-marker { display:none }
@@ -973,13 +979,13 @@
   .queue-list:empty { display:none }
   .queue-item { display:flex; align-items:center; gap:8px; border:1px solid transparent; border-radius:10px; padding:6px 10px; background:var(--btn-face); font-size:13px }
   .queue-text { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-  .queue-item .control { flex:none; min-height:26px; padding:0 8px; font-size:12px }
+  .queue-item .control { flex:none; min-height:26px; padding:0 15px; font-size:12px }
   .draft-notice { display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--mute); margin-bottom:8px }
   .draft-notice:empty { display:none }
-  .draft-notice .control { min-height:24px; padding:0 8px; font-size:12px }
+  .draft-notice .control { min-height:24px; padding:0 13px; font-size:12px }
   .steer-btn { flex:none; white-space:nowrap }
   /* 카테고리 색과 아이콘 */
-  .cat { --cat:var(--cat-current); display:inline-flex; align-items:center; justify-content:center; gap:4px; height:22px; font-size:12px; line-height:1; font-weight:500; color:var(--cc-ink); background:var(--cat); border-radius:999px; padding:0 9px 0 7px; white-space:nowrap }
+  .cat { --cat:var(--cat-current); display:inline-flex; align-items:center; justify-content:center; gap:8px; height:22px; font-size:12px; line-height:1; font-weight:500; color:var(--cc-ink); background:var(--cat); border-radius:999px; padding:0 14px 0 10px; white-space:nowrap }
   .cat svg { display:block }
   .cat svg { width:14px; height:14px; flex:none }
   .cat.question { --cat:var(--cat-question); color:var(--cq-ink) } .cat.result { --cat:var(--cat-result); color:var(--cr-ink) } .cat.plan { --cat:var(--cat-plan); color:var(--cp-ink) } .cat:is(.secret, .delete) { --cat:var(--errfill); color:var(--errink) }
@@ -1078,7 +1084,7 @@
   /* 칸 머리 상태(ADR 0130): 지금 골라야 하는 칸(now)은 강조색 옅은 면 알약(경로 시트 지금 줄과 같은 글자색), 이미 고른 칸(done)은 흐린 글자와 흐린 번호, 아직인 칸은 기본.
      세 상태 모두 같은 안쪽 여백이라 상태가 바뀌어도 글이 움직이지 않고, 왼쪽 3px 은 바깥 여백으로 되돌려 이름 줄의 왼쪽 선이 그대로다. */
   /* 칸 이름 앞은 번호 대신 15px 아이콘(ADR 0135). 지금 골라야 하는 칸만 강조색 알약이고, 이미 고른 칸은 흐리게 하지 않고 글자만 --ink-soft 다. */
-  :is(.pane-title, .filter-row, .sheet-head) .pane-label { flex:none; display:inline-flex; align-items:center; gap:6px; margin:0 0 0 -3px; padding:3px 10px 3px 6px; border-radius:999px; font:inherit; font-size:14px; font-weight:600; color:var(--ink) }
+  :is(.pane-title, .filter-row, .sheet-head) .pane-label { flex:none; display:inline-flex; align-items:center; gap:8px; margin:0 0 0 -3px; padding:3px 16px 3px 11px; border-radius:999px; font:inherit; font-size:14px; font-weight:600; color:var(--ink) }
   .pane-label > svg { flex:none; width:15px; height:15px }
   .pane-label[data-state="now"] { background:color-mix(in srgb, var(--accent) 16%, transparent); color:light-dark(var(--ink), var(--accent)) }
   .pane-label[data-state="done"] { color:var(--ink-soft) }
@@ -1087,8 +1093,8 @@
   #flowTitle { flex:none }
   /* 사이드바가 안 보일 때(접힌 데스크톱 사이드바, 모바일)만 작업 내용 제목 옆에 세션 이름 한 줄(ADR 0105). */
   #flowSub { display:none } body.side-collapsed #flowSub { display:block }
-  .chat-sub { flex:1; min-width:0; color:var(--ink); font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .chat-sub:not(:empty) { min-width:4em } #flowSub { font-weight:400 }
-  .chat-intro { margin:auto; padding:24px; display:flex; flex-direction:column; align-items:center; gap:12px; color:var(--mute); text-align:center }
+  .chat-sub { flex:1; min-width:0; color:var(--ink); font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .chat-sub:not(:empty) { min-width:3em } #flowSub { font-weight:400 }
+  .chat-intro { margin:auto; padding:24px; display:flex; flex-direction:column; align-items:center; gap:28px; color:var(--mute); text-align:center }
   .chat-intro p { margin:0 }
   .chat-body { flex:1; min-height:0; display:flex; flex-direction:column }
   .chat-body.enter { animation:chatIn var(--sheet) both }
@@ -1162,7 +1168,7 @@
     <!-- 휴대폰에서는 전체 보기가 목록 자리에 뜨므로 칸 이름 대신 둘 가운데 고르는 선택창을 둔다(ADR 0166). -->
     <select id="viewPick" aria-label="{{t:web.view.pick}}"><option value="overview">{{t:web.overview}}</option><option value="projects">{{t:web.overview.projects}}</option></select>
     <details id="listMenu" class="list-menu">
-      <summary title="{{t:web.list.settings}}"><span id="listLabel">{{t:web.list.settings}}</span><i data-icon="chevron-down" data-size="14"></i><span class="menu-dot" hidden></span></summary>
+      <summary title="{{t:web.list.settings}}"><span id="listLabel">{{t:web.list.settings}}</span><i data-icon="chevron-down" data-size="14"></i></summary>
       <div class="list-pop">
         <button id="overviewOpen" class="pop-go" type="button"><i data-icon="layers" data-size="15"></i><span>{{t:web.overview}}</span><span id="overviewCount" class="need-text"></span></button>
         <div id="hostRow" class="pop-row" hidden><label for="hostPick">{{t:session.level.host}}</label><select id="hostPick"></select></div>
@@ -3335,7 +3341,7 @@ for (const radio of document.querySelectorAll("input[data-card-layout]")) {
   radio.onchange = () => { remember("cardLayout", radio.value); syncCardSettings(); renderSessions(); };
 }
 /** 목록 고르기 버튼의 점: 정렬, 기간, 끝난 세션 숨기기, 자동 실행 보기가 기본값과 다르면 보인다(ADR 0128, 0166). */
-const syncListMenuDot = () => { $("#listMenu .menu-dot").hidden = sortMode === "recent" && period === "30" && hideEndedValue && !showAuto; };
+const syncListMenuDot = () => { $("#listMenu summary").toggleAttribute("data-dot", !(sortMode === "recent" && period === "30" && hideEndedValue && !showAuto)); };
 /** 목록 고르기 버튼의 글(고른 기기와 거르기)과 그 안의 기기 선택창, 작업 중만 보기, 세션 수. 선택창은 목록이 바뀔 때만 다시 채워 펼쳐 둔 것이 닫히지 않는다. */
 function syncListMenu(hostChoices, host, working, sentence) {
   const select = $("#hostPick"), multi = hostChoices.length > 1, only = $("#workingOnly");
@@ -4201,6 +4207,7 @@ function optionList(options, c, card) {
   options.forEach((option, i) => {
     const item = el("details", "option"), head = el("summary");
     head.append(el("span", "option-n", String(i + 1)), el("span", "option-label", option.label));
+    head.title = option.label;
     const body = el("div", "option-body");
     if (option.description) body.append(markdown(option.description, c));
     const question = t("web.option.ask", { label: option.label });
