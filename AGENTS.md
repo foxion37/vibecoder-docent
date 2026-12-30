@@ -164,5 +164,6 @@
 - [0169 새 대화는 아래에 붙고, 세션 원문은 대화 위에 떠 있다](docs/decisions/0169-newest-at-bottom-and-floating-source.md)
 - [0170 저장소를 개인 계정으로 옮긴다](docs/decisions/0170-move-repository-to-personal-account.md)
 - [0171 설치 없이 눌러 보는 체험 페이지](docs/decisions/0171-demo-page.md)
+- [0172 체험 페이지의 방문 수를 센다](docs/decisions/0172-count-demo-visits.md)
 - [0146 기본 색 테마 Docent-Purple, Tokyo Night 와 Gruvbox, 배치를 다시 하지 않는 접기, 화면째 내려오는 모바일 헤더](docs/decisions/0146-docent-purple-default-and-transform-only-fold.md)
 - [0145 겹친 드로어, 넓은 겹침 간격, 화면 움직임 끄기, 세션 칸 아래 버튼](docs/decisions/0145-stacked-drawers-wider-steps-and-motion-switch.md)

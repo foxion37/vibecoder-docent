@@ -63,4 +63,4 @@ export function scriptHashes(pages) {
   return hashes;
 }
 
-export const csp = (hashes, connect) => `default-src 'self'; script-src 'self' ${[...hashes].join(" ")}; connect-src ${connect}; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'`;
+export const csp = (hashes, connect, scripts = "") => `default-src 'self'; script-src 'self' ${[...hashes, scripts].join(" ").trim()}; connect-src ${connect}; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'`;

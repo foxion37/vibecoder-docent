@@ -53,8 +53,9 @@ const pages = LANGS.map((lang) => {
   writeFileSync(join(out, place(lang), "index.html"), html);
   return html;
 });
+// 방문 수를 세는 Cloudflare 스크립트만 더 허용한다(ADR 0172). 결과는 같은 주소의 /cdn-cgi/rum 으로 간다.
 writeFileSync(join(out, "_headers"), `/*
-  Content-Security-Policy: ${csp(scriptHashes(pages), "'self'")}
+  Content-Security-Policy: ${csp(scriptHashes(pages), "'self'", "https://static.cloudflareinsights.com")}
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 `);
