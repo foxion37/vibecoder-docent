@@ -37,23 +37,30 @@ const plan=()=>{K={};
 const at=(k,s)=>{if(s<=k[0][0])return k[0][1];const n=k.length-1;if(s>=k[n][0])return k[n][1];let i=0;while(s>k[i+1][0])i++;const [a,p]=k[i],[b,q]=k[i+1],t=ease((s-a)/(b-a));return[mix(p[0],q[0],t),mix(p[1],q[1],t),mix(p[2],q[2],t)]};
 
 /*HERO*/
-let hv=null,hvPh=null,hvClock=0,hvLast=0,hvRun=false,hvStay=1,ready=false;
-// 말풍선이 사라진 뒤(눕는 동안)에는 점 화면을 멈춘 글자로 두고 다시 그리지 않는다
-const hvRest=()=>{hvRun=false;hvClock=Math.ceil(hvClock/HT.all)*HT.all;hv.draw(hvClock,0)};
+let hv=null,hvPh=null,hvClock=0,hvLast=0,hvRun=false,hvStay=1,hvLive=1,ready=false;
+// 점 화면이 D 로 다 정리되면(hvLive 0) 멈추고 다시 그리지 않는다
+const hvRest=()=>{hvRun=false;hvClock=Math.ceil(hvClock/HT.all)*HT.all;hv.draw(hvClock,0,0)};
 const hvEl=document.getElementById('hv');
 const hvLayout=()=>{if(!hv||hvPh!==ph){hvPh=ph;hvEl.classList.toggle('ph',ph);const inner=document.createElement('div');inner.className='hv-in';hvEl.replaceChildren(inner);hv=hHero(inner,ph);hvClock=0}
-  hvEl.style.transform=`translate(${X(0)}px,${Y(0)}px) scale(${u})`;hv.draw(hvClock,hvStay)};
-const hvTick=t=>{if(!hvRun)return;const d=Math.max(0,Math.min(60,t-hvLast));hvLast=t;if(ready)hvClock+=d;hv.draw(hvClock,hvStay);requestAnimationFrame(hvTick)};
+  hvEl.style.transform=`translate(${X(0)}px,${Y(0)}px) scale(${u})`;hv.draw(hvClock,hvStay,hvLive)};
+const hvTick=t=>{if(!hvRun)return;const d=Math.max(0,Math.min(60,t-hvLast));hvLast=t;if(ready)hvClock+=d;hv.draw(hvClock,hvStay,hvLive);requestAnimationFrame(hvTick)};
 // 정면 기계를 뚜껑 그림과 같은 각도(X 50.8도, Z 40.2도)로 눕힌다. 끝나면 뚜껑의 화면 구멍과 정확히 겹친다.
 // 앞 기계는 부품이 뒤에 다 그려진(.565) 다음에 지운다(lie). 같이 바꾸면 한 프레임이 빈다
-const turn=s=>{const t=ease(part(s,.09,.56)),lie=1-ease(part(s,.585,OPEN+.015)),copy=1-ease(part(s,.05,.24));hvStay=1-ease(part(s,.02,.13));
+const turn=s=>{const t=ease(part(s,.03,.56)),lie=1-ease(part(s,.585,OPEN+.015)),copy=1-ease(part(s,.05,.24));hvStay=1-ease(part(s,.02,.13));hvLive=1-ease(part(s,.02,.34));
  const [ex,ey,side]=hv.eye,q=inside(mid,.5593,.3728),k=mix(1,.3409*mid[2]/(u*side),t),lift=Math.sin(Math.PI*t)*-.03*H;
  const dx=(q[0]-X(0))/u-ex,dy=(q[1]-Y(0))/u-ey;
  hv.slab.style.transform=t?`translate(${dx*t}px,${dy*t+lift/u}px) scale3d(${k},${k},${k}) rotateX(${50.8*t}deg) rotateZ(${40.2*t}deg)`:'';
  hv.slab.classList.toggle('flat',!t);hv.strap.style.opacity=1-ease(part(s,.42,.56));
  hv.dev.style.opacity=lie;hvEl.style.visibility=lie>.002?'':'hidden';
  for(const c of hv.copy){c.style.opacity=copy;c.style.visibility=copy>.01?'':'hidden';c.style.transform=copy<1?`translateY(${(copy-1)*26}px)`:''}
- if(hvStay>0&&!hvRun){hvRun=true;hvLast=performance.now();requestAnimationFrame(hvTick)}else if(!hvStay&&hvRun)hvRest()};
+ if(hvLive>0&&!hvRun){hvRun=true;hvLast=performance.now();requestAnimationFrame(hvTick)}else if(!hvLive&&hvRun)hvRest()};
+
+// 뒤판 밖으로 나온 것(경사판, 끈 고리)은 층이 벌어진 뒤에 나온다. 처음부터 두면 앞 기계가 눕는 동안 밑에서 미리 보인다.
+// 경사판은 문턱 안쪽에서 밀려 나온다. 접었을 때도 .11 만큼 남겨 몸통 옆면의 빈틈을 메운다. 숫자는 뒤판 그림(2060x1740) 속 자리다
+let porch=-1;
+const drawPorch=s=>{const e=ease(part(s,.74,.97));if(porch===e)return;porch=e;const [body,ramp]=O.tub.children,g=94.9+3*e;
+ ramp.style.display=e<1?'':'none';ramp.firstElementChild.style.transform=`translate(${-5.13*.89*(1-e)}%,${-4.41*.89*(1-e)}%)`;
+ body.style.clipPath=e<1?`polygon(0 0,100% 0,100% 53.73%,71.62% 53.73%,70.49% 52.96%,61.74% 60.86%,61.62% 62.73%,61.62% ${g}%,0 ${g-40.45}%)`:''};
 
 // 앱 화면: 온전한 창 세 장을 겹쳐 둔다. 뒤로 갈수록 작아지고 어두워진다. d 는 앞에서 몇 번째인지
 const WIN=['overview','chat','delete'],veil=$('.veil')[0],app={};
@@ -94,7 +101,7 @@ const drawTalks=s=>{for(const t of tk){const d=Math.abs(s-t.i),near=d<.6;t.el.cl
  const [x,y]=inside(at(K[t.n],s),t.fx,t.fy),l=Math.max(10,Math.min(W-t.w-10,x-(ph?t.b:t.a)*t.w));t.el.style.transform=`translate3d(${l}px,${y-7}px,0)`;t.el.style.setProperty('--x',Math.max(16,Math.min(t.w-16,x-l))+'px')}};
 
 const draw=s=>{
- turn(s);drawWins(s);
+ turn(s);drawPorch(s);drawWins(s);
  document.documentElement.classList.toggle('past',s>.3);
  for(const n of PARTS){const p=at(K[n],s),h=p[2]*.62;put(O[n],p,s<.565||p[1]+h<-10||p[1]-h>H+10?0:1)}
  // 바닥 그림자: 빈 바닥에 놓인 물건만 따라간다
@@ -109,7 +116,7 @@ const draw=s=>{
 let vel=0,rest=0,last=0,run=false,hopping=false;
 const page=i=>Math.max(0,Math.min(LAST,i));
 // 끝에서 출렁이지 않는 스프링. 프레임 간격이 들쭉날쭉해도 같은 길을 간다. 첫 화면에서 눕는 장면만 느리다
-const tick=t=>{if(hopping){run=false;return}const dt=last?Math.min(.05,(t-last)/1000):.016,w=now<1?3.7:5.2,d=now-goal,c=(vel+w*d)*dt,e=Math.exp(-w*dt);last=t;now=goal+(d+c)*e;vel=(vel-w*c)*e;
+const tick=t=>{if(hopping){run=false;return}const dt=last?Math.min(.05,(t-last)/1000):.016,w=now<1?3.1:4.3,d=now-goal,c=(vel+w*d)*dt,e=Math.exp(-w*dt);last=t;now=goal+(d+c)*e;vel=(vel-w*c)*e;
  if(Math.abs(now-goal)<.0006&&Math.abs(vel)<.004){now=goal;vel=0}draw(now);if(now===goal)run=false;else requestAnimationFrame(tick)};
 // 두 장면 넘게 건너뛸 때(맨 위로, End 키, 스크롤 막대)는 사이 장면을 훑지 않고 바뀐다
 const hop=()=>{if(hopping)return;hopping=true;const a=stage.animate({opacity:[1,0]},{duration:180,easing:'ease-in',fill:'forwards'});a.onfinish=()=>{hopping=false;now=goal;vel=0;draw(now);a.cancel();stage.animate({opacity:[0,1]},{duration:320,easing:'ease-out'})}};
@@ -135,11 +142,11 @@ addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.met
  if(stage.contains(document.activeElement))stage.focus({preventScroll:true})});
 
 // 그림: 휴대폰은 반 크기를 쓴다. 뒤판만 크게 다가가므로 큰 것을 쓴다
-let small=null;const art=()=>{if(small===ph)return;small=ph;winArt();for(const n of PARTS){const i=new Image;i.alt='';i.decoding='sync';i.src=`/landing/img/${n}${ph&&n!=='tub'?'-s':''}.webp`;i.decode().catch(()=>{});O[n].replaceChildren(i);O[n].style.zIndex=10-PARTS.indexOf(n)}};
+let small=null;const art=()=>{if(small===ph)return;small=ph;winArt();for(const n of PARTS){const i=new Image;i.alt='';i.decoding='sync';i.src=`/landing/img/${n}${ph&&n!=='tub'?'-s':''}.webp`;i.decode().catch(()=>{});O[n].replaceChildren(i);O[n].style.zIndex=10-PARTS.indexOf(n);if(n==='tub'){const r=document.createElement('div');r.className='ramp';r.append(i.cloneNode());O[n].append(r);porch=-1}}};
 const GAP=e=>e.matches('.facts')?16:e.matches('.btns')?28:e.matches('.links')?12:e.matches('.note')?4:e.matches('p')?(ph?10:14):0;
 const size=force=>{if(!force&&W===stage.clientWidth&&H===stage.clientHeight)return;W=stage.clientWidth;H=stage.clientHeight;ph=W<1024;const k=ph?'phone':'desktop';
  uy=H/844;u=ph?Math.min(W/390,uy*1.06):Math.min(W/1440,H/860);BW=600*Math.min(u,1.3);document.documentElement.style.setProperty('--edge',(ph?(W<600?24:X(24)):Math.max(24,X(96)))+'px');art();
- for(const n of PARTS){O[n].style.width=BW+'px';O[n].style.height=BW*1300/1660+'px';O[n].firstElementChild.style.top=-120/1300*100+'%'}O.shadow.style.width=BW+'px';
+ for(const n of PARTS){O[n].style.width=BW+'px';O[n].style.height=BW*1300/1660+'px';for(const e of O[n].children)e.style.top=-120/1300*100+'%'}O.shadow.style.width=BW+'px';
  // 창은 크기 변환(scale)이 아니라 zoom 으로 키워 글자를 실제 크기로 그린다
  for(const n of WIN){const {el,a,w,h}=app[n],z=spot('need','win')[2]*u/w;a.style.zoom=z;el.w0=w*z;el.style.width=w*z+'px';el.style.height=h*z+'px'}
  talks.style.fontSize=(ph?13:Math.max(13,Math.min(18,15*u)))+'px';for(const t of tk)t.w=t.p.offsetWidth;
