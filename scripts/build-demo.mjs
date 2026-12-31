@@ -1,5 +1,6 @@
 // docent.seongq.com(dist-demo/)을 만든다. / 는 소개 페이지(ADR 0174), /demo/ 는 체험 페이지(ADR 0171)다. 체험 페이지는 앱 화면 그대로에 지어낸 기록과 브라우저 안 가짜 서버를 끼운 정적 파일이고 서버와 통신이 없다.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { TEXT } from "../demo/text.mjs";
 import { TEXT as HOME } from "../landing/text.mjs";
@@ -68,7 +69,11 @@ const PART = { need: "screen", ask: "keys", words: "board", check: "battery", wh
 // 첫 주소(/)만 고른 언어나 브라우저 언어로 옮긴다. 고른 언어는 체험판과 함께 쓴다.
 // 두 소개 페이지 사이를 오가는 길은 언어 링크뿐이다. 그 길로 왔으면 고른 것으로 보고 기억한다(새 탭으로 열어도 된다).
 const homeMove = `(() => { const path = location.pathname, from = document.referrer.startsWith(location.origin + "/") ? new URL(document.referrer).pathname : "", keep = (lang) => { try { localStorage.setItem("docent.lang", lang); } catch {} }; if (path === "/ko/") { if (from === "/") keep("ko"); return; } if (path !== "/") return; if (from === "/ko/") { keep("en"); return; } let lang = null; try { lang = localStorage.getItem("docent.lang"); } catch {} if (lang ? lang === "ko" : /^ko(-|$)/i.test(navigator.language || "")) location.replace("/ko/" + location.search + location.hash); })();`;
-for (const dir of ["img", "fonts"]) cpSync(join(root, "landing", dir), join(out, "landing", dir), { recursive: true });
+// 그림과 글꼴은 내용으로 만든 이름의 폴더에 둔다. 브라우저가 몇 시간씩 옛 파일을 쓰므로, 같은 주소에 두면 새 코드에 옛 그림이 섞인다
+const ART = ["img", "fonts"], stamp = createHash("sha256");
+for (const dir of ART) for (const file of readdirSync(join(root, "landing", dir)).sort()) stamp.update(file).update(readFileSync(join(root, "landing", dir, file)));
+const STAMP = stamp.digest("hex").slice(0, 10);
+for (const dir of ART) cpSync(join(root, "landing", dir), join(out, "landing", STAMP, dir), { recursive: true });
 const homes = Object.fromEntries(HOME_LANGS.map((lang) => {
   const text = HOME[lang], e = escapeHtml, other = HOME_LANGS.find((l) => l !== lang), url = `${ORIGIN}/${place(lang)}`, tail = lang === "en" ? "" : `-${lang}`, demo = lang === "en" ? "/demo/" : `/demo/${lang}/`;
   cpSync(join(root, `landing/preview${tail}.jpg`), join(out, `landing/preview${tail}.jpg`));
@@ -93,7 +98,7 @@ const homes = Object.fromEntries(HOME_LANGS.map((lang) => {
     ["<!--SCENES-->", scenes], ["/*APP*/", landing("windows.css")], ["<!--WINDOWS-->", windows], ["/*JS*/", script],
   ].reduce((page, [from, to]) => swap(page, from, to), landing("template.html"));
   const fill = { ...text, LANG: lang, OTHER: other, OTHER_URL: `/${place(other)}`, DEMO: demo, DMG, FONT: tail, STILL: tail };
-  html = html.replace(/\{\{(\w+)\}\}/g, (all, key) => { if (typeof fill[key] !== "string") throw new Error(`소개 페이지에 채울 글이 없다: ${all}`); return e(fill[key]); });
+  html = html.replace(/\{\{(\w+)\}\}/g, (all, key) => { if (typeof fill[key] !== "string") throw new Error(`소개 페이지에 채울 글이 없다: ${all}`); return e(fill[key]); }).replace(/\/landing\/(?=(?:img|fonts)\/)/g, `/landing/${STAMP}/`);
   for (const [, file] of html.matchAll(/["(](\/landing\/[\w./-]+\.\w+)/g)) if (!existsSync(join(out, file))) throw new Error(`소개 페이지가 부르는 파일이 없다: ${file}`);
   // 글꼴은 이 페이지에 나오는 글자만 담는다. 없는 글자가 생기면 다른 글꼴로 섞여 나오므로 빌드를 멈춘다
   const glyphs = new Set(landing(`fonts/docent-ui${tail}.txt`)), odd = [...new Set(landingChars(lang))].filter((ch) => !glyphs.has(ch));
