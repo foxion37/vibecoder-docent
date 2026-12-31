@@ -1,5 +1,5 @@
 // 첫 화면: 검은 기계, 점 화면, AI 말풍선이 들어가고 쉬운 말풍선이 나온다
-const HG={ratio:1.8669,img:[-0.0107,-0.0078,1.0204],scr:[0.1846,0.413,0.6336,0.6375]};
+const HG={ratio:1.866,img:[-0.0039,-0.0039,1.0087],scr:[0.1835,0.4107,0.633,0.635]};
 const HDOTS=[[1.2,1.2],[4.2,1.2],[7.2,1.2],[1.2,4.2],[10.2,4.2],[1.2,7.2],[10.2,7.2],[1.2,10.2],[10.2,10.2],[1.2,13.2],[4.2,13.2],[7.2,13.2],[7.2,4.2,.9],[5.7,7.2,.9],[4.2,10.2,.9]];
 const HREC=TEXT.records;
 const HD9=new Set(HDOTS.filter(d=>!d[2]).map(d=>d[0]+','+d[1])),HCELLS=[];
@@ -16,8 +16,8 @@ function hScreen(on,m,live){on.forEach((c,n)=>{const k=HCELLS[n];let v=0;
   v=mix(k.d?1:0,v,live).toFixed(2);if(c.v!==v)c.setAttribute('opacity',c.v=v)})}
 const HEX=18; // 옆면을 이루는 겹 수. 모서리 반지름(.2)은 앞면 그림보다 둥글어야 한다. 덜 둥글면 눕기 시작할 때 귀퉁이가 앞면 밖으로 튀어나온다
 function hHero(el,ph){
-  const g=HG,w=ph?120:236,t=ph?396:316,cx=ph?195:720,l=cx-w/2,s=g.scr.map(v=>v*w),mid=t+s[1]+s[3]/2,bot=t+g.ratio*w;
-  el.innerHTML=`<div class="title" role="heading" aria-level="1">${TEXT.title}</div><div class="say">${TEXT.description}</div><div class="cta">${document.querySelector('.hero .btns').innerHTML}</div><div class="pipe in"></div><div class="pipe out"></div><div class="dev" style="left:${l}px;top:${t}px"><div class="slab" style="transform-origin:${s[0]+s[2]/2}px ${s[1]+s[3]/2}px"><div class="shade" style="left:${w*.02}px;top:${w*.02}px;width:${w*.96}px;height:${(g.ratio-.05)*w}px;border-radius:${w*.2}px;transform:translateZ(${-w*.172}px)"></div>${Array.from({length:HEX},(_,i)=>`<i style="left:${w*.012}px;top:${w*.012}px;width:${w*.976}px;height:${(g.ratio-.03)*w}px;border-radius:${w*.2}px;transform:translateZ(${-(i+1)*w*.17/HEX}px);background:rgb(${[31,33,33].map(c=>Math.round(c*(1-.55*i/HEX)))})"></i>`).join('')}<div class="face">${[0,1].map(k=>`<img class="${k?'strap':'shell'}" src="/landing/img/front.webp" alt="" style="left:${g.img[0]*w}px;top:${g.img[1]*w}px;width:${g.img[2]*w}px;clip-path:inset(${k?'81.8% 0 0':'0 0 18.2%'})">`).join('')}<svg class="lcd" viewBox="${HBOX}" style="left:${s[0]+s[2]*.04}px;top:${s[1]+s[3]*.04}px;width:${s[2]*.92}px;height:${s[3]*.92}px">${hlcd()}</svg></div></div></div>`;
+  const g=HG,w=ph?138:264,t=ph?392:316,cx=ph?195:720,l=cx-w/2,s=g.scr.map(v=>v*w),mid=t+s[1]+s[3]/2,bot=t+g.ratio*w;
+  el.innerHTML=`<div class="title" role="heading" aria-level="1">${TEXT.title}</div><div class="say">${TEXT.description}</div><div class="cta">${document.querySelector('.hero .btns').innerHTML}</div><div class="pipe in"></div><div class="pipe out"></div><div class="dev" style="left:${l}px;top:${t}px"><div class="slab" style="transform-origin:${s[0]+s[2]/2}px ${s[1]+s[3]/2}px"><div class="shade" style="left:${w*.02}px;top:${w*.02}px;width:${w*.96}px;height:${(g.ratio-.05)*w}px;border-radius:${w*.2}px;transform:translateZ(${-w*.172}px)"></div>${Array.from({length:HEX},(_,i)=>`<i style="left:${w*.012}px;top:${w*.012}px;width:${w*.976}px;height:${(g.ratio-.03)*w}px;border-radius:${w*.2}px;transform:translateZ(${-(i+1)*w*.17/HEX}px);background:rgb(${[31,33,33].map(c=>Math.round(c*(1-.55*i/HEX)))})"></i>`).join('')}<div class="face"><img src="/landing/img/front.webp" alt="" style="left:${g.img[0]*w}px;top:${g.img[1]*w}px;width:${g.img[2]*w}px"><svg class="lcd" viewBox="${HBOX}" style="left:${s[0]+s[2]*.04}px;top:${s[1]+s[3]*.04}px;width:${s[2]*.92}px;height:${s[3]*.92}px">${hlcd()}</svg></div></div></div>`;
   const title=el.querySelector('.title');if(ph){const m=document.createElement('span');m.textContent=title.textContent;title.replaceChildren(m);title.style.fontSize=Math.min(36,36*344/m.offsetWidth)+'px'}
   const dev=el.querySelector('.dev'),on=[...el.querySelectorAll('.lcd .on')];
   function pipe(sel,html,edge,rest,dir){
@@ -27,7 +27,7 @@ function hHero(el,ph){
     b.style.cssText=`position:absolute;left:${ph?0:P}px;top:${ph?P:0}px;width:${W+1}px`;
     const cut=document.createElement('div');cut.setAttribute('aria-hidden',true);const M=64;cut.style.cssText=`position:absolute;inset:0 ${-M}px`; // Safari 는 오려낸 모양을 상자 안에서만 그린다. 기계 모서리까지 상자를 넓힌다(M)
     const parts=Array.from({length:N},(_,k)=>{const i=document.createElement('i'),c=document.createElement('div'),n=b.cloneNode(true);n.style.cssText=`width:${W+1}px`;c.append(n);c.style.cssText=`left:${ph?0:P-k*step}px;top:${ph?P-k*step:0}px`;i.style.cssText=ph?`left:0;top:${k*step}px;width:${cross}px;height:${step+2}px`:`left:${M+k*step}px;top:0;width:${step+2}px;height:${cross}px`;i.append(c);cut.append(i);return i});box.append(cut);
-    if(ph){cut.remove();b.style.transformOrigin=dir>0?'50% 100%':'50% 0';const small=84/W,go=dir>0?edge+22+H*small-(y+H):edge-22-H*small-y;return{draw(p,alpha,slide=0){const e=hE(p*1.15);box.style.opacity=alpha*(dir>0?1-hE((p-.82)/.18):1-hE((p-.9)/.1));box.style.visibility=box.style.opacity>.002?'':'hidden';b.style.transform=`translateY(${go*p+slide}px) scale(${1-(1-small)*e})`;if(dir<0)b.style.setProperty('--t',clamp((y+go*p-670)/20).toFixed(3))}}}
+    if(ph){cut.remove();b.style.transformOrigin=dir>0?'50% 100%':'50% 0';const small=84/W,go=dir>0?edge+22+H*small-(y+H):edge-22-H*small-y;return{draw(p,alpha,slide=0){const e=hE(p*1.15);box.style.opacity=alpha*(dir>0?1-hE((p-.82)/.18):1-hE((p-.9)/.1));box.style.visibility=box.style.opacity>.002?'':'hidden';b.style.transform=`translateY(${go*p+slide}px) scale(${1-(1-small)*e})`}}}
     const mouth=48/cross,reach=115,travel=dir>0?edge-start+4:edge-start-len-4,wall=edge+dir*8-start;
     return{draw(p,alpha,slide=0){box.style.opacity=alpha;box.style.visibility=alpha>.002?'':'hidden';const still=p<=0;b.style.visibility=still?'':'hidden';cut.style.visibility=still?'hidden':'';box.style.transform=still&&slide?`translate${ph?'Y':'X'}(${slide}px)`:'';if(still||!alpha)return;
       const X=travel*p,ramp=hE(p*6),q=v=>{const u=start+v+X,d=dir>0?edge-u:u-edge;return 1-(1-(1-(1-mouth)*(1-hE(d/reach))))*ramp},up=[],down=[];
@@ -39,9 +39,9 @@ function hHero(el,ph){
   const gap=56,edgeIn=ph?t:l+2,edgeOut=ph?bot:l+w-2;
   function record(n){cur=n;const r=HREC[n];
     A=pipe('.in',`<div class="ai"><small>&gt;_ AI</small><span>${r[0]}</span><svg class="tail" viewBox="0 0 13 18"><path d="M0 0 L13 9 L0 18Z"/></svg></div>`,edgeIn,ph?t-34:l-gap,1);
-    B=pipe('.out',`<div class="me${r[2]?' warn':''}"><small>${TEXT.docent}</small><span>${r[1]}</span><svg class="tail" viewBox="0 0 13 18"><path d="M13 0 L0 9 L13 18Z"/></svg></div>`,edgeOut,ph?698:l+w+gap,-1)}
+    B=pipe('.out',`<div class="me${r[2]?' warn':''}"><small>${TEXT.docent}</small><span>${r[1]}</span><svg class="tail" viewBox="0 0 13 18"><path d="M13 0 L0 9 L13 18Z"/></svg></div>`,edgeOut,ph?bot+44:l+w+gap,-1)}
   // slab: 돌릴 때 쓰는 몸. eye: 화면(LCD) 가운데의 자리와 한 변. stay: 1 이면 첫 화면, 0 이면 말풍선이 사라진다
-  return{slab:el.querySelector('.slab'),strap:el.querySelector('.strap'),dev,copy:[...el.querySelectorAll('.title,.say,.cta')],eye:[l+s[0]+s[2]/2,t+s[1]+s[3]/2,s[2]],draw(ms,stay=1,live=1){const n=Math.floor(ms/HT.all)%HREC.length;if(cur!==n)record(n);const m=ms%HT.all,p=hIn((m-HT.suck)/HT.in),q=1-hOut((m-HT.push)/HT.out),a=hE(m/HT.show),z=1-hE((m-HT.fade)/(HT.all-HT.fade));
+  return{slab:el.querySelector('.slab'),dev,copy:[...el.querySelectorAll('.title,.say,.cta')],eye:[l+s[0]+s[2]/2,t+s[1]+s[3]/2,s[2]],draw(ms,stay=1,live=1){const n=Math.floor(ms/HT.all)%HREC.length;if(cur!==n)record(n);const m=ms%HT.all,p=hIn((m-HT.suck)/HT.in),q=1-hOut((m-HT.push)/HT.out),a=hE(m/HT.show),z=1-hE((m-HT.fade)/(HT.all-HT.fade));
       A.draw(p,p>=1?0:a*stay,(1-hOut(m/HT.show))*(ph?-18:-40));B.draw(q,m<HT.push?0:z*stay,0);hScreen(on,m,live);
       const eat=Math.exp(-Math.pow((m-HT.suck-HT.in*.8)/170,2))*3.5,spit=Math.exp(-Math.pow((m-HT.push-90)/150,2))*-3;dev.style.transform=`translate${ph?'Y':'X'}(${(eat+spit)*stay}px)`}}
 }

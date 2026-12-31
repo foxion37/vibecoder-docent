@@ -26,7 +26,8 @@ const plan=()=>{K={};
  // 벌어진 축을 따라 화면 바로 밖까지. 멀리 보내지 않아야 바뀌는 사이에 화면이 비지 않는다
  const away=(p,d)=>{const h=p[2]*.42,y=d>0?H+h:-h-40;return[p[0]+(y-p[1])*(ph?.3:.55),y,p[2]]};
  {const a=pose('why','lid'),b=pose('why','tub');mid=[(a[0]+b[0])/2,(a[1]+b[1])/2,a[2]]}
- PARTS.forEach((n,i)=>{const o=pose('open',n),k=[[OPEN,mid],[T(0,1)+.04,pose('why',n)],[T(1,0),pose('why',n)],[T(1,1),o],[T(2,0),o]];
+ // 닫힌 때: 층을 촘촘히 겹쳐 앞 기계와 같은 두께가 되게 한다. .041 과 .97 은 층이 앞 기계 윤곽 밖으로 나오지 않는 가장 큰 값이다. 뒤판은 밝은 문짝이 옆으로 비치지 않게 배터리 층 바로 뒤에 숨긴다
+ PARTS.forEach((n,i)=>{const o=pose('open',n),k=[[OPEN,[mid[0],mid[1]+mid[2]*.041*Math.min(i,4)/4,mid[2]*(i?.97:1)]],[T(0,1)+.04,pose('why',n)],[T(1,0),pose('why',n)],[T(1,1),o],[T(2,0),o]];
   if(n==='screen')k.push([T(2,.75),pose('need',n)],[T(3,.08),pose('need',n)],[T(3,.92),away(pose('need',n),-1)]);
   else if(n==='lid')k.push([T(2,.8),away(o,-1)]);
   else{const at=({keys:4,board:5,battery:6,tub:7})[n],p=pose(ORDER[at],n);k.push([T(2,.85),away(o,1)],[T(at-1,0),away(p,1)],[T(at-1,.88),p]);
@@ -44,23 +45,23 @@ const hvEl=document.getElementById('hv');
 const hvLayout=()=>{if(!hv||hvPh!==ph){hvPh=ph;hvEl.classList.toggle('ph',ph);const inner=document.createElement('div');inner.className='hv-in';hvEl.replaceChildren(inner);hv=hHero(inner,ph);hvClock=0}
   hvEl.style.transform=`translate(${X(0)}px,${Y(0)}px) scale(${u})`;hv.draw(hvClock,hvStay,hvLive)};
 const hvTick=t=>{if(!hvRun)return;const d=Math.max(0,Math.min(60,t-hvLast));hvLast=t;if(ready)hvClock+=d;hv.draw(hvClock,hvStay,hvLive);requestAnimationFrame(hvTick)};
-// 정면 기계를 뚜껑 그림과 같은 각도(X 50.8도, Z 40.2도)로 눕힌다. 끝나면 뚜껑의 화면 구멍과 정확히 겹친다.
+// 정면 기계를 뚜껑 그림과 같은 각도(X 50.8도, Z 40.2도, 틀에 맞춘 보정 matrix)로 눕힌다. 뚜껑은 같은 정면 그림에 구멍만 뚫은 것이라 끝나면 정확히 겹친다.
 // 앞 기계는 부품이 뒤에 다 그려진(.565) 다음에 지운다(lie). 같이 바꾸면 한 프레임이 빈다
 const turn=s=>{const t=ease(part(s,.03,.56)),lie=1-ease(part(s,.585,OPEN+.015)),copy=1-ease(part(s,.05,.24));hvStay=1-ease(part(s,.02,.13));hvLive=1-ease(part(s,.02,.34));
- const [ex,ey,side]=hv.eye,q=inside(mid,.5593,.3728),k=mix(1,.3409*mid[2]/(u*side),t),lift=Math.sin(Math.PI*t)*-.03*H;
+ const [ex,ey,side]=hv.eye,q=inside(mid,.5566,.3904),k=mix(1,.3409*mid[2]/(u*side),t),lift=Math.sin(Math.PI*t)*-.03*H;
  const dx=(q[0]-X(0))/u-ex,dy=(q[1]-Y(0))/u-ey;
- hv.slab.style.transform=t?`translate(${dx*t}px,${dy*t+lift/u}px) scale3d(${k},${k},${k}) rotateX(${50.8*t}deg) rotateZ(${40.2*t}deg)`:'';
- hv.slab.classList.toggle('flat',!t);hv.strap.style.opacity=1-ease(part(s,.42,.56));
+ hv.slab.style.transform=t?`translate(${dx*t}px,${dy*t+lift/u}px) scale3d(${k},${k},${k}) rotateX(${50.8*t}deg) rotateZ(${40.2*t}deg) matrix(${1+.0382*t},${.0118*t},${.0118*t},${1+.005*t},0,0)`:'';
+ hv.slab.classList.toggle('flat',!t);
  hv.dev.style.opacity=lie;hvEl.style.visibility=lie>.002?'':'hidden';
  for(const c of hv.copy){c.style.opacity=copy;c.style.visibility=copy>.01?'':'hidden';c.style.transform=copy<1?`translateY(${(copy-1)*26}px)`:''}
  if(hvLive>0&&!hvRun){hvRun=true;hvLast=performance.now();requestAnimationFrame(hvTick)}else if(!hvLive&&hvRun)hvRest()};
 
-// 뒤판 밖으로 나온 것(경사판, 끈 고리)은 층이 벌어진 뒤에 나온다. 처음부터 두면 앞 기계가 눕는 동안 밑에서 미리 보인다.
+// 뒤판 밖으로 나온 경사판은 층이 벌어진 뒤에 나온다. 처음부터 두면 앞 기계가 눕는 동안 밑에서 미리 보인다.
 // 경사판은 문턱 안쪽에서 밀려 나온다. 접었을 때도 .11 만큼 남겨 몸통 옆면의 빈틈을 메운다. 숫자는 뒤판 그림(2060x1740) 속 자리다
 let porch=-1;
-const drawPorch=s=>{const e=ease(part(s,.74,.97));if(porch===e)return;porch=e;const [body,ramp]=O.tub.children,g=94.9+3*e;
+const drawPorch=s=>{const e=ease(part(s,.74,.97));if(porch===e)return;porch=e;const [body,ramp]=O.tub.children;
  ramp.style.display=e<1?'':'none';ramp.firstElementChild.style.transform=`translate(${-5.13*.89*(1-e)}%,${-4.41*.89*(1-e)}%)`;
- body.style.clipPath=e<1?`polygon(0 0,100% 0,100% 53.73%,71.62% 53.73%,70.49% 52.96%,61.74% 60.86%,61.62% 62.73%,61.62% ${g}%,0 ${g-40.45}%)`:''};
+ body.style.clipPath=e<1?`polygon(0 0,100% 0,100% 53.73%,71.62% 53.73%,70.49% 52.96%,61.74% 60.86%,61.62% 62.73%,61.62% 100%,0 100%)`:''};
 
 // 앱 화면: 온전한 창 세 장을 겹쳐 둔다. 뒤로 갈수록 작아지고 어두워진다. d 는 앞에서 몇 번째인지
 const WIN=['overview','chat','delete'],veil=$('.veil')[0],app={};
@@ -105,7 +106,7 @@ const draw=s=>{
  document.documentElement.classList.toggle('past',s>.3);
  for(const n of PARTS){const p=at(K[n],s),h=p[2]*.62;put(O[n],p,s<.565||p[1]+h<-10||p[1]-h>H+10?0:1)}
  // 바닥 그림자: 빈 바닥에 놓인 물건만 따라간다
- let so=0,sp=null;for(const [i,n] of [[1,'tub'],[4,'keys'],[7,'tub']]){const o=.42*part(s,T(i-1,.75),T(i-1,1))*(1-part(s,T(i,0),T(i,.2)));if(o>so){so=o;sp=pose(ORDER[i],n)}}
+ let so=0,sp=null;for(const [i,n] of [[1,'tub'],[4,'keys'],[7,'tub']]){const o=.42*(i===1?part(s,.565,.7):part(s,T(i-1,.75),T(i-1,1)))*(1-part(s,T(i,0),T(i,.2)));if(o>so){so=o;sp=i===1?at(K.tub,s):pose(ORDER[i],n)}}
  const sh=O.shadow;sh.style.visibility=so?'':'hidden';if(so){const w=sp[2]*1.02;sh.style.opacity=so;sh.style.transform=`translate3d(${sp[0]-w/2}px,${sp[1]-w*.33+(ph?.1:.08)*w}px,0) scale(${w/BW})`}
  drawTalks(s);
  for(const {el,id,i} of scenes){if(id==='hero')continue;const o=Math.min(part(s,T(i-1,.7),T(i-1,.96)),i<LAST?1-part(s,i+.01,T(i,.2)):1),e=ease(o);el.classList.toggle('on',o>.01);el.classList.toggle('here',o>.6);
