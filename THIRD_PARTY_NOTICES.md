@@ -1112,7 +1112,6 @@ SOFTWARE.
 - AI 에이전트 로고: https://github.com/lobehub/lobe-icons, `@lobehub/icons-static-svg` 1.107.0
 - 라이선스: MIT(그림 파일). 로고와 이름은 각 회사의 상표이고, 어떤 서비스인지 알리는 데만 쓴다. 이 프로젝트는 그 회사들과 제휴하지 않았다.
 - 배포 형태: 로고 17개의 SVG 를 `app/agent-logos.mjs` 에 두었고 화면 묶음에 들어간다(ADR 0163).
-- README 대표 그림(`docs/assets/thumbnail*.webp`, `docs/assets/social-preview.jpg`)의 벽 그림에는 Anthropic, OpenAI, Grok, Antigravity, Gemini, OMP, pi, Orca 등의 로고가 있다. 함께 쓸 수 있는 AI 도구를 알리는 용도이고, 제휴나 보증을 뜻하지 않는다(ADR 0168).
 
 ```text
 MIT License

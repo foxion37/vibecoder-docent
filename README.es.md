@@ -1,6 +1,6 @@
 [English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | **Español**
 
-![Una audioguía de museo con el logo de Docent en la pantalla, en una galería amarilla decorada con logos de IA](docs/assets/thumbnail-es.webp)
+![Una audioguía de museo negra entre dos globos de diálogo. La IA dice: Las contraseñas se cifran con hash bcrypt. Las 12 pruebas pasan. Docent dice: Tu tienda ya tiene inicio de sesión.](docs/assets/thumbnail-es.webp)
 
 # Vibecoder Docent
 

@@ -1,6 +1,6 @@
 [English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | **日本語** | [Español](README.es.md)
 
-![黄色い展示室にAIのロゴが並び、画面にドーセントのロゴが映った美術館の音声ガイド](docs/assets/thumbnail-ja.webp)
+![黒い美術館の音声ガイドの両側に吹き出しがある。AIは「パスワードはbcryptでハッシュ化しています。12件のテストはすべて成功しました。」、ドーセントは「ショップにログイン画面を追加しました。」と話している](docs/assets/thumbnail-ja.webp)
 
 # Vibecoder Docent
 

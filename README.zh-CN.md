@@ -1,6 +1,6 @@
 [English](README.md) | [한국어](README.ko.md) | **简体中文** | [日本語](README.ja.md) | [Español](README.es.md)
 
-![黄色展厅里挂着各家 AI 的标志，一台博物馆语音导览器的屏幕上显示着 Docent 标志](docs/assets/thumbnail-zh-CN.webp)
+![黑色的博物馆语音导览器两侧各有一个对话气泡。AI 说：“密码用 bcrypt 做了哈希处理。12 项测试全部通过。”Docent 说：“你的商店有登录页面了。”](docs/assets/thumbnail-zh-CN.webp)
 
 # Vibecoder Docent
 

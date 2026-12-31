@@ -1,6 +1,6 @@
 **English** | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Español](README.es.md)
 
-![A museum audio guide with the Docent logo on its screen, in a yellow gallery hung with AI logos](docs/assets/thumbnail.webp)
+![A black museum audio guide between two speech bubbles. The AI says: Passwords are hashed with bcrypt. All 12 tests pass. Docent says: Your shop now has a login screen.](docs/assets/thumbnail.webp)
 
 # Vibecoder Docent
 

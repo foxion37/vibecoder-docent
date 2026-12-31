@@ -1,6 +1,6 @@
 [English](README.md) | **한국어** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Español](README.es.md)
 
-![화면에 도슨트 로고가 켜진 박물관 음성 안내기와, AI 로고 그림이 걸린 노란 미술관](docs/assets/thumbnail-ko.webp)
+![검은 박물관 안내기 양옆에 말풍선이 있다. AI의 말은 “비밀번호는 bcrypt로 해시해서 저장합니다. 테스트 12개가 모두 통과했습니다.”, 도슨트의 말은 “로그인 화면이 생겼어요.”](docs/assets/thumbnail-ko.webp)
 
 # 바이브코더 도슨트 (Vibecoder Docent)
 
